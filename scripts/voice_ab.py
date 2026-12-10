@@ -14,7 +14,7 @@ LINES = [
      "If you hear knocking from the well after midnight, do not answer it.", None),
 ]
 t0 = time.time()
-model = ChatterboxTurboTTS.from_pretrained(device="cpu", nano=True)
+model = ChatterboxTurboTTS.from_pretrained(device="cpu")
 print("model load", round(time.time() - t0, 1), "s", flush=True)
 for name, text, ref in LINES:
     t = time.time()
