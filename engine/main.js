@@ -357,10 +357,10 @@ function worldState(S, f) {
   for (const m of gateStone) m.material = S.old ? M.stoneMoss : M.stone;
   eagle.visible = !S.old;
   // broken brace in shot 8
-  const br = braces[2]; br.userData.p0 = br.userData.p0 || br.position.clone(); br.userData.r0 = br.userData.r0 ?? br.rotation.z;
+  const br = braces[2]; if (br) { br.userData.p0 = br.userData.p0 || br.position.clone(); br.userData.r0 = br.userData.r0 ?? br.rotation.z;
   br.position.copy(br.userData.p0); br.rotation.set(0, 0, br.userData.r0);
   if (S.braceFall > 0) { const t = S.braceFall; br.position.y -= 0.5 * 9.8 * t * t * 0.55; br.position.x += t * 0.6; br.rotation.z = br.userData.r0 + t * 1.3; br.rotation.x = t * 0.5; br.visible = br.position.y > -0.4; }
-  else br.visible = true;
+  else br.visible = true; }
   waterU.t.value = f / 30;
 }
 
