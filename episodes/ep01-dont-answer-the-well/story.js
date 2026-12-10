@@ -38,20 +38,20 @@ const IX = 30;
 const CAMS = {
   hook: [{ f: 0, pos: [IX - 1.35, 1.18, 1.55], look: [IX - 1.9, 0.92, -1.5], fov: 40 },
          { f: 179, pos: [IX - 1.55, 1.12, 0.9], look: [IX - 1.95, 0.9, -1.5], fov: 38 }],
-  arrival: [{ f: 180, pos: [1.6, 2.45, 9.4], look: [0.0, 1.12, -1.7], fov: 48 },
-            { f: 599, pos: [0.9, 2.2, 8.4], look: [-0.1, 1.08, -1.8], fov: 46 }],
-  warning: [{ f: 600, pos: [0.7, 1.85, 7.4], look: [0.55, 1.15, -0.7], fov: 46 },
-            { f: 1019, pos: [0.55, 1.75, 6.7], look: [0.6, 1.12, -0.7], fov: 44 }],
-  rule: [{ f: 1020, pos: [0.2, 1.7, 5.6], look: [1.15, 1.2, -0.9], fov: 45 },
-         { f: 1559, pos: [0.35, 1.62, 5.0], look: [1.25, 1.18, -0.9], fov: 43 }],
-  headman: [{ f: 1560, pos: [-0.15, 0.62, 4.9], look: [0.15, 1.45, -0.8], fov: 45 },
-            { f: 1919, pos: [0.05, 0.7, 4.45], look: [0.2, 1.42, -0.8], fov: 43 }],
+  arrival: [{ f: 180, pos: [2.6, 2.1, 7.2], look: [0.1, 1.15, -1.2], fov: 46 },
+            { f: 599, pos: [2.2, 1.95, 6.4], look: [0.0, 1.12, -1.3], fov: 44 }],
+  warning: [{ f: 600, pos: [2.3, 1.8, 5.6], look: [0.55, 1.15, -0.6], fov: 44 },
+            { f: 1019, pos: [2.1, 1.72, 5.1], look: [0.6, 1.12, -0.6], fov: 42 }],
+  rule: [{ f: 1020, pos: [2.0, 1.68, 4.6], look: [1.0, 1.2, -0.8], fov: 43 },
+         { f: 1559, pos: [1.9, 1.62, 4.2], look: [1.1, 1.18, -0.8], fov: 41 }],
+  headman: [{ f: 1560, pos: [1.9, 0.75, 4.2], look: [0.15, 1.45, -0.8], fov: 43 },
+            { f: 1919, pos: [1.8, 0.82, 3.9], look: [0.2, 1.42, -0.8], fov: 41 }],
   skeptic: [{ f: 1920, pos: [IX - 0.15, 1.58, 3.55], look: [IX - 0.15, 1.22, -0.6], fov: 42 },
             { f: 2279, pos: [IX - 0.1, 1.52, 3.15], look: [IX - 0.15, 1.2, -0.6], fov: 40 }],
-  corridor: [{ f: 2280, pos: [IX + 1.35, 1.32, 3.1], look: [IX + 2.3, 0.92, -2.1], fov: 43 },
-             { f: 2699, pos: [IX + 1.6, 1.26, 2.2], look: [IX + 2.35, 0.9, -2.1], fov: 41 }],
-  flashlight: [{ f: 2700, pos: [-2.1, 1.85, 5.2], look: [1.35, 1.0, -0.9], fov: 46 },
-               { f: 3179, pos: [-1.3, 1.7, 4.4], look: [2.0, 1.0, -1.2], fov: 44 }],
+  corridor: [{ f: 2280, pos: [IX + 1.5, 1.3, 1.6], look: [IX + 2.35, 0.95, -2.1], fov: 42 },
+             { f: 2699, pos: [IX + 1.7, 1.24, 0.9], look: [IX + 2.4, 0.93, -2.1], fov: 40 }],
+  flashlight: [{ f: 2700, pos: [-1.9, 1.8, 4.4], look: [1.2, 1.05, -0.9], fov: 44 },
+               { f: 3179, pos: [-1.1, 1.68, 3.8], look: [1.9, 1.05, -1.2], fov: 42 }],
   well: [{ f: 3180, pos: [0.55, 1.95, 2.05], look: [2.55, 1.02, -1.45], fov: 46 },
          { f: 3539, pos: [0.85, 1.82, 1.6], look: [2.65, 1.0, -1.45], fov: 44 }],
   calm: [{ f: 3540, pos: [IX - 0.3, 1.85, 4.6], look: [IX - 0.35, 1.02, -1.0], fov: 46 },
@@ -60,8 +60,8 @@ const CAMS = {
            { f: 4199, pos: [IX + 0.25, 1.22, 3.15], look: [IX + 0.5, 0.93, -0.7], fov: 41 }],
   answer: [{ f: 4200, pos: [IX - 0.2, 1.52, 3.85], look: [IX - 0.2, 1.02, -0.35], fov: 44 },
            { f: 4499, pos: [IX - 0.18, 1.48, 3.6], look: [IX - 0.2, 1.0, -0.35], fov: 43 }],
-  morning: [{ f: 4500, pos: [IX, 2.05, 4.85], look: [IX, 0.85, -0.95], fov: 47 },
-            { f: 4919, pos: [IX, 1.95, 4.4], look: [IX, 0.83, -0.95], fov: 45 }],
+  morning: [{ f: 4500, pos: [IX, 1.95, 4.1], look: [IX, 0.9, -0.95], fov: 45 },
+            { f: 4919, pos: [IX, 1.88, 3.8], look: [IX, 0.88, -0.95], fov: 43 }],
   cliff: [{ f: 4920, pos: [2.8, 1.62, 3.15], look: [3.08, 1.42, -1.6], fov: 45 },
           { f: 5099, pos: [2.9, 1.55, 2.65], look: [3.1, 1.4, -1.6], fov: 43 }],
 };
@@ -98,7 +98,7 @@ export const worldAt = (f) => {
   return W;
 };
 const TINT = { day: '#ffffff', golden: '#ffe2c8', 'night-blue': '#bccbe8', 'rain-night': '#aebedd' };
-const SC = { father: 1.02, mother: 0.97, mia: 0.74, grandma: 0.92, headman: 1.0, wellgirl: 1.06 };
+const SC = { father: 1.14, mother: 1.1, mia: 0.86, grandma: 1.04, headman: 1.12, wellgirl: 1.18 };
 const SEED = { father: 5, mother: 9, mia: 14, grandma: 23, headman: 31, wellgirl: 47 };
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [], tint = TINT[S.light];

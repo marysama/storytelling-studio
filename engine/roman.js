@@ -15,13 +15,14 @@ export const OUTFITS = {
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
-  // ---- "Don't Answer the Well" fixed cast (bean-head proportions unchanged) ----
-  father: { tunic: "#7d8288", skin: "#f5c9a0", hair: "#2b211c", pants: "#3c4148", shoes: "#4a3423", shirt: true },
-  mother: { tunic: "#f0e4cc", skin: "#ffe2c2", hair: "#4a2e1e", dress: "#26355c", longHair: "#4a2e1e", sweater: true, shoes: "#5a3b2a" },
-  mia: { tunic: "#e0a81e", skin: "#ffe2c2", hair: "#241a16", dress: "#e0a81e", clip: "#c22e2e", bunny: true, shoes: "#8a3a2a" },
-  grandma: { tunic: "#6b4a8f", skin: "#f3d6bb", hair: "#b9b4ac", dress: "#53386f", bun: "#a9a49c", beads: true, shoes: "#3a2e3a" },
-  headman: { tunic: "#7a5636", skin: "#e8c39a", cap: "#5a4632", pants: "#40382e", shoes: "#33261a", cardigan: true, cane: true, moustache: "#c9c4bb" },
-  wellgirl: { tunic: "#d8d5c8", skin: "#e9e4d6", dress: "#cfccc0", faceHair: "#14100e", shoes: "#cfccc0" },
+  // ---- "Don't Answer the Well" fixed cast: BIG-HEAD identity (kepala sangat besar,
+  // badan kartu pendek, kaki stick pendek) — tiap karakter beda rambut/warna/aksesori ----
+  father: { big: 150, tunic: "#2e4a6b", skin: "#f5c9a0", hair: "#1d1712", pants: "#23272e", shoes: "#4a3423", shirt: true, scarf: "#c22e2e" },
+  mother: { big: 148, tunic: "#f2e3c2", skin: "#ffe2c2", hair: "#5a341e", dress: "#1f6f6b", longHair: "#5a341e", sweater: true, hairpin: "#e0a81e", shoes: "#5a3b2a" },
+  mia: { big: 160, tunic: "#e8a812", skin: "#ffe2c2", hair: "#241a16", dress: "#e8a812", clip: "#c22e2e", twintails: "#241a16", bunny: true, shoes: "#8a3a2a" },
+  grandma: { big: 146, tunic: "#7a4fa3", skin: "#f3d6bb", hair: "#c9c4bb", dress: "#53386f", bun: "#b9b4ac", beads: true, glasses: true, sash: "#e0a81e", shoes: "#3a2e3a" },
+  headman: { big: 150, tunic: "#8a5a30", skin: "#e8c39a", cap: "#3f5a3a", pants: "#40382e", shoes: "#33261a", cardigan: true, cane: true, moustache: "#f0ece2", brows: "#f0ece2" },
+  wellgirl: { big: 162, tunic: "#e3e0d2", skin: "#ece7d8", dress: "#d8d5c8", faceHair: "#100c0a", shoes: "#d8d5c8" },
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
@@ -72,8 +73,9 @@ export const romanFront = (p, key, opts = {}) => {
   const { expr = "neutral", blink = 0, look = 0, facing = 0, seed = 3, L = "hang", R = O.spear ? "spear" : "hang", tilt = 0, headTilt = 0,
     bob = 0, nohelmet = false, light = rad(-120), web = false, step = 0 } = opts;
   const lid = lidOf(blink), skin = O.skin ?? SKIN;
-  const H = headBlob(seed, 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
-  const torsoL = O.stout ? 1.12 : 1.08, legsL = 1.38, sole = 975;
+  const H = headBlob(seed, O.big || 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  // big-head cast: torso + kaki dipendekkan supaya kepala mendominasi frame
+  const torsoL = O.big ? 0.82 : (O.stout ? 1.12 : 1.08), legsL = O.big ? 0.78 : 1.38, sole = 975;
   const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
   const legCol = O.pants || mix(O.tunic, INK, 0.62), armCol = mix(O.tunic, INK, 0.5);
@@ -246,6 +248,29 @@ export const romanFront = (p, key, opts = {}) => {
     p.inkRing(bd, ow * 0.8, thick);
   }
   faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
+  // ---- identitas cast: aksesori khas per karakter (terbaca di HP) ----
+  if (O.scarf) { // ayah: syal merah melingkar + ujung menjuntai
+    p.band([[cx - 0.62 * H.a, chin + 0.02 * HH], [cx + 0.62 * H.a, chin + 0.02 * HH]], O.scarf, 0.16 * HH, 2.2 * u, "round");
+    p.poly([[cx + 0.3 * H.a, chin + 0.08 * HH], [cx + 0.58 * H.a, chin + 0.08 * HH], [cx + 0.5 * H.a, chin + 0.52 * HH], [cx + 0.24 * H.a, chin + 0.44 * HH]], O.scarf, 2 * u);
+    for (let k = 0; k < 3; k++) p.stroke([[cx + (0.28 + k * 0.1) * H.a, chin + 0.46 * HH], [cx + (0.28 + k * 0.1) * H.a, chin + 0.56 * HH]], 2 * u, O.scarf);
+  }
+  if (O.sash) p.band([[tcx - 1.2 * T.a, torsoBot - 0.42 * HH], [tcx + 1.2 * T.a, torsoBot - 0.42 * HH]], O.sash, 0.13 * HH, 2 * u); // nenek: sabuk emas
+  if (O.glasses) { // nenek: kacamata bulat besar
+    for (const sd of [-1, 1]) { const gx = cx + 7 * u * facing + sd * 0.34 * H.a, gy = hc - 0.06 * H.b;
+      p.stroke(ellPts(gx, gy, 0.3 * H.a, 0.3 * H.b, 0, 360, 0, 28), 3.4 * u, "#2a211c"); }
+    p.stroke([[cx - 0.08 * H.a, hc - 0.1 * H.b], [cx + 0.08 * H.a, hc - 0.1 * H.b]], 3 * u, "#2a211c");
+  }
+  if (O.twintails) for (const sd of [-1, 1]) { // Mia: kuncir dua menjuntai
+    const tp2 = [[cx + sd * 0.82 * H.a, hc - 0.45 * H.b], [cx + sd * 1.18 * H.a, hc - 0.1 * H.b],
+      [cx + sd * 1.12 * H.a, chin + 0.34 * HH], [cx + sd * 0.86 * H.a, chin + 0.2 * HH], [cx + sd * 0.8 * H.a, hc + 0.1 * H.b]];
+    p.gradFill(tp2, O.twintails, mul(O.twintails, [0.7, 0.68, 0.75]), light); p.inkRing(tp2, ow * 0.8, thick);
+    p.dot(cx + sd * 0.9 * H.a, hc - 0.42 * H.b, 5 * u, "#c22e2e");
+  }
+  if (O.hairpin) { const hx2 = cx - 0.66 * H.a, hy2 = hc - 0.62 * H.b; // ibu: jepit emas + bunga
+    p.stroke([[hx2 - 16 * u, hy2 + 8 * u], [hx2 + 18 * u, hy2 - 10 * u]], 3.4 * u, O.hairpin);
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; p.ell(hx2 + 20 * u + Math.cos(a) * 8 * u, hy2 - 12 * u + Math.sin(a) * 8 * u, 6.5 * u, 6.5 * u, "#e88aa8", 1.6 * u); }
+    p.dot(hx2 + 20 * u, hy2 - 12 * u, 4 * u, O.hairpin);
+  }
   if (O.bun) { p.ell(cx, hc - H.b * 1.02, 0.34 * H.a, 0.3 * H.b, O.bun, 3 * u); // grandma's grey bun (sanggul)
     p.stroke(ellPts(cx, hc - H.b * 1.02, 0.24 * H.a, 0.2 * H.b, 200, 340, 0, 12), 1.6 * u, "#8a857c"); }
   if (O.clip) { const bx = cx + 0.62 * H.a, by = hc - 0.72 * H.b; // Mia's red hair clip / bow
