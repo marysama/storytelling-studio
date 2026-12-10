@@ -1,0 +1,35 @@
+name: Voice + timing
+# Input: episodes/<slug>/voice.mp3 + script.txt di repo.
+# Output: words.json + phrases.json (faster-whisper word timestamps).
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'Slug episode', default: 'ep01-dont-answer-the-well' }
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: pip install numpy pillow faster-whisper
+      - name: Siapkan episode (engine + three.js + toon base)
+        run: bash scripts/prepare-episode.sh "${{ inputs.episode || 'ep01-dont-answer-the-well' }}"
+      - name: Timing dari voice asli
+        run: |
+          EP="${{ inputs.episode }}"
+          python3 tools/timing.py "episodes/$EP/voice.mp3" "episodes/$EP/script.txt" --out "build/$EP/work/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timing-${{ inputs.episode }}
+          path: build/${{ inputs.episode }}/work/
+          retention-days: 30

@@ -1,0 +1,52 @@
+name: Render episode (matrix per shot)
+# Fan-out: 1 job per shot, jalan paralel di runner publik gratis.
+# 5100 frame @ ~12 dtk/frame lokal (~17 jam) -> per shot ~1-2 jam dinding.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'Slug episode', default: 'ep01-dont-answer-the-well' }
+      fps_step: { description: 'Step frame (1=30fps, 2=preview)', default: '1' }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: m
+        run: echo "matrix=$(node scripts/shot-matrix.mjs '${{ inputs.episode }}')" >> "$GITHUB_OUTPUT"
+  render-shot:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: pip install numpy pillow faster-whisper
+      - name: Siapkan episode (engine + three.js + toon base)
+        run: bash scripts/prepare-episode.sh "${{ inputs.episode || 'ep01-dont-answer-the-well' }}"
+      - name: Render shot ${{ matrix.shot }} (frame ${{ matrix.a }}-${{ matrix.b }})
+        working-directory: build/${{ inputs.episode }}
+        env: { RESUME: '1' }
+        run: node render.mjs frames "${{ matrix.a }}-${{ matrix.b }}" "${{ inputs.fps_step }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ inputs.episode }}-shot${{ matrix.shot }}
+          path: build/${{ inputs.episode }}/frames/
+          retention-days: 7

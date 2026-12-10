@@ -1,0 +1,38 @@
+name: Stills / storyboard sheet
+# Gerbang bukti: still tengah tiap shot + contact sheet, sebelum render penuh.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'Slug episode', default: 'ep01-dont-answer-the-well' }
+  push:
+    paths: ['episodes/**/story.js', 'engine/**']
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: pip install numpy pillow faster-whisper
+      - name: Siapkan episode (engine + three.js + toon base)
+        run: bash scripts/prepare-episode.sh "${{ inputs.episode || 'ep01-dont-answer-the-well' }}"
+      - name: Render still tengah shot
+        working-directory: build/${{ inputs.episode || 'ep01-dont-answer-the-well' }}
+        run: |
+          FRAMES=$(node -e "const s=require('fs').readFileSync('web/story.js','utf8');const m=s.match(/SHOTS\s*=\s*(\[[\s\S]*?\n\])/);console.log(eval(m[1]).map(x=>Math.round((x.a+x.b)/2)).join(','))")
+          node render.mjs stills "$FRAMES"
+          python3 sheet.py stills sheet.jpg || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ inputs.episode || 'ep01-dont-answer-the-well' }}
+          path: build/${{ inputs.episode || 'ep01-dont-answer-the-well' }}/stills/
+          retention-days: 14

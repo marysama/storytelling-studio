@@ -1,0 +1,22 @@
+name: Jadwal upload (placeholder aman)
+# PLACEHOLDER: belum mengunggah apa pun. Aktifkan hanya setelah user
+# menghubungkan YouTube/Facebook sendiri via OAuth dan menyimpan token
+# sebagai GitHub Actions Secrets (bukan di repo). Lihat REPO-PLAN.md.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '0 11,23 * * *'   # 2x/hari WIB, aktifkan nanti
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek kesiapan (tanpa kredensial = berhenti aman)
+        env:
+          YT_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$YT_TOKEN" ]; then
+            echo "Belum ada secret YOUTUBE_REFRESH_TOKEN. Upload dilewati (aman)."
+            exit 0
+          fi
+          echo "Token ada. Implementasi upload menyusul setelah OAuth user."

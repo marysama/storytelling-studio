@@ -1,0 +1,27 @@
+name: Laporan analytics mingguan (placeholder)
+# PLACEHOLDER: membuat laporan kosong terjadwal. Isi data asli setelah
+# akun terhubung via OAuth + secret. Tanpa kredensial tidak gagal.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'   # Senin 09:00 WIB
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat laporan mingguan
+        run: |
+          mkdir -p reports
+          DATE=$(date +%F)
+          cat > "reports/analytics-$DATE.md" <<EOF
+          # Analytics mingguan $DATE
+          - Views / retention / subs: (menunggu akun terhubung)
+          - Format lanjut / berhenti: (diisi dari data)
+          EOF
+          cat "reports/analytics-$DATE.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analytics-report
+          path: reports/
+          retention-days: 90

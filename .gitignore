@@ -1,0 +1,12 @@
+node_modules/
+build/
+vendor/
+*.mp4
+frames/
+stills/
+out/
+__pycache__/
+.env
+*.wav
+!episodes/**/mix.wav
+.DS_Store
