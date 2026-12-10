@@ -131,7 +131,7 @@ const deck = add(tbox(HALF * 2 - 2, 0.28, BW * 2, 1), M.plank, 0, DECK - 0.14, 0
 M.plank.map.rotation = Math.PI / 2;
 // stringers and cap beams
 for (const z of [-1.6, 0, 1.6]) add(tbox(HALF * 2 - 4, 0.45, 0.35, 2), M.beam, 0, DECK - 0.5, z, world);
-const PILES_X = [-12, -6, 0, 6, 12], piles = [];
+const PILES_X = [], piles = []; // ep01: tiang jembatan roman dihapus, menutupi karakter (staging pohon)
 for (const x of PILES_X) {
   add(tbox(0.5, 0.45, BW * 2 + 0.6, 2), M.beam, x, DECK - 0.95, 0, world);
   for (const z of [-1.8, 0, 1.8]) {
