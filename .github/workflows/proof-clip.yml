@@ -1,0 +1,58 @@
+name: Proof clip (dialog emosi)
+# Klip bukti 20 dtk: shot rule (nenek) + shot answer (Mia), matrix 2 job paralel.
+on:
+  workflow_dispatch:
+jobs:
+  render-part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: a, range: '1140-1439' }
+          - { part: b, range: '4200-4499' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/prepare-episode.sh ep01-dont-answer-the-well
+      - name: Render part ${{ matrix.part }}
+        working-directory: build/ep01-dont-answer-the-well
+        run: node render.mjs frames-${{ matrix.part }} "${{ matrix.range }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-frames-${{ matrix.part }}
+          path: build/ep01-dont-answer-the-well/frames-${{ matrix.part }}/
+          retention-days: 7
+  finish:
+    needs: render-part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: proof-frames-a, path: fa }
+      - uses: actions/download-artifact@v4
+        with: { name: proof-frames-b, path: fb }
+      - name: Encode klip bukti + audio + subtitle
+        run: |
+          mkdir -p seq out
+          i=0; for f in $(ls fa/*.jpg | sort) $(ls fb/*.jpg | sort); do printf -v n "%04d" $i; cp "$f" "seq/f$n.jpg"; i=$((i+1)); done
+          echo "frames: $i"
+          ffmpeg -y -framerate 30 -i seq/f%04d.jpg -i episodes/ep01-dont-answer-the-well/proof.wav \
+            -vf "subtitles=episodes/ep01-dont-answer-the-well/proof.srt:force_style='FontName=DejaVu Sans,FontSize=13,Bold=1,PrimaryColour=&HFFFFFF,OutlineColour=&H80000000,BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=36'" \
+            -c:v libx264 -pix_fmt yuv420p -crf 20 -preset medium \
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 160k -shortest out/proof-clip.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/proof-clip.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-clip
+          path: out/proof-clip.mp4
+          retention-days: 14
