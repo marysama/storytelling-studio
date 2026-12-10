@@ -2,6 +2,8 @@ name: Proof clip (dialog emosi)
 # Klip bukti 20 dtk: shot rule (nenek) + shot answer (Mia), matrix 2 job paralel.
 on:
   workflow_dispatch:
+    inputs:
+      episode: { description: 'Slug episode', default: 'ep01-dont-answer-the-well' }
 jobs:
   render-part:
     runs-on: ubuntu-latest
