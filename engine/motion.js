@@ -36,10 +36,10 @@ export const camFromKeys = (K, f, { creep = 0.0012, kicks = [] } = {}) => {
   return c;
 };
 /** Idle life for a card: breathing bob + small sway, deterministic per seed. Use on EVERY on-screen character. */
-export const idle = (f, seed = 1) => ({
-  bob: 0.006 * Math.sin((f + seed * 11) * 0.11),
-  tilt: 1.2 * Math.sin((f + seed * 7) * 0.05),
-  headTilt: 1.5 * Math.sin((f + seed * 5) * 0.037 + 1),
+export const idle = (f, seed = 1) => ({ // napas pelan saja, TANPA getar (keluhan user 10 Des)
+  bob: 0.0025 * Math.sin((f + seed * 11) * 0.045),
+  tilt: 0.35 * Math.sin((f + seed * 7) * 0.02),
+  headTilt: 0.5 * Math.sin((f + seed * 5) * 0.016 + 1),
 });
 /** Blink: 4-frame lid every 0.5-2.3 s. */
 export const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f + seed * 13) % per; return ph < 2 ? 0.5 : ph < 4 ? 1 : 0; };

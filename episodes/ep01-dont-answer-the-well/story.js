@@ -23,35 +23,38 @@ const smooth = M.smooth;
 export const LIGHTS = {
   day: { az: 125, el: 48, sky: '#c4d6f2', ground: '#7a8a5a', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 55, fogFar: 700,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', vig: 0.18, shadowExt: 16 },
-  golden: { az: 82, el: 26, sky: '#c8b490', ground: '#6a5a44', hemi: 1.02, sun: '#ffb46c', sunI: 2.4, fog: '#e8c49a', fogNear: 40, fogFar: 520,
-    skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.1, gain: '#fff2e2', waterDeep: '#3d5a86', waterShal: '#d99a6e',
-    glint: '#ffe2a8', vig: 0.26, shadowExt: 16 },
-  'night-blue': { az: 105, el: 38, sky: '#5a6f9e', ground: '#2c3444', hemi: 0.62, sun: '#a8c2e8', sunI: 0.95, fog: '#26334d', fogNear: 16, fogFar: 130,
-    skyTop: '#101c33', skyHor: '#2c3e5c', sunDisc: '#e8eef8', sunSize: 0.0022, sat: 0.94, lift: '#060a14', waterDeep: '#16283e', waterShal: '#2c4a66',
-    glint: '#cfe2ff', vig: 0.34, shadowExt: 15 },
-  'rain-night': { az: 105, el: 34, sky: '#4a5d84', ground: '#242c3a', hemi: 0.52, sun: '#93aed6', sunI: 0.75, fog: '#1e2a3f', fogNear: 10, fogFar: 85,
-    skyTop: '#0b1526', skyHor: '#24344e', sat: 0.9, lift: '#05080f', waterDeep: '#122136', waterShal: '#243e58',
-    glint: '#bcd4f2', vig: 0.38, shadowExt: 15 },
+  // Pencahayaan mencekam (10 Des, permintaan user): malam/hujan gelap, fog rapat, kontras+vignette
+  // kuat, satu-satunya sumber hangat = lentera teras / lampu gantung (PointLight di engine/main.js).
+  // Desain karakter TIDAK diubah — ini murni lighting/grade.
+  golden: { az: 82, el: 26, sky: '#c8b490', ground: '#6a5a44', hemi: 0.98, sun: '#ffb46c', sunI: 2.3, fog: '#e8c49a', fogNear: 34, fogFar: 300,
+    skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.08, gain: '#fff2e2', waterDeep: '#3d5a86', waterShal: '#d99a6e',
+    glint: '#ffe2a8', vig: 0.32, shadowExt: 16 },
+  'night-blue': { az: 105, el: 38, sky: '#46587e', ground: '#1e2635', hemi: 0.42, sun: '#a8c2e8', sunI: 0.62, fog: '#1b2740', fogNear: 9, fogFar: 72,
+    skyTop: '#0a1426', skyHor: '#223350', sunDisc: '#e8eef8', sunSize: 0.0022, sat: 0.86, gain: '#d3def2', lift: '#03060c', waterDeep: '#16283e', waterShal: '#2c4a66',
+    glint: '#cfe2ff', vig: 0.52, shadowExt: 15 },
+  'rain-night': { az: 105, el: 34, sky: '#394a6b', ground: '#181f2c', hemi: 0.34, sun: '#93aed6', sunI: 0.48, fog: '#141f31', fogNear: 6, fogFar: 50,
+    skyTop: '#060d1a', skyHor: '#1a2942', sat: 0.8, gain: '#c2d0ea', lift: '#02040a', waterDeep: '#122136', waterShal: '#243e58',
+    glint: '#bcd4f2', vig: 0.6, shadowExt: 15 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 const IX = 30;
 const CAMS = {
   hook: [{ f: 0, pos: [IX - 1.35, 1.18, 1.55], look: [IX - 1.9, 0.92, -1.5], fov: 40 },
          { f: 179, pos: [IX - 1.55, 1.12, 0.9], look: [IX - 1.95, 0.9, -1.5], fov: 38 }],
-  arrival: [{ f: 180, pos: [2.6, 2.1, 7.2], look: [0.1, 1.15, -1.2], fov: 46 },
-            { f: 599, pos: [2.2, 1.95, 6.4], look: [0.0, 1.12, -1.3], fov: 44 }],
-  warning: [{ f: 600, pos: [2.3, 1.8, 5.6], look: [0.55, 1.15, -0.6], fov: 44 },
-            { f: 1019, pos: [2.1, 1.72, 5.1], look: [0.6, 1.12, -0.6], fov: 42 }],
-  rule: [{ f: 1020, pos: [2.0, 1.68, 4.6], look: [1.0, 1.2, -0.8], fov: 43 },
-         { f: 1559, pos: [1.9, 1.62, 4.2], look: [1.1, 1.18, -0.8], fov: 41 }],
-  headman: [{ f: 1560, pos: [1.9, 0.75, 4.2], look: [0.15, 1.45, -0.8], fov: 43 },
-            { f: 1919, pos: [1.8, 0.82, 3.9], look: [0.2, 1.42, -0.8], fov: 41 }],
+  arrival: [{ f: 180, pos: [1.6, 2.45, 9.4], look: [0.0, 1.12, -1.7], fov: 48 },
+            { f: 599, pos: [0.9, 2.2, 8.4], look: [-0.1, 1.08, -1.8], fov: 46 }],
+  warning: [{ f: 600, pos: [0.7, 1.85, 7.4], look: [0.55, 1.15, -0.7], fov: 46 },
+            { f: 1019, pos: [0.55, 1.75, 6.7], look: [0.6, 1.12, -0.7], fov: 44 }],
+  rule: [{ f: 1020, pos: [0.2, 1.7, 5.6], look: [1.15, 1.2, -0.9], fov: 45 },
+         { f: 1559, pos: [0.35, 1.62, 5.0], look: [1.25, 1.18, -0.9], fov: 43 }],
+  headman: [{ f: 1560, pos: [-0.15, 0.62, 4.9], look: [0.15, 1.45, -0.8], fov: 45 },
+            { f: 1919, pos: [0.05, 0.7, 4.45], look: [0.2, 1.42, -0.8], fov: 43 }],
   skeptic: [{ f: 1920, pos: [IX - 0.15, 1.58, 3.55], look: [IX - 0.15, 1.22, -0.6], fov: 42 },
             { f: 2279, pos: [IX - 0.1, 1.52, 3.15], look: [IX - 0.15, 1.2, -0.6], fov: 40 }],
-  corridor: [{ f: 2280, pos: [IX + 1.5, 1.3, 1.6], look: [IX + 2.35, 0.95, -2.1], fov: 42 },
-             { f: 2699, pos: [IX + 1.7, 1.24, 0.9], look: [IX + 2.4, 0.93, -2.1], fov: 40 }],
-  flashlight: [{ f: 2700, pos: [-1.9, 1.8, 4.4], look: [1.2, 1.05, -0.9], fov: 44 },
-               { f: 3179, pos: [-1.1, 1.68, 3.8], look: [1.9, 1.05, -1.2], fov: 42 }],
+  corridor: [{ f: 2280, pos: [IX + 1.35, 1.32, 3.1], look: [IX + 2.3, 0.92, -2.1], fov: 43 },
+             { f: 2699, pos: [IX + 1.6, 1.26, 2.2], look: [IX + 2.35, 0.9, -2.1], fov: 41 }],
+  flashlight: [{ f: 2700, pos: [-2.1, 1.85, 5.2], look: [1.35, 1.0, -0.9], fov: 46 },
+               { f: 3179, pos: [-1.3, 1.7, 4.4], look: [2.0, 1.0, -1.2], fov: 44 }],
   well: [{ f: 3180, pos: [0.55, 1.95, 2.05], look: [2.55, 1.02, -1.45], fov: 46 },
          { f: 3539, pos: [0.85, 1.82, 1.6], look: [2.65, 1.0, -1.45], fov: 44 }],
   calm: [{ f: 3540, pos: [IX - 0.3, 1.85, 4.6], look: [IX - 0.35, 1.02, -1.0], fov: 46 },
@@ -60,8 +63,8 @@ const CAMS = {
            { f: 4199, pos: [IX + 0.25, 1.22, 3.15], look: [IX + 0.5, 0.93, -0.7], fov: 41 }],
   answer: [{ f: 4200, pos: [IX - 0.2, 1.52, 3.85], look: [IX - 0.2, 1.02, -0.35], fov: 44 },
            { f: 4499, pos: [IX - 0.18, 1.48, 3.6], look: [IX - 0.2, 1.0, -0.35], fov: 43 }],
-  morning: [{ f: 4500, pos: [IX, 1.95, 4.1], look: [IX, 0.9, -0.95], fov: 45 },
-            { f: 4919, pos: [IX, 1.88, 3.8], look: [IX, 0.88, -0.95], fov: 43 }],
+  morning: [{ f: 4500, pos: [IX, 2.05, 4.85], look: [IX, 0.85, -0.95], fov: 47 },
+            { f: 4919, pos: [IX, 1.95, 4.4], look: [IX, 0.83, -0.95], fov: 45 }],
   cliff: [{ f: 4920, pos: [2.8, 1.62, 3.15], look: [3.08, 1.42, -1.6], fov: 45 },
           { f: 5099, pos: [2.9, 1.55, 2.65], look: [3.1, 1.4, -1.6], fov: 43 }],
 };
@@ -122,7 +125,7 @@ export const actorsAt = (f, T) => {
       C('mother', { expr: 'worried', L: 'belly', R: 'belly' }, [-0.98, 0, -0.85]);
       C('mia', { expr: 'neutral', L: 'belly', R: 'belly', look: 0.4 }, [0.35, 0, 0.95]); break;
     case 'rule':
-      C('grandma', { expr: 'stern', L: 'hang', R: 'point', look: 0.5, headTilt: -3 }, [1.3, 0, -0.75]);
+      C('grandma', { expr: 'talk', L: 'hang', R: 'point', look: 0.5, headTilt: -1 }, [1.3, 0, -0.75]);
       C('mia', { expr: 'worried', L: 'belly', R: 'belly', look: 0.45 }, [0.4, 0, 0.55]);
       C('father', { expr: 'neutral', L: 'cross', R: 'cross' }, [-0.55, 0, -0.6]); break;
     case 'headman':
@@ -130,28 +133,28 @@ export const actorsAt = (f, T) => {
       C('father', { expr: 'squint', L: 'cross', R: 'cross', look: 0.45 }, [-0.55, 0, -0.25]);
       C('mother', { expr: 'worried', L: 'belly', R: 'belly' }, [-1.35, 0, -1.6]); break;
     case 'skeptic':
-      C('father', { expr: 'laugh', L: 'belly', R: 'point', tilt: q(3 * Math.sin(f * 0.4), 1), bob: q(Math.abs(Math.sin(f * 0.4)) * 0.02, 3) }, [IX - 0.52, 0, -0.35]);
+      C('father', { expr: 'laugh', L: 'belly', R: 'point', tilt: q(1.2 * Math.sin(f * 0.12), 1), bob: q(Math.abs(Math.sin(f * 0.12)) * 0.008, 3) }, [IX - 0.52, 0, -0.35]);
       C('mother', { expr: 'worried', L: 'cross', R: 'cross', look: -0.4 }, [IX + 0.5, 0, -0.8]); break;
     case 'corridor':
-      C('mia', { expr: 'shock', L: 'belly', R: 'belly', blink: 0, tilt: 0, headTilt: 0, bob: 0 }, [IX + 2.42, 0, -2.15]); break;
+      C('mia', { expr: f < 2340 ? 'shock' : 'worried', L: 'belly', R: 'belly', tilt: 0, headTilt: 0, bob: 0 }, [IX + 2.42, 0, -2.15]); break;
     case 'flashlight': { const p = fatherWalk(f), st = q(((f - 2700) / 24) % 1, 2);
       C('father', { expr: 'nervous', L: 'hang', R: 'point', flash: true, step: st, look: 0.5, facing: 1 }, p);
       C('mother', { expr: 'worried', L: 'belly', R: 'belly' }, [-3.95, 0.22, -2.95], { s: 0.9 });
       C('mia', { expr: 'plead', L: 'belly', R: 'belly' }, [-3.15, 0.22, -2.9], { s: 0.68 }); break; }
     case 'well':
-      C('father', { expr: 'shock', L: 'cheek', R: 'point', flash: true, blink: 0, tilt: -4, look: 0.55 }, [1.78, 0, -1.05]); break;
+      C('father', { expr: f < 3240 ? 'shock' : 'nervous', L: 'cheek', R: 'point', flash: true, tilt: -2, look: 0.55 }, [1.78, 0, -1.05]); break;
     case 'calm':
       C('father', { expr: 'relief', L: 'hip', R: 'hang' }, [IX - 0.95, 0, -0.25]);
       C('mother', { expr: 'smile', L: 'belly', R: 'belly' }, [IX + 0.8, 0, -1.35]);
       C('mia', { expr: 'worried', L: 'belly', R: 'belly', look: -0.65, blink: 0 }, [IX - 1.42, 0, -1.55]); break;
     case 'knock3':
-      C('mia', { expr: 'shock', L: 'cheek', R: 'cheek', blink: 0, look: 0.6 }, [IX + 0.32, 0, 0.8]); break;
+      C('mia', { expr: f < 3900 ? 'shock' : 'worried', L: 'cheek', R: 'cheek', look: 0.6 }, [IX + 0.32, 0, 0.8]); break;
     case 'answer':
-      C('mia', { expr: 'plead', L: 'belly', R: 'belly', look: 0.6, blink: 0 }, [IX - 0.25, 0, 0.3]);
-      C('father', { expr: 'shock', L: 'hang', R: 'hang', blink: 0 }, [IX - 0.95, 0, -0.55]);
-      C('mother', { expr: 'shock', L: 'cheek', R: 'cheek', blink: 0 }, [IX + 0.58, 0, -0.55]); break;
+      C('mia', { expr: 'talk', L: 'belly', R: 'belly', look: 0.6 }, [IX - 0.25, 0, 0.3]);
+      C('father', { expr: f < 4245 ? 'shock' : 'worried', L: 'hang', R: 'hang' }, [IX - 0.95, 0, -0.55]);
+      C('mother', { expr: f < 4245 ? 'shock' : 'worried', L: 'cheek', R: 'cheek' }, [IX + 0.58, 0, -0.55]); break;
     case 'morning':
-      C('mother', { expr: 'shock', L: 'cheek', R: 'cheek', blink: 0, look: 0.45 }, [IX - 1.05, 0, -1.7]);
+      C('mother', { expr: f < 4560 ? 'shock' : 'worried', L: 'cheek', R: 'cheek', look: 0.45 }, [IX - 1.05, 0, -1.7]);
       C('mia', { expr: 'worried', L: 'hang', R: 'hang', bunny: false, look: 0.45 }, [IX - 1.58, 0, -0.75]);
       C('father', { expr: 'nervous', L: 'hang', R: 'hang', look: -0.45 }, [IX + 1.18, 0, -1.7]);
       out.push({ key: 'bunnyChair', draw: (p) => T.bunnyCard(p), x: IX + 1.1, y: 0.44, z: -1.58, s: 0.58, tint, blob: false, shadow: false, order: 3 }); break;

@@ -152,3 +152,32 @@ export function radial(col = '0,0,0', a = 0.55) {
   gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.55, `rgba(${col},${a * 0.6})`); gr.addColorStop(1, `rgba(${col},0)`);
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c;
 }
+
+/** bamboo culm: green segments with pale nodes (vertical) */
+export function bamboo(seed = 31) {
+  const [c, g] = cv(128, 512), r = rng(seed);
+  g.fillStyle = '#5d8a3e'; g.fillRect(0, 0, 128, 512);
+  for (let i = 0; i < 90; i++) { g.strokeStyle = hsl(95 + r() * 20, 42, 30 + r() * 22, .55); g.lineWidth = 1 + r() * 3; const x = r() * 128; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + r() * 6 - 3, 512); g.stroke(); }
+  for (let y = 0; y <= 512; y += 128) { g.fillStyle = '#cfe0a8'; g.fillRect(0, y - 5, 128, 9); g.fillStyle = 'rgba(28,44,18,.85)'; g.fillRect(0, y + 4, 128, 4); }
+  g.fillStyle = 'rgba(255,255,240,.20)'; g.fillRect(18, 0, 16, 512);
+  return c;
+}
+/** tatami mat: woven straw with dark cloth border */
+export function tatami(seed = 32) {
+  const [c, g] = cv(256, 256), r = rng(seed);
+  g.fillStyle = '#c9bd8a'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 4) { g.fillStyle = hsl(46, 34, 62 + r() * 14, .7); g.fillRect(0, y, 256, 2); }
+  for (let i = 0; i < 500; i++) { g.fillStyle = hsl(48, 36, 52 + r() * 22, .5); g.fillRect(r() * 256, r() * 256, 6, 1.6); }
+  g.strokeStyle = '#33413a'; g.lineWidth = 18; g.strokeRect(9, 9, 238, 238);
+  return c;
+}
+/** shoji paper wall: warm paper + wooden lattice */
+export function shoji(seed = 33) {
+  const [c, g] = cv(256, 256), r = rng(seed);
+  g.fillStyle = '#efe3c8'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 36; i++) { g.fillStyle = hsl(42, 38, 82 + r() * 8, .5); g.beginPath(); g.ellipse(r() * 256, r() * 256, 12 + r() * 26, 8 + r() * 16, 0, 0, 7); g.fill(); }
+  g.fillStyle = '#6a4a2e';
+  for (let x = 0; x <= 256; x += 64) g.fillRect(x - 4, 0, 8, 256);
+  for (let y = 0; y <= 256; y += 64) g.fillRect(0, y - 4, 256, 8);
+  return c;
+}

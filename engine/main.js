@@ -3,7 +3,7 @@ import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
 
-const W = 720, H = 1280; // preset cepat benchmark 10 Des: 720p, DOF16, MSAA0, shadow1024, card600
+const W = 720, H = 1280; // preset cepat: 720p DOF16 MSAA0 shadow1024 card600
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -86,150 +86,236 @@ const sun = new THREE.DirectionalLight('#ffffff', 2); sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
 scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
+// Satu lampu hangat tunggal per set (horor: gelap + satu sumber hangat). Karakter = kartu
+// MeshBasic, jadi PointLight hanya menyentuh background — desain master tidak berubah.
+// Intensitas diskalakan applyLight menurut gelapnya preset (siang nyaris mati, malam penuh).
+const lanternLight = new THREE.PointLight('#ffb45e', 0, 11, 2); lanternLight.position.set(-1.85, 2.3, -2.35); scene.add(lanternLight); // lentera teras rumah
+const lampLight = new THREE.PointLight('#ffc06a', 0, 10, 2); lampLight.position.set(30.2, 2.75, -0.55); scene.add(lampLight); // lampu gantung interior
+let warmF = 0; // faktor gelap preset aktif, diisi applyLight
 
 // ---------- world ----------
-const DECK = 6, HALF = 26, BW = 2.3; // deck top height, half length, half width
+// "Don't Answer the Well" set: wooden house + yard + stone well + bamboo fence/laundry/forest,
+// plus a separate interior stage at x=30 (table, four chairs, window, door, corridor frame).
+const DECK = 0; // ground height (cards stand at y=0)
 const world = new THREE.Group(); scene.add(world);
-// river
-const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') } };
-const waterMat = new THREE.ShaderMaterial({
-  uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true,
-  vertexShader: `#include <fog_pars_vertex>
-    varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vec4 mvPosition = viewMatrix*w; gl_Position = projectionMatrix*mvPosition;
-    #include <fog_vertex>
-    }`,
-  fragmentShader: `#include <fog_pars_fragment>
-    uniform float t; uniform vec3 deep, shal, glint; varying vec3 vW;
-    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
-    void main(){ vec2 p = vW.xz*vec2(.35,.12) + vec2(0., -t*.25);
-      float n = noise(p) * .6 + noise(p*2.3 + 7.) * .4; float edge = smoothstep(10., 17., abs(vW.x));
-      vec3 c = mix(deep, shal, .35 + .4*n + .4*edge);
-      float streak = smoothstep(.72, .78, noise(vW.xz*vec2(.8,.09) + vec2(0., -t*.6))) * (1.-edge*.5);
-      c = mix(c, glint, streak*.75);
-      gl_FragColor = vec4(c,1.);
-      #include <fog_fragment>
-    }`,
-});
-const water = new THREE.Mesh(new THREE.PlaneGeometry(60, 2300), waterMat); water.rotation.x = -Math.PI / 2; water.position.y = 0;
-water.userData.nd = waterNd; water.receiveShadow = false; scene.add(water);
-// banks: flat top at DECK, slope to the water
-const bankGeo = (s) => { // s=-1 near (x<0), +1 far
-  const shape = new THREE.Shape(); shape.moveTo(14.5 * s, -1.2); shape.lineTo(20.5 * s, DECK - 0.02); shape.lineTo(1150 * s, DECK - 0.02); shape.lineTo(1150 * s, -1.2);
-  const g = new THREE.ExtrudeGeometry(shape, { depth: 2300, bevelEnabled: false }); g.translate(0, 0, -1150); return g;
+const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') } }; // kept for applyLight; no river in this set
+const WM = {
+  wall: texM(P.planks(21), 1, 1), wallDark: texM(P.planks(22), 1, 1, '#9a7a5c'),
+  beam: texM(P.beam(23, [28, 42, 34]), 1, 1), roofDark: texM(P.roof(24), 2, 2, '#7e8aa0'),
+  stoneMoss: texM(P.mossy(P.stone(25), 26, 1.4), 2, 1), stone: texM(P.stone(25), 1, 1),
+  grass: texM(P.grass(27), 26, 26), dirt: texM(P.dirt(28), 8, 8),
+  bamboo: texM(P.bamboo(31), 1, 3), bambooPale: texM(P.bamboo(34), 1, 2, '#d8e2b0'),
+  tatami: texM(P.tatami(32), 3, 2), shoji: texM(P.shoji(33), 2, 1),
+  plasterWarm: texM(P.plaster(35, 36), 2, 1),
+  leaf: toon({ color: '#3e6b34' }), leafDark: toon({ color: '#2e5429' }), bush: toon({ color: '#4c7a38' }),
+  trunk: toon({ color: '#5a4230' }), hill: toon({ color: '#4a6b46' }), mount: toon({ color: '#5d7186' }),
+  wood: toon({ color: '#7a5434' }), woodDark: toon({ color: '#4e3520' }), doorM: toon({ color: '#5f3d24' }),
+  black: toon({ color: '#10141c' }), iron: toon({ color: '#3c4048' }),
+  puddle: new THREE.MeshBasicMaterial({ color: '#7fa6c4', transparent: true, opacity: 0.42, fog: true }),
+  paneNight: new THREE.MeshBasicMaterial({ color: '#1a2c47', fog: true }),
+  paneWarm: new THREE.MeshBasicMaterial({ color: '#ffcf87', fog: true }),
+  glow: new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,205,120', 0.95)), transparent: true, depthWrite: false, fog: false }),
+  beamCone: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0.16, depthWrite: false, fog: false, side: THREE.DoubleSide }),
 };
-const bankMat = M.grass.clone(); bankMat.map = M.grass.map.clone(); bankMat.map.repeat.set(0.25, 0.25); bankMat.map.needsUpdate = true;
-for (const s of [-1, 1]) add(bankGeo(s), [M.dirt, bankMat], 0, 0, 0, world, { cast: false });
-// path from the gate to the village (near bank)
-const road = add(new THREE.PlaneGeometry(40, 4.2), M.dirt, -46, DECK + 0.01, 0, world, { cast: false }); road.rotation.x = -Math.PI / 2;
-const road2 = add(new THREE.PlaneGeometry(40, 4.2), M.dirt, 46, DECK + 0.01, 0, world, { cast: false }); road2.rotation.x = -Math.PI / 2;
-// stone abutments
-for (const s of [-1, 1]) add(tbox(7, DECK + 1.5, 6.4, 2.4), M.stone, s * 21.2, (DECK - 1.5) / 2 - 0.25, 0, world);
-// deck
-const deck = add(tbox(HALF * 2 - 2, 0.28, BW * 2, 1), M.plank, 0, DECK - 0.14, 0, world);
-{ const uv = deck.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i), uv.getY(i)); }
-M.plank.map.rotation = Math.PI / 2;
-// stringers and cap beams
-for (const z of [-1.6, 0, 1.6]) add(tbox(HALF * 2 - 4, 0.45, 0.35, 2), M.beam, 0, DECK - 0.5, z, world);
-const PILES_X = [], piles = []; // ep01: tiang jembatan roman dihapus, menutupi karakter (staging pohon)
-for (const x of PILES_X) {
-  add(tbox(0.5, 0.45, BW * 2 + 0.6, 2), M.beam, x, DECK - 0.95, 0, world);
-  for (const z of [-1.8, 0, 1.8]) {
-    const g = new THREE.CylinderGeometry(0.3, 0.34, DECK + 1.2, 12, 1); const pm = add(g, z === 0 ? M.rotB : M.rot, x, (DECK - 1.2) / 2 - 0.6, z, world);
-    piles.push(pm);
-  }
-  // X braces across the bent
-  for (const s of [-1, 1]) { const b = add(tbox(0.18, 6.0, 0.22, 2), M.beamDark, x + 0.32, 2.8, 0, world); b.rotation.x = s * Math.atan2(3.6, 5.6); }
-}
-// longitudinal diagonal braces between bents (one breaks in shot 8)
-const braces = [];
-for (let i = 0; i < PILES_X.length - 1; i++) for (const z of [-1.8, 1.8]) {
-  const x0 = PILES_X[i], x1 = PILES_X[i + 1], L = Math.hypot(6, 3.4);
-  const b = add(tbox(L, 0.22, 0.18, 2), M.beamDark, (x0 + x1) / 2, 3.2, z + Math.sign(z) * 0.36, world); b.rotation.z = (i % 2 ? 1 : -1) * Math.atan2(3.4, 6);
-  braces.push(b);
-}
-// bracket fungus + hanging moss on piles (3D, inked)
-const fung = toon({ color: '#e9dcb8' }), mossM = toon({ color: '#557a2e' });
-{ const r = P.rng(31); for (const pm of piles) for (let k = 0; k < 4; k++) {
-  const y = 1 + r() * 3.5, a = r() * 6.28, f = add(new THREE.SphereGeometry(0.22 + r() * 0.12, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), fung, pm.position.x + Math.cos(a) * 0.3, y, pm.position.z + Math.sin(a) * 0.3, world);
-  f.scale.set(1, 0.35, 1); f.rotation.y = a;
-  if (k < 2) { const mo = add(new THREE.ConeGeometry(0.12, 0.6 + r() * 0.5, 5), mossM, pm.position.x + Math.cos(a + 2) * 0.32, DECK - 1.4 - r() * 0.4, pm.position.z + Math.sin(a + 2) * 0.32, world); mo.rotation.x = Math.PI; }
-} }
-// railings
-for (let x = -HALF + 2; x <= HALF - 2; x += 2.5) for (const z of [-BW + 0.12, BW - 0.12]) add(tbox(0.16, 1.15, 0.16, 1), M.beam, x, DECK + 0.57, z, world);
-for (const z of [-BW + 0.12, BW - 0.12]) { add(tbox(HALF * 2 - 4, 0.16, 0.2, 2), M.beam, 0, DECK + 1.12, z, world); add(tbox(HALF * 2 - 4, 0.1, 0.12, 2), M.beam, 0, DECK + 0.6, z, world); }
-// gate at the near end (x=-20.2)
-const gate = new THREE.Group(); world.add(gate);
-const gateStone = [];
-for (const z of [-2.95, 2.95]) { gateStone.push(add(tbox(1.1, 5.2, 1.1, 1.6), M.stone, -20.2, DECK + 2.6, z, gate)); gateStone.push(add(tbox(1.4, 0.4, 1.4, 1.6), M.stone, -20.2, DECK + 5.3, z, gate)); }
-gateStone.push(add(tbox(1.2, 0.9, 7.2, 1.6), M.stone, -20.2, DECK + 5.9, 0, gate));
-const eagle = add(new THREE.ConeGeometry(0.35, 0.9, 4), M.bronze, -20.2, DECK + 6.8, 0, gate);
-// banner pole + banner
-const bannerG = new THREE.Group(); bannerG.position.set(-22.6, DECK, -3.3); world.add(bannerG);
-add(new THREE.CylinderGeometry(0.07, 0.07, 6.2, 8), M.wood, 0, 3.1, 0, bannerG);
-add(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 8), M.wood, 0, 5.9, 0, bannerG).rotation.x = Math.PI / 2;
-const bannerCloth = add(new THREE.PlaneGeometry(1.4, 2.8, 8, 8), M.banner, 0.06, 4.4, 0, bannerG); bannerCloth.rotation.y = Math.PI / 2;
-bannerCloth.userData.cloth = bannerCloth.geometry.attributes.position.array.slice();
-// guard hut next to the gate
-const hut = new THREE.Group(); hut.position.set(-25.5, DECK, -6.2); world.add(hut);
-add(tbox(4, 3.2, 3.4, 2), M.stone, 0, 1.6, 0, hut);
-const hr = add(new THREE.ConeGeometry(3.2, 1.6, 4), M.roof, 0, 4.0, 0, hut); hr.rotation.y = Math.PI / 4; hr.scale.set(1, 1, 0.85);
-add(box(1, 1.9, 0.1), M.door, 0.6, 0.95, 1.72, hut);
-// temple on the far hill
-const TEMPLE = new THREE.Vector3(62, 0, -16);
-const hill = add(new THREE.SphereGeometry(30, 32, 16), M.hill, TEMPLE.x + 4, -10, TEMPLE.z - 4, world, { cast: false }); hill.scale.set(1, 0.85, 0.8);
-const temple = new THREE.Group(); temple.position.set(TEMPLE.x, 15.2, TEMPLE.z); temple.rotation.y = rx(-80); world.add(temple);
-add(tbox(14, 1.6, 22, 2), M.marbleTop, 0, 0.8, 0, temple);
-for (let i = 0; i < 4; i++) add(tbox(14 - i * 0.0, 0.3, 1.4, 2), M.marbleTop, 0, 0.15 + i * 0.3, 11.3 + i * -0.0 + 0.7 - i * 0.35, temple);
-const cella = add(tbox(9, 7, 13, 2), M.plaster, 0, 5.1, -3.5, temple);
-const columns = [];
-const colGeo = new THREE.CylinderGeometry(0.55, 0.62, 7, 14); colGeo.translate(0, 3.5, 0);
-const colPos = [];
-for (let i = 0; i < 6; i++) colPos.push([-5.6 + i * 2.24, 9.5]);
-for (let i = 0; i < 5; i++) { colPos.push([-5.6, 7 - i * 3.6]); colPos.push([5.6, 7 - i * 3.6]); }
-for (const [x, z] of colPos) { const c = add(colGeo, M.marble, x, 1.6, z, temple); c.userData.base = c.position.clone(); columns.push(c); }
-const entab = add(tbox(13, 1.1, 21, 2), M.marbleTop, 0, 9.15, -0.5, temple);
-const pedShape = new THREE.Shape(); pedShape.moveTo(-6.8, 0); pedShape.lineTo(6.8, 0); pedShape.lineTo(0, 2.6); pedShape.closePath();
-const roofG = new THREE.Group(); roofG.position.set(0, 9.7, -0.5); temple.add(roofG);
-const ped = add(new THREE.ExtrudeGeometry(pedShape, { depth: 21.6, bevelEnabled: false }), M.marbleTop, 0, 0, -10.8, roofG);
-for (const s of [-1, 1]) { const rf = add(tbox(7.4, 0.35, 22.2, 2), M.roof, s * 3.35, 1.3, 0, roofG); rf.rotation.z = -s * Math.atan2(2.6, 6.8); }
-entab.userData.base = entab.position.clone(); roofG.userData.base = roofG.position.clone();
-// village houses (near bank) + a few far ones
-const houses = [];
-const house = (x, z, w, d, h, rot, mat = M.plaster) => {
-  const g = new THREE.Group(); g.position.set(x, DECK, z); g.rotation.y = rot; world.add(g);
-  add(tbox(w, h, d, 2), mat, 0, h / 2, 0, g);
-  const rf = add(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.5, 1.8, 4), M.roof, 0, h + 0.9, 0, g); rf.rotation.y = Math.PI / 4; rf.scale.set(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
-  add(box(0.9, 1.8, 0.1), M.door, 0, 0.9, d / 2 + 0.03, g, { cast: false });
-  for (const s of [-1, 1]) add(box(0.6, 0.7, 0.1), M.window, s * w * 0.3, h * 0.62, d / 2 + 0.03, g, { cast: false });
-  houses.push(g); return g;
-};
-const rh = P.rng(12);
-[[-34, -12], [-41, 9], [-48, -14], [-56, 6], [-63, -20], [-70, 0], [-52, 24], [-75, 18]].forEach(([x, z], i) =>
-  house(x, z, 4 + rh() * 3, 4 + rh() * 2.5, 3.2 + rh() * 2.4, rh() * 0.6 - 0.3 + (z > 0 ? Math.PI : 0), i % 2 ? M.plaster : M.plaster2));
-[[34, 14], [42, 24], [36, -30], [48, 32], [30, 30]].forEach(([x, z], i) => house(x, z, 4 + rh() * 3, 4 + rh() * 2, 3 + rh() * 2, rh() * 3, i % 2 ? M.plaster2 : M.plaster));
-// trees
-const cypress = (x, z, h = 7, y = DECK) => { const g = new THREE.Group(); g.position.set(x, y, z); world.add(g); add(new THREE.CylinderGeometry(0.15, 0.2, 1, 6), M.trunk, 0, 0.5, 0, g); const c = add(new THREE.SphereGeometry(1, 10, 10), M.cypress, 0, 0.9 + h / 2, 0, g); c.scale.set(0.95, h / 2, 0.95); return g; };
-const pine = (x, z, h = 6, y = DECK) => { const g = new THREE.Group(); g.position.set(x, y, z); world.add(g); const t = add(new THREE.CylinderGeometry(0.2, 0.3, h, 6), M.trunk, 0, h / 2, 0, g); t.rotation.z = 0.08; const c = add(new THREE.SphereGeometry(1, 12, 8), M.pine, 0.3, h + 0.3, 0, g); c.scale.set(3.2, 1.1, 3.2); return g; };
-const rt = P.rng(44);
-for (let i = 0; i < 34; i++) { const x = -(24 + rt() * 70), z = (rt() - 0.5) * 120; if (Math.abs(z) < 5 && x > -60) continue; (i % 3 ? cypress : pine)(x, z, 5 + rt() * 4); }
-for (let i = 0; i < 30; i++) { const x = 24 + rt() * 70, z = (rt() - 0.5) * 140; if (Math.abs(z) < 5 && x < 60) continue; if (Math.hypot(x - TEMPLE.x, z - TEMPLE.z) < 22) continue; (i % 3 ? cypress : pine)(x, z, 5 + rt() * 4); }
-for (let i = 0; i < 8; i++) { const a = rt() * 6.28; cypress(TEMPLE.x + Math.cos(a) * 16, TEMPLE.z + Math.sin(a) * 14, 6 + rt() * 3, 13); }
-for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1; if (s < 0) { rt(); rt(); rt(); continue; } add(new THREE.SphereGeometry(0.9 + rt() * 0.8, 10, 8), M.bush, s * (21.5 + rt() * 12), DECK + 0.3, (rt() - 0.5) * 60, world).scale.y = 0.7; }
-// rolling hills + mountains (far)
-for (let i = 0; i < 16; i++) { const a = rt() * Math.PI * 2, d = 160 + rt() * 160; const h = add(new THREE.SphereGeometry(40 + rt() * 40, 20, 10), i % 2 ? M.hill : M.hillFar, Math.cos(a) * d, -12, Math.sin(a) * d, world, { cast: false }); h.scale.y = 0.5 + rt() * 0.3; }
-for (let i = 0; i < 14; i++) { const a = rt() * Math.PI * 2, d = 520 + rt() * 200, hh = 120 + rt() * 120, r_ = 110 + rt() * 70; const g = new THREE.Group(); g.position.set(Math.cos(a) * d, -5, Math.sin(a) * d); world.add(g); add(new THREE.ConeGeometry(r_, hh, 7), M.mount, 0, hh / 2, 0, g, { cast: false }); add(new THREE.ConeGeometry(r_ * 0.3, hh * 0.3, 7), M.snow, 0, hh * 0.86, 0, g, { cast: false }); }
+const B = (w, h, d, mat, x, y, z, parent = world, opts = {}) => add(tbox(w, h, d, 2), mat, x, y, z, parent, opts);
+const CY = (r0, r1, h, mat, x, y, z, parent = world, seg = 12, opts = {}) => add(new THREE.CylinderGeometry(r0, r1, h, seg), mat, x, y, z, parent, opts);
+const noNd = (m) => { m.userData.ndSkip = true; m.castShadow = false; return m; };
 
+// ground, yard, path, puddles
+const ground = add(new THREE.CircleGeometry(90, 40), WM.grass, 0, -0.02, -6, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
+const yard = add(new THREE.CircleGeometry(9.5, 32), WM.dirt, 0, 0.0, -1.5, world, { cast: false }); yard.rotation.x = -Math.PI / 2; yard.scale.set(1.15, 0.85, 1);
+{ const r = P.rng(41);
+  for (let i = 0; i < 9; i++) { const s = CY(0.30 + r() * 0.10, 0.34 + r() * 0.10, 0.06, toon({ color: '#9a948a' }), -1.6 + i * 0.18 + Math.sin(i * 1.4) * 0.35, 0.035, 4.6 - i * 0.92, world, 9, { cast: false }); s.scale.z = 0.78; }
+  for (const [x, z, s] of [[1.9, 2.6, 0.95], [-3.6, 1.9, 0.8], [4.7, 0.5, 0.9], [-0.7, -2.5, 0.7], [2.3, -3.5, 0.8]]) {
+    const p = noNd(add(new THREE.CircleGeometry(s, 22), WM.puddle, x, 0.015, z, world, { cast: false })); p.rotation.x = -Math.PI / 2; p.scale.y = 0.62; p.renderOrder = 1;
+  }
+  for (let i = 0; i < 40; i++) { const x = (r() - 0.5) * 17, z = -8 + r() * 13; if ((Math.abs(x + 3.4) < 4 && z < -3) || (Math.abs(x) < 3.2 && z > -2.5)) continue;
+    const t = add(new THREE.ConeGeometry(0.10 + r() * 0.08, 0.24 + r() * 0.18, 6), i % 2 ? WM.bush : WM.leaf, x, 0.12, z, world, { cast: false }); t.rotation.z = (r() - 0.5) * 0.4; }
+  for (let i = 0; i < 12; i++) { const b = add(new THREE.SphereGeometry(0.5 + r() * 0.55, 10, 8), i % 2 ? WM.bush : WM.leafDark, (r() - 0.5) * 16.5, 0.32, -8.6 + r() * 1.6, world); b.scale.y = 0.68; }
+}
+
+// ---------- wooden house (back-left, front faces +z) ----------
+const house = new THREE.Group(); house.position.set(-3.4, 0, -6.2); world.add(house);
+B(7.2, 3.4, 5.0, WM.wall, 0, 1.7, 0, house);
+B(7.5, 0.35, 5.3, WM.beam, 0, 3.45, 0, house); // eave beam
+{ // gabled roof prism, ridge along x
+  const sh = new THREE.Shape(); sh.moveTo(-3.05, 0); sh.lineTo(3.05, 0); sh.lineTo(0, 1.85); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 8.3, bevelEnabled: false }); g.translate(0, 0, -4.15);
+  const roof = add(g, [WM.wallDark, WM.roofDark], 0, 3.55, 0, house); roof.rotation.y = Math.PI / 2;
+  B(8.5, 0.18, 0.34, WM.woodDark, 0, 5.42, 0, house); // ridge cap
+}
+// porch
+B(7.2, 0.22, 1.5, WM.wallDark, 0, 0.11, 3.2, house);
+for (const x of [-3.3, -1.1, 1.1, 3.3]) CY(0.09, 0.09, 2.5, WM.beam, x, 1.45, 3.85, house, 8);
+{ const pr = B(7.6, 0.14, 1.9, WM.roofDark, 0, 2.82, 3.35, house); pr.rotation.x = 0.22; }
+B(1.6, 0.16, 0.7, WM.stone, 0.4, 0.08, 4.25, house); // step
+// door + windows (warm panes, toggled by worldState via paneMats)
+const paneMats = [];
+const win = (parent, x, y, z, w = 1.15, h = 1.25) => {
+  B(w + 0.18, h + 0.18, 0.1, WM.woodDark, x, y, z, parent, { cast: false });
+  const pane = add(box(w, h, 0.06), WM.paneWarm, x, y, z + 0.04, parent, { cast: false }); paneMats.push(pane);
+  B(0.06, h, 0.05, WM.woodDark, x, y, z + 0.09, parent, { cast: false });
+  B(w, 0.06, 0.05, WM.woodDark, x, y, z + 0.09, parent, { cast: false });
+  const gl = noNd(add(new THREE.PlaneGeometry(w * 2.1, h * 2.1), WM.glow, x, y, z + 0.16, parent, { cast: false })); gl.renderOrder = 4; paneMats.push(gl);
+  return pane;
+};
+B(1.15, 2.25, 0.12, WM.doorM, 0.4, 1.32, 2.53, house, { cast: false });
+B(0.08, 2.25, 0.06, WM.woodDark, 0.4, 1.32, 2.61, house, { cast: false });
+{ const knob = add(new THREE.SphereGeometry(0.06, 8, 8), WM.iron, 0.82, 1.3, 2.64, house, { cast: false }); }
+win(house, -2.2, 1.95, 2.53); win(house, 2.5, 1.95, 2.53, 1.0, 1.1);
+// porch lantern
+const lantern = new THREE.Group(); lantern.position.set(1.55, 2.45, 3.8); house.add(lantern);
+CY(0.02, 0.02, 0.4, WM.iron, 0, 0.2, 0, lantern, 6, { cast: false });
+B(0.3, 0.38, 0.3, WM.paneWarm, 0, -0.15, 0, lantern, { cast: false });
+B(0.4, 0.07, 0.4, WM.woodDark, 0, 0.07, 0, lantern, { cast: false });
+const lanternGlow = noNd(add(new THREE.PlaneGeometry(1.7, 1.7), WM.glow, 0, -0.15, 0.1, lantern, { cast: false })); lanternGlow.renderOrder = 4;
+// crates + suitcases by the porch (arrival)
+B(0.85, 0.6, 0.55, toon({ color: '#8a5a34' }), -2.6, 0.52, 3.3, house);
+B(0.7, 0.5, 0.45, toon({ color: '#5d7a8a' }), -2.55, 1.07, 3.3, house);
+B(0.62, 0.85, 0.3, toon({ color: '#a03a34' }), 2.9, 0.65, 3.35, house);
+
+// ---------- stone well (right of yard) ----------
+const well = new THREE.Group(); well.position.set(3.1, 0, -1.6); world.add(well);
+{ const wall = add(new THREE.CylinderGeometry(1.06, 1.18, 1.05, 18, 1, true), WM.stoneMoss, 0, 0.52, 0, well); wall.material = WM.stoneMoss;
+  const rim = add(new THREE.TorusGeometry(1.04, 0.13, 10, 22), WM.stone, 0, 1.06, 0, well); rim.rotation.x = Math.PI / 2;
+  const dark = add(new THREE.CircleGeometry(1.0, 22), WM.black, 0, 0.94, 0, well, { cast: false }); dark.rotation.x = -Math.PI / 2;
+  CY(1.2, 1.32, 0.22, WM.stone, 0, 0.11, 0, well, 18); // base ring
+}
+const lidG = new THREE.Group(); lidG.position.set(-1.0, 1.12, 0); well.add(lidG); // pivots at left rim
+for (let i = 0; i < 5; i++) { const z = -0.72 + i * 0.36, len = 2 * Math.sqrt(Math.max(0.1, 1 - z * z)) * 0.98;
+  B(len, 0.09, 0.33, i % 2 ? WM.wallDark : WM.wall, 1.0, 0, z, lidG); }
+B(0.16, 0.07, 1.5, WM.beam, 0.45, 0.08, 0, lidG); B(0.16, 0.07, 1.5, WM.beam, 1.55, 0.08, 0, lidG);
+const hairG = new THREE.Group(); hairG.visible = false; well.add(hairG); // strand escaping the lid (shot 9)
+for (let i = 0; i < 7; i++) { const h = B(0.035, 0.55 + (i % 3) * 0.14, 0.035, WM.black, 0.72 + i * 0.07, 0.82, 0.88, hairG, { cast: false }); h.rotation.z = 0.12 * Math.sin(i * 2.1); }
+for (const s of [-1, 1]) CY(0.09, 0.11, 2.5, WM.beam, s * 1.28, 1.25, 0, well, 8);
+{ const bar = CY(0.075, 0.075, 2.85, WM.wood, 0, 2.42, 0, well, 8); bar.rotation.z = Math.PI / 2;
+  CY(0.16, 0.16, 0.7, WM.woodDark, 0, 2.42, 0, well, 10).rotation.z = Math.PI / 2; // drum
+  CY(0.022, 0.022, 1.15, WM.iron, 0.1, 1.85, 0, well, 6, { cast: false }); // rope
+  const bucket = CY(0.24, 0.19, 0.34, WM.wallDark, 0.1, 1.18, 0, well, 12); bucket.position.x = 1.45; bucket.position.y = 0.17; // bucket on ground beside
+}
+// moss blobs + rocks at the well base
+{ const r = P.rng(51); for (let i = 0; i < 8; i++) { const a = r() * 6.28;
+  const m = add(new THREE.SphereGeometry(0.16 + r() * 0.14, 8, 6), WM.leafDark, Math.cos(a) * 1.22, 0.14 + r() * 0.5, Math.sin(a) * 1.22, well, { cast: false }); m.scale.y = 0.55; } }
+
+// ---------- laundry line (left yard) ----------
+const laundry = new THREE.Group(); world.add(laundry);
+for (const x of [-6.3, -2.3]) { CY(0.06, 0.07, 2.35, WM.bambooPale, x, 1.17, 0.7, laundry, 8);
+  const arm = CY(0.04, 0.04, 0.8, WM.bambooPale, x, 2.28, 0.7, laundry, 6); arm.rotation.x = Math.PI / 2; }
+const clothG = new THREE.Group(); clothG.position.set(-4.3, 2.3, 0.7); laundry.add(clothG);
+{ const line = CY(0.016, 0.016, 4.0, WM.iron, 0, 0, 0, clothG, 5, { cast: false }); line.rotation.z = Math.PI / 2;
+  const cloth = (x, w, h, col) => { const c = B(w, h, 0.045, toon({ color: col }), x, -h / 2 - 0.02, 0, clothG, { cast: false }); c.rotation.z = 0.03 * Math.sin(x * 5); return c; };
+  cloth(-1.55, 0.85, 1.05, '#f0e4cc'); cloth(-0.55, 0.62, 0.8, '#e0a81e'); cloth(0.35, 0.8, 1.15, '#26355c'); cloth(1.25, 0.7, 0.9, '#b8c8d8'); cloth(1.85, 0.45, 0.6, '#c25a7a');
+}
+
+// ---------- bamboo fence ----------
+const fenceRun = (x0, z0, x1, z1) => {
+  const len = Math.hypot(x1 - x0, z1 - z0), n = Math.max(2, Math.round(len / 0.62));
+  for (let i = 0; i <= n; i++) { const t = i / n, h = 1.18 + ((i * 37) % 5) * 0.045;
+    CY(0.052, 0.058, h, i % 3 ? WM.bambooPale : WM.bamboo, x0 + (x1 - x0) * t, h / 2, z0 + (z1 - z0) * t, world, 7); }
+  for (const y of [0.45, 0.95]) { const rail = CY(0.04, 0.04, len, WM.bamboo, (x0 + x1) / 2, y, (z0 + z1) / 2, world, 6);
+    rail.rotation.z = Math.PI / 2; rail.rotation.y = -Math.atan2(z1 - z0, x1 - x0); }
+};
+fenceRun(-8.6, -9.8, 8.6, -9.8); fenceRun(-8.6, -9.8, -8.6, 4.4); fenceRun(8.6, -9.8, 8.6, 4.4);
+fenceRun(-8.6, 4.4, -2.4, 4.4); fenceRun(3.6, 4.4, 8.6, 4.4); // front fence with gate gap
+
+// ---------- bamboo forest + hills ----------
+{ const r = P.rng(61);
+  const stalk = (x, z, h) => { const s = CY(0.085 + r() * 0.05, 0.11 + r() * 0.05, h, r() < 0.6 ? WM.bamboo : WM.bambooPale, x, h / 2, z, world, 7);
+    s.rotation.z = (r() - 0.5) * 0.06;
+    for (let k = 0; k < 2; k++) { const lf = add(new THREE.SphereGeometry(0.58 + r() * 0.45, 9, 7), k ? WM.leaf : WM.leafDark, x + (r() - 0.5) * 0.9, h * (0.68 + k * 0.24), z + (r() - 0.5) * 0.5, world, { cast: false });
+      lf.scale.set(1.7, 0.36, 0.95); lf.rotation.y = r() * 3; } };
+  for (let i = 0; i < 40; i++) stalk(-16 + r() * 32, -11.5 - r() * 7, 7 + r() * 4.5);
+  for (let i = 0; i < 11; i++) { stalk(-10.5 - r() * 4, -9 + r() * 13, 6.5 + r() * 4); stalk(10.5 + r() * 4, -9 + r() * 13, 6.5 + r() * 4); }
+  for (let i = 0; i < 7; i++) { const a = r() * Math.PI * 2, d = 95 + r() * 70;
+    const h = add(new THREE.SphereGeometry(34 + r() * 26, 18, 10), i % 2 ? WM.hill : WM.mount, Math.cos(a) * d, -9, Math.sin(a) * d - 20, world, { cast: false }); h.scale.y = 0.48; }
+}
 // clouds: painted billboards far away (no fog, no ink)
 const clouds = [];
 { const r = P.rng(90);
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 11; i++) {
     const c = document.createElement('canvas'); c.width = 600; c.height = 400; const pen = new T.Pen(c.getContext('2d')); pen.ol = 0;
     pen.g.translate(300, 200); pen.g.scale(1.4, 1.2); pen.g.translate(-300, -200); T.fxCloud(pen, i + 1);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true, fog: false, depthWrite: false }));
-    const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 120 + r() * 160, Math.sin(a) * d); m.scale.setScalar(160 + r() * 140);
+    const a = r() * Math.PI * 2, d = 620 + r() * 220; m.position.set(Math.cos(a) * d, 130 + r() * 150, Math.sin(a) * d); m.scale.setScalar(170 + r() * 130);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
+
+// ---------- flashlight beam (worldState aims it) ----------
+const beam = noNd(add(new THREE.ConeGeometry(1.05, 4.6, 20, 1, true), WM.beamCone, 0, -10, 0, world, { cast: false }));
+beam.renderOrder = 6; beam.visible = false;
+const beamSpot = noNd(add(new THREE.CircleGeometry(0.85, 20), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,240,190', 0.9)), transparent: true, depthWrite: false, fog: false }), 0, -10, 0, world, { cast: false }));
+beamSpot.renderOrder = 6; beamSpot.visible = false;
+
+// ---------- interior stage (x=30): dining room / corridor ----------
+const IX = 30;
+const room = new THREE.Group(); room.position.set(IX, 0, 0); world.add(room);
+B(11, 0.16, 8.4, WM.wallDark, 0, -0.08, 0, room); // floor, top at y=0
+{ const tat = add(new THREE.PlaneGeometry(7.6, 4.6), WM.tatami, -0.4, 0.012, -0.4, room, { cast: false }); tat.rotation.x = -Math.PI / 2; tat.receiveShadow = true; }
+B(11, 4.4, 0.28, WM.plasterWarm, 0, 2.2, -3.35, room); // back wall
+B(0.28, 4.4, 8.4, WM.shoji, -5.2, 2.2, 0, room); // left shoji wall
+B(0.28, 4.4, 5.0, WM.plasterWarm, 5.2, 2.2, -1.6, room); // right wall (partial)
+B(11, 0.3, 0.4, WM.beam, 0, 4.35, -3.3, room); // top beam
+for (const x of [-5.0, -2.5, 0, 2.5, 5.0]) B(0.24, 4.4, 0.34, WM.beam, x, 2.2, -3.28, room, { cast: false });
+// window on back wall: night pane, moon, well silhouette outside
+const roomPane = (() => {
+  B(1.9, 1.7, 0.12, WM.woodDark, -2.3, 2.25, -3.18, room, { cast: false });
+  const pane = add(box(1.68, 1.48, 0.06), WM.paneNight, -2.3, 2.25, -3.14, room, { cast: false });
+  const moon = noNd(add(new THREE.CircleGeometry(0.2, 18), new THREE.MeshBasicMaterial({ color: '#f2ecd8', fog: false }), -2.85, 2.72, -3.09, room, { cast: false }));
+  // tiny well silhouette in the window
+  B(0.62, 0.34, 0.05, WM.black, -1.95, 1.78, -3.09, room, { cast: false });
+  B(0.07, 0.62, 0.05, WM.black, -2.28, 2.05, -3.09, room, { cast: false });
+  B(0.07, 0.62, 0.05, WM.black, -1.62, 2.05, -3.09, room, { cast: false });
+  B(0.8, 0.07, 0.05, WM.black, -1.95, 2.36, -3.09, room, { cast: false });
+  B(0.06, 1.48, 0.05, WM.woodDark, -2.3, 2.25, -3.08, room, { cast: false });
+  B(1.68, 0.06, 0.05, WM.woodDark, -2.3, 2.25, -3.08, room, { cast: false });
+  return pane;
+})();
+// door on back wall (right) — the knocking door; pivots for worldState
+B(1.3, 2.5, 0.14, WM.woodDark, 2.3, 1.25, -3.2, room, { cast: false });
+const roomDoor = new THREE.Group(); roomDoor.position.set(1.75, 0, -3.12); room.add(roomDoor);
+B(1.1, 2.35, 0.09, WM.doorM, 0.55, 1.18, 0, roomDoor, { cast: false });
+B(0.9, 0.08, 0.05, WM.woodDark, 0.55, 1.85, 0.07, roomDoor, { cast: false });
+B(0.9, 0.08, 0.05, WM.woodDark, 0.55, 0.55, 0.07, roomDoor, { cast: false });
+add(new THREE.SphereGeometry(0.055, 8, 8), WM.iron, 0.98, 1.15, 0.09, roomDoor, { cast: false });
+// wall clock + picture
+{ const clock = CY(0.34, 0.34, 0.07, toon({ color: '#f2ead8' }), 0.9, 3.15, -3.16, room, 20, { cast: false }); clock.rotation.x = Math.PI / 2;
+  B(0.05, 0.24, 0.04, WM.black, 0.9, 3.24, -3.1, room, { cast: false });
+  const hand = B(0.04, 0.3, 0.04, WM.black, 0.98, 3.12, -3.1, room, { cast: false }); hand.rotation.z = -1.1;
+  B(1.0, 0.75, 0.07, WM.woodDark, -4.2, 2.7, -3.18, room, { cast: false });
+  B(0.84, 0.59, 0.05, toon({ color: '#7fa6a0' }), -4.2, 2.7, -3.14, room, { cast: false });
+}
+// dining table + four chairs
+const chair = (x, z, rotY) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; room.add(g);
+  B(0.52, 0.07, 0.5, WM.wood, 0, 0.48, 0, g);
+  for (const [lx, lz] of [[-0.21, -0.2], [0.21, -0.2], [-0.21, 0.2], [0.21, 0.2]]) B(0.06, 0.48, 0.06, WM.woodDark, lx, 0.24, lz, g);
+  B(0.52, 0.62, 0.06, WM.wood, 0, 0.85, -0.24, g); B(0.4, 0.1, 0.05, WM.woodDark, 0, 1.02, -0.24, g, { cast: false });
+  return g; };
+B(2.7, 0.12, 1.45, WM.wood, 0.2, 0.78, -0.55, room);
+for (const [lx, lz] of [[-1.2, -1.15], [1.6, -1.15], [-1.2, 0.05], [1.6, 0.05]]) B(0.1, 0.78, 0.1, WM.woodDark, lx, 0.39, lz, room);
+chair(-0.7, 0.55, Math.PI); chair(1.1, 0.55, Math.PI); chair(-0.7, -1.65, 0); const chair4 = chair(1.1, -1.65, 0); // fourth chair (bunny sits here, shot 13)
+// bowls / teapot on table
+CY(0.16, 0.1, 0.1, toon({ color: '#b8c8d8' }), -0.5, 0.89, -0.6, room, 12, { cast: false });
+CY(0.16, 0.1, 0.1, toon({ color: '#e0a81e' }), 0.9, 0.89, -0.45, room, 12, { cast: false });
+add(new THREE.SphereGeometry(0.19, 12, 10), WM.iron, 0.25, 0.96, -0.7, room, { cast: false }).scale.y = 0.8;
+// hanging lamp over table
+const lamp = new THREE.Group(); lamp.position.set(0.2, 4.3, -0.55); room.add(lamp);
+CY(0.02, 0.02, 1.15, WM.iron, 0, -0.57, 0, lamp, 6, { cast: false });
+const lampShade = add(new THREE.ConeGeometry(0.52, 0.42, 16, 1, true), toon({ color: '#37505a', side: THREE.DoubleSide }), 0, -1.32, 0, lamp, { cast: false });
+const lampBulb = add(new THREE.SphereGeometry(0.13, 12, 10), WM.paneWarm, 0, -1.48, 0, lamp, { cast: false });
+const lampGlow = noNd(add(new THREE.PlaneGeometry(2.6, 2.6), WM.glow, 0, -1.5, 0.12, lamp, { cast: false })); lampGlow.renderOrder = 4;
+// wet footprints: door -> fourth chair (shot 13; toggled)
+const printsG = new THREE.Group(); printsG.visible = false; room.add(printsG);
+{ const pm = new THREE.MeshBasicMaterial({ color: '#2c3844', transparent: true, opacity: 0.75, fog: true });
+  for (let i = 0; i < 7; i++) { const t = i / 6, x = 2.25 + (1.15 - 2.25) * t + (i % 2 ? 0.17 : -0.17), z = -2.7 + (-1.35 + 2.7) * t;
+    const fp = noNd(add(new THREE.CircleGeometry(0.11, 12), pm, x, 0.02, z, printsG, { cast: false })); fp.rotation.x = -Math.PI / 2; fp.scale.set(0.72, 1.5, 1); fp.rotation.z = 0.5; fp.renderOrder = 1; } }
+// corridor doorframe in the foreground (shot 7 dolly)
+for (const s of [-1, 1]) B(0.3, 3.6, 0.34, WM.beam, s * 1.75, 1.8, 2.9, room);
+B(3.9, 0.34, 0.38, WM.beam, 0, 3.62, 2.9, room);
+B(1.5, 3.3, 0.1, WM.shoji, -2.65, 1.65, 2.9, room); // slid-open shoji panel
+// shelf with jars (left wall)
+B(0.5, 0.08, 2.2, WM.wood, -4.85, 1.9, -1.2, room);
+for (let i = 0; i < 4; i++) CY(0.14, 0.16, 0.34 + (i % 2) * 0.14, toon({ color: ['#a03a34', '#5d7a8a', '#e0a81e', '#6b4a8f'][i] }), -4.85, 2.12 + (i % 2) * 0.07, -2.0 + i * 0.55, room, 10, { cast: false });
+
 
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
@@ -325,6 +411,7 @@ function applyLight(L, f) {
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor); skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
   inkU.sat.value = L.sat; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
+  warmF = Math.min(1, Math.max(0.06, 1.35 - L.hemi)); // siang ~0.2, senja ~0.37, malam/hujan 0.93-1
   waterU.deep.value.set(L.waterDeep); waterU.shal.value.set(L.waterShal); waterU.glint.value.set(L.glint);
 }
 function placeSun(L, focus) {
@@ -336,31 +423,29 @@ function placeSun(L, focus) {
 }
 
 function worldState(S, f) {
-  // temple collapse
-  const k = S.collapse; // 0..1+
-  columns.forEach((c, i) => {
-    const ord = (i * 7) % columns.length, t = Math.min(1, Math.max(0, (k * 1.6 - ord / columns.length * 0.6)));
-    const e = t * t; c.rotation.set(0, 0, 0); c.position.copy(c.userData.base);
-    if (t > 0) { const dir = (i % 3) - 1 || 1; c.rotation.z = dir * e * 1.45; c.rotation.x = ((i % 2) * 2 - 1) * e * 0.35; c.position.y -= e * 0.4; }
-  });
-  const kr = Math.min(1, Math.max(0, k * 1.4 - 0.15)), er = kr * kr;
-  entab.position.copy(entab.userData.base); entab.position.y -= er * 7.6; entab.rotation.set(er * 0.1, 0, er * 0.22);
-  roofG.position.copy(roofG.userData.base); roofG.position.y -= er * 8.2; roofG.rotation.set(-er * 0.12, 0, -er * 0.38);
-  cella.scale.y = 1 - er * 0.45; cella.position.y = 5.1 - er * 1.6;
-  // banner: waves, falls in the collapse, gone later
-  bannerG.visible = S.banner !== 'gone';
-  bannerG.rotation.x = S.banner === 'fall' ? -Math.min(1.45, Math.pow(Math.max(0, S.bannerFall), 2) * 1.45) : 0;
-  const pa = bannerCloth.geometry.attributes.position, base = bannerCloth.userData.cloth;
-  for (let i = 0; i < pa.count; i++) { const x = base[i * 3], y = base[i * 3 + 1]; const amp = (1.4 - (y + 1.4)) * 0; pa.setZ(i, Math.sin(f * 0.18 + x * 3.2 + y * 1.3) * 0.08 * (x + 0.7)); }
-  pa.needsUpdate = true;
-  // age: moss / ivy on the gate and the hut
-  for (const m of gateStone) m.material = S.old ? M.stoneMoss : M.stone;
-  eagle.visible = !S.old;
-  // broken brace in shot 8
-  const br = braces[2]; if (br) { br.userData.p0 = br.userData.p0 || br.position.clone(); br.userData.r0 = br.userData.r0 ?? br.rotation.z;
-  br.position.copy(br.userData.p0); br.rotation.set(0, 0, br.userData.r0);
-  if (S.braceFall > 0) { const t = S.braceFall; br.position.y -= 0.5 * 9.8 * t * t * 0.55; br.position.x += t * 0.6; br.rotation.z = br.userData.r0 + t * 1.3; br.rotation.x = t * 0.5; br.visible = br.position.y > -0.4; }
-  else br.visible = true; }
+  lidG.rotation.z = S.lid || 0;                    // well lid ajar (shots 9/14)
+  hairG.visible = !!S.hair;                        // hair strand escaping the lid
+  clothG.rotation.z = Math.sin(f * 0.045) * 0.035; // laundry sway
+  clothG.rotation.x = Math.sin(f * 0.03 + 1) * 0.02;
+  const winOn = S.windows !== false;
+  for (const m of paneMats) { if (m.geometry.type === 'PlaneGeometry') m.visible = winOn; else m.material = winOn ? WM.paneWarm : WM.paneNight; }
+  lanternGlow.visible = winOn;
+  lanternLight.intensity = winOn ? 13 * warmF : 0; // kolam cahaya hangat di teras, sisanya gelap
+  roomPane.material = S.pane === 'day' ? WM.paneWarm : WM.paneNight;
+  const lampOn = S.lamp !== false;
+  lampGlow.visible = lampOn; lampBulb.material = lampOn ? WM.paneWarm : WM.iron;
+  lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
+  printsG.visible = !!S.prints;                    // wet footprints (shot 13)
+  roomDoor.rotation.y = S.door || 0;
+  if (S.beam) {                                    // flashlight cone: apex at hand, base on target
+    const from = new THREE.Vector3(...S.beam.from), to = new THREE.Vector3(...S.beam.to);
+    const len = from.distanceTo(to);
+    beam.visible = beamSpot.visible = true;
+    beam.position.copy(from).add(to).multiplyScalar(0.5);
+    beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), from.clone().sub(to).normalize());
+    beam.scale.set(len / 4.6, len / 4.6, len / 4.6);
+    beamSpot.position.copy(to).lerp(from, 0.04); beamSpot.lookAt(from);
+  } else beam.visible = beamSpot.visible = false;
   waterU.t.value = f / 30;
 }
 
