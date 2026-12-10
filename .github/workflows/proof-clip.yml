@@ -45,6 +45,8 @@ jobs:
         with: { name: proof-frames-b, path: fb }
       - name: Encode klip bukti + audio + subtitle
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          set -x
           mkdir -p seq out
           i=0; for f in $(ls fa/*.jpg | sort) $(ls fb/*.jpg | sort); do printf -v n "%04d" $i; cp "$f" "seq/f$n.jpg"; i=$((i+1)); done
           echo "frames: $i"
