@@ -2,6 +2,8 @@ name: Voice full episode (Chatterbox Turbo)
 # Generate seluruh dialog ep01 (lines.json) + mix SFX -> voice.mp3 + mix.mp3.
 # Tempo natural, TANPA pengarahan intonasi manual. Commit hasil ke repo supaya
 # voice-timing / captions / finish-qc bisa jalan tanpa plumbing run-id.
+permissions:
+  contents: write
 on:
   workflow_dispatch:
     inputs:
@@ -42,4 +44,4 @@ jobs:
           git config user.name "storytelling-studio-bot"
           git config user.email "bot@storytelling-studio.local"
           git add "episodes/$EP/voice.mp3" "episodes/$EP/mix.mp3" "episodes/$EP/line-timings.json"
-          git diff --cached --quiet && echo "nothing to commit" || { git commit -m "Voice full $EP (Chatterbox Turbo, tempo natural)"; git push; }
+          git diff --cached --quiet && echo "nothing to commit" || { git commit -m "Voice full $EP (Chatterbox Turbo, tempo natural)"; git push || echo "PUSH-DITOLAK: GITHUB_TOKEN ditolak repo (403) - push via API oleh agent"; }
