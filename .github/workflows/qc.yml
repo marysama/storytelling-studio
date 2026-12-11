@@ -1,0 +1,56 @@
+name: QC Gate (otomatis)
+# QC otomatis untuk MP4 final yang sudah ada — tanpa render ulang.
+# Jalankan manual dengan run_id workflow Finish + QC; workflow ini unduh
+# artifact final-<episode> dari run itu, lalu jalankan scripts/qc-auto.py:
+# avqa (loudness -14 LUFS, silence, black), video-qc-gate (static, noise,
+# pix_fmt), Silero VAD (speech coverage %), PySceneDetect (durasi shot),
+# cek story.js hujan-di-interior, CLIP zero-shot WARN-only.
+# Threshold terkalibrasi dari baseline video referensi — lihat header
+# scripts/qc-auto.py. Verdict FAIL = jangan publish sebelum revisi.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'Slug episode', default: 'ep01-dont-answer-the-well' }
+      finish_run_id: { description: 'Run ID workflow Finish + QC (artifact final-*)', required: true }
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh artifact final
+        uses: actions/download-artifact@v4
+        with:
+          name: final-${{ inputs.episode }}
+          path: build/${{ inputs.episode }}/final
+          run-id: ${{ inputs.finish_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install ffmpeg + Python QC tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q --upgrade pip
+          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install -q avqa==0.1.0 video-qc-gate==0.1.1 scenedetect silero-vad
+          # CLIP zero-shot (WARN-only, best-effort — gagal install = cek di-skip)
+          python3 -m pip install -q open_clip_torch || echo "open_clip gagal, CLIP check di-skip"
+          python3 scripts/qc-auto.py --version 2>/dev/null || true
+      - name: Jalankan QC gate
+        run: |
+          EP="${{ inputs.episode }}"
+          MP4="build/$EP/final/$EP.mp4"
+          ls -la "build/$EP/final/"
+          python3 scripts/qc-auto.py "$MP4" --episode "$EP" --out "build/$EP/qc" || echo "QC verdict FAIL (lihat qc_report.md)"
+          cat "build/$EP/qc/qc_report.md"
+      - name: Upload hasil QC
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qc-${{ inputs.episode }}
+          path: |
+            build/${{ inputs.episode }}/qc/qc_report.md
+            build/${{ inputs.episode }}/qc/qc_report.json
+            build/${{ inputs.episode }}/qc/qa_sheet.jpg
+          retention-days: 30

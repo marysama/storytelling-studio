@@ -38,18 +38,36 @@ jobs:
           else
             echo "WARNING: no captions, MP4 tanpa subtitle bakar"
           fi
+          # yuv420p TV-range eksplisit: frame JPEG full-range tanpa ini
+          # jadi yuvj420p dan video-qc-gate FAIL pix_fmt.
           ffmpeg -v error -y -framerate 30 -i "build/$EP/frames-all/f%04d.jpg" \
             -i "episodes/$EP/mix.mp3" -map 0:v:0 -map 1:a:0 \
-            -vf "format=yuv420p${SUB}" \
+            -vf "scale=in_range=full:out_range=tv,format=yuv420p${SUB}" \
             -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k \
             -af loudnorm=I=-14:TP=-1.5:LRA=7 -shortest -movflags +faststart \
             "build/$EP/out/$EP.mp4"
           bash scripts/qc.sh "build/$EP/out/$EP.mp4"
+      - name: QC gate otomatis
+        # Sama seperti workflow QC Gate, tapi jalan langsung habis encode
+        # supaya episode baru tidak lolos tanpa QC. FAIL tidak menggagalkan
+        # job (verdict dibaca di qc_report.md) — ubah ke `exit 1` bila mau
+        # gate ini memblokir upload.
+        run: |
+          EP="${{ inputs.episode }}"
+          python3 -m pip install -q --upgrade pip
+          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install -q avqa==0.1.0 video-qc-gate==0.1.1 scenedetect silero-vad
+          python3 -m pip install -q open_clip_torch || echo "open_clip gagal, CLIP check di-skip"
+          python3 scripts/qc-auto.py "build/$EP/out/$EP.mp4" --episode "$EP" --out "build/$EP/qc" || echo "QC verdict FAIL (lihat qc_report.md)"
+          cat "build/$EP/qc/qc_report.md"
       - uses: actions/upload-artifact@v4
         with:
           name: final-${{ inputs.episode }}
           path: |
             build/${{ inputs.episode }}/out/
+            build/${{ inputs.episode }}/qc/qc_report.md
+            build/${{ inputs.episode }}/qc/qc_report.json
+            build/${{ inputs.episode }}/qc/qa_sheet.jpg
             qa_sheet.jpg
             episodes/${{ inputs.episode }}/captions.srt
             episodes/${{ inputs.episode }}/captions.ass
