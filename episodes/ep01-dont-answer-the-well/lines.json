@@ -1,1 +1,394 @@
-[{"id":"l01","ref":"voice-ab/refs/ref-mia.wav","start_frame":20,"text":"Mom... someone's knocking. From the well.","who":"mia"},{"id":"l02","ref":"voice-ab/refs/ref-father.wav","start_frame":200,"text":"See? Big yard, fresh air!","who":"father"},{"id":"l03","ref":"voice-ab/refs/ref-grandma.wav","start_frame":620,"text":"You rented this house? Then listen carefully.","who":"grandma"},{"id":"l04","ref":"voice-ab/refs/ref-grandma.wav","start_frame":1040,"text":"If you hear knocking from the well after midnight, don't answer. If you answer, she knows you've come home.","who":"grandma"},{"id":"l05","ref":"voice-ab/refs/ref-headman.wav","start_frame":1580,"text":"She knows when a family comes home.","who":"headman"},{"id":"l06","ref":"voice-ab/refs/ref-father.wav","start_frame":1940,"text":"It's an old well. Wood knocks in the rain.","who":"father"},{"id":"l07","ref":"voice-ab/refs/ref-father.wav","start_frame":2720,"text":"Stay inside. I'll prove it.","who":"father"},{"id":"l08","ref":"voice-ab/refs/ref-father.wav","start_frame":3220,"text":"Hello?","who":"father"},{"id":"l09","ref":"voice-ab/refs/ref-father.wav","start_frame":3560,"text":"See? Nothing.","who":"father"},{"id":"l10","ref":"voice-ab/refs/ref-mia.wav","start_frame":4220,"text":"Dad? Is that you?","who":"mia"},{"id":"l11","ref":"voice-ab/refs/ref-mother.wav","start_frame":4520,"text":"Why are there four chairs?","who":"mother"}]
+[
+ {
+  "id": "l01",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 20,
+  "text": "Mom... someone's knocking. From the well.",
+  "who": "mia"
+ },
+ {
+  "id": "l12",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 120,
+  "text": "Mia! Not after dark!",
+  "who": "father"
+ },
+ {
+  "id": "l02",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 200,
+  "text": "See? Big yard, fresh air!",
+  "who": "father"
+ },
+ {
+  "id": "l13",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 290,
+  "text": "It looks smaller than the photos.",
+  "who": "mother"
+ },
+ {
+  "id": "l14",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 390,
+  "text": "Can I see the well? Please?",
+  "who": "mia"
+ },
+ {
+  "id": "l15",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 470,
+  "text": "Tomorrow. First, we unpack.",
+  "who": "father"
+ },
+ {
+  "id": "l16",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 535,
+  "text": "And nobody goes out after dark.",
+  "who": "mother"
+ },
+ {
+  "id": "l03",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 620,
+  "text": "You rented this house? Then listen carefully.",
+  "who": "grandma"
+ },
+ {
+  "id": "l17",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 720,
+  "text": "We just moved in today.",
+  "who": "mother"
+ },
+ {
+  "id": "l18",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 800,
+  "text": "Then you should know the rules.",
+  "who": "grandma"
+ },
+ {
+  "id": "l19",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 900,
+  "text": "What rules, Grandma?",
+  "who": "mia"
+ },
+ {
+  "id": "l20",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 960,
+  "text": "We are listening. Go on.",
+  "who": "father"
+ },
+ {
+  "id": "l04",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1040,
+  "text": "If you hear knocking from the well after midnight, don't answer. If you answer, she knows you've come home.",
+  "who": "grandma"
+ },
+ {
+  "id": "l21",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 1240,
+  "text": "With respect, it is just an old well.",
+  "who": "father"
+ },
+ {
+  "id": "l22",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1350,
+  "text": "Wood does not knock three times.",
+  "who": "grandma"
+ },
+ {
+  "id": "l23",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 1440,
+  "text": "Three times?",
+  "who": "mia"
+ },
+ {
+  "id": "l24",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1490,
+  "text": "Three times. Then she comes.",
+  "who": "grandma"
+ },
+ {
+  "id": "l05",
+  "ref": "voice-ab/refs/ref-headman.wav",
+  "start_frame": 1580,
+  "text": "She knows when a family comes home.",
+  "who": "headman"
+ },
+ {
+  "id": "l25",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 1660,
+  "text": "Did someone answer it before?",
+  "who": "mother"
+ },
+ {
+  "id": "l26",
+  "ref": "voice-ab/refs/ref-headman.wav",
+  "start_frame": 1740,
+  "text": "Two families. They are not here anymore.",
+  "who": "headman"
+ },
+ {
+  "id": "l27",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 1850,
+  "text": "Then we will not answer either.",
+  "who": "father"
+ },
+ {
+  "id": "l06",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 1940,
+  "text": "It's an old well. Wood knocks in the rain.",
+  "who": "father"
+ },
+ {
+  "id": "l28",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 2040,
+  "text": "Stop laughing. She is serious.",
+  "who": "mother"
+ },
+ {
+  "id": "l29",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 2120,
+  "text": "Fine. Nobody answers anything. Happy?",
+  "who": "father"
+ },
+ {
+  "id": "l30",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 2200,
+  "text": "I am not happy. I am scared.",
+  "who": "mia"
+ },
+ {
+  "id": "l31",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 2300,
+  "text": "Dad? I heard it again.",
+  "who": "mia"
+ },
+ {
+  "id": "l32",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 2380,
+  "text": "Mia, come back to bed.",
+  "who": "mother"
+ },
+ {
+  "id": "l33",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 2460,
+  "text": "It knocked three times, Mom.",
+  "who": "mia"
+ },
+ {
+  "id": "l34",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 2540,
+  "text": "It is the rain. Sleep.",
+  "who": "mother"
+ },
+ {
+  "id": "l35",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 2620,
+  "text": "Rain does not knock, Mom.",
+  "who": "mia"
+ },
+ {
+  "id": "l07",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 2720,
+  "text": "Stay inside. I'll prove it.",
+  "who": "father"
+ },
+ {
+  "id": "l36",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 2800,
+  "text": "Be careful. Take the light.",
+  "who": "mother"
+ },
+ {
+  "id": "l37",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 2880,
+  "text": "If it knocks, I will knock back.",
+  "who": "father"
+ },
+ {
+  "id": "l38",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 2980,
+  "text": "Dad, please don't.",
+  "who": "mia"
+ },
+ {
+  "id": "l39",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3050,
+  "text": "Stay with your mother. Lock the door.",
+  "who": "father"
+ },
+ {
+  "id": "l08",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3180,
+  "text": "Hello?",
+  "who": "father"
+ },
+ {
+  "id": "l40",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3240,
+  "text": "Who is there? Show yourself.",
+  "who": "father"
+ },
+ {
+  "id": "l41",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3340,
+  "text": "What is that... on the lid?",
+  "who": "father"
+ },
+ {
+  "id": "l42",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3440,
+  "text": "Hair? No. No, no, no.",
+  "who": "father"
+ },
+ {
+  "id": "l09",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3540,
+  "text": "See? Nothing.",
+  "who": "father"
+ },
+ {
+  "id": "l43",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 3620,
+  "text": "You look pale. Come inside.",
+  "who": "mother"
+ },
+ {
+  "id": "l44",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 3700,
+  "text": "It was only the rain. I told you.",
+  "who": "father"
+ },
+ {
+  "id": "l45",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 3860,
+  "text": "Mom... it is knocking again.",
+  "who": "mia"
+ },
+ {
+  "id": "l46",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 3940,
+  "text": "Do not answer it. Do not move.",
+  "who": "mother"
+ },
+ {
+  "id": "l47",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 4030,
+  "text": "But it sounds like Dad.",
+  "who": "mia"
+ },
+ {
+  "id": "l48",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 4110,
+  "text": "Your father is right here, Mia.",
+  "who": "mother"
+ },
+ {
+  "id": "l10",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 4220,
+  "text": "Dad? Is that you?",
+  "who": "mia"
+ },
+ {
+  "id": "l49",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 4290,
+  "text": "Mia! Do not open that door!",
+  "who": "father"
+ },
+ {
+  "id": "l50",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 4380,
+  "text": "Mia, step away from the door!",
+  "who": "mother"
+ },
+ {
+  "id": "l11",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 4490,
+  "text": "Why are there four chairs?",
+  "who": "mother"
+ },
+ {
+  "id": "l51",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 4590,
+  "text": "We counted three chairs last night.",
+  "who": "father"
+ },
+ {
+  "id": "l52",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 4680,
+  "text": "And my doll was not there.",
+  "who": "mia"
+ },
+ {
+  "id": "l53",
+  "ref": "voice-ab/refs/ref-mother.wav",
+  "start_frame": 4770,
+  "text": "Nobody sits in the fourth chair. Ever.",
+  "who": "mother"
+ },
+ {
+  "id": "l54",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 4860,
+  "text": "Then who moved it?",
+  "who": "father"
+ },
+ {
+  "id": "l55",
+  "ref": "voice-ab/refs/ref-mia.wav",
+  "start_frame": 4940,
+  "text": "It knocked again... twice.",
+  "who": "mia"
+ },
+ {
+  "id": "l56",
+  "ref": "voice-ab/refs/ref-father.wav",
+  "start_frame": 5020,
+  "text": "Tomorrow, we leave this house.",
+  "who": "father"
+ }
+]

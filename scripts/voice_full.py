@@ -143,10 +143,12 @@ def step_wet():
     return (lp_fast(noise(d), 700) * np.exp(-t * 12) * 0.8
             + np.sin(2 * np.pi * 65 * t) * np.exp(-t * 14) * 0.5).astype(np.float32)
 
-def rain_bed(d, gain=0.05):
-    """Hujan jauh: noise pita menengah, naik-turun pelan."""
+def rain_bed(d, gain=0.035):
+    """Hujan jauh: noise pita menengah, naik-turun pelan.
+    Gain + lowpass diturunkan (revisi 11 Des): hujan sintetis lama memicu
+    WARN harsh HF / noise-like di QC, dan terdengar terlalu keras di dalam rumah."""
     n = int(d * SR); t = np.arange(n) / SR
-    s = hp_fast(lp_fast(noise(d), 4500), 1200)
+    s = hp_fast(lp_fast(noise(d), 3200), 1200)
     mod = 0.75 + 0.25 * np.sin(2 * np.pi * 0.23 * t)
     fade = np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.8)
     return (s * mod * fade * gain).astype(np.float32)

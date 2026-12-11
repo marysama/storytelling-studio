@@ -196,7 +196,7 @@ export const fxAt = (f, T) => {
   const fog = (anchors, s, alpha) => anchors.forEach((pos, i) =>
     out.push(FX(`fog${i}`, drawFog(i + 1), pos, s, { alpha, order: 4 })));
   switch (S.id) {
-    case 'hook': rain([[IX - 2.3, 0.55, -2.92]], 1.35, 0.65); break;
+    case 'hook': break; // TANPA rain FX: interior. Hujan hanya terdengar (audio), bukan terlihat di dalam rumah.
     case 'headman': rain(RAIN_EXT.slice(0, 3), 2.3, 0.3); fog(FOG_EXT, 3.0, 0.15); break;
     case 'corridor': fog([[IX, 0, -2.6]], 2.6, 0.22); break;
     case 'flashlight': case 'well':
