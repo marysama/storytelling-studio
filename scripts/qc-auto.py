@@ -240,6 +240,9 @@ def main():
         print("pakai: qc-auto.py <file.mp4> [--episode slug] [--out dir]")
         return 2
     f = Path(sys.argv[1])
+    if not f.exists():
+        print(f"ERROR: file tidak ditemukan: {f}")
+        return 2
     episode = "ep01-dont-answer-the-well"
     out_dir = Path("qc-out")
     i = 2

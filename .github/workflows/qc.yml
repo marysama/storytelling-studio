@@ -40,8 +40,10 @@ jobs:
       - name: Jalankan QC gate
         run: |
           EP="${{ inputs.episode }}"
-          MP4="build/$EP/final/$EP.mp4"
-          ls -la "build/$EP/final/"
+          # Struktur artifact final tidak rata: cari MP4-nya, jangan tebak path.
+          MP4="$(find "build/$EP/final" -name '*.mp4' | head -n 1)"
+          if [ -z "$MP4" ]; then echo "ERROR: MP4 tidak ketemu di build/$EP/final"; find "build/$EP/final" -type f; exit 1; fi
+          echo "QC file: $MP4"
           python3 scripts/qc-auto.py "$MP4" --episode "$EP" --out "build/$EP/qc" || echo "QC verdict FAIL (lihat qc_report.md)"
           cat "build/$EP/qc/qc_report.md"
       - name: Upload hasil QC
