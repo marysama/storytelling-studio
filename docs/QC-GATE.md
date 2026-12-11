@@ -78,5 +78,15 @@ Verdict **FAIL** — lokal dan artifact Actions `qc-ep01-dont-answer-the-well`:
 - Cek `story.js` hujan-di-interior: PASS (rain hanya di shot exterior;
   "hujan di dalam rumah" yang terlihat kemungkinan hujan lewat jendela
   atau staging, bukan efek rain() di shot interior).
-- CLIP hujan-di-dalam: skipped lokal (open_clip belum terpasang);
-  di Actions diinstal best-effort.
+- CLIP hujan-di-dalam: **PASS di Actions** (43 frame dicek, 0 frame
+  "hujan di dalam ruangan") — awalnya skip karena torchvision tidak
+  cocok dengan torch CPU; diperbaiki dengan install torchvision dari
+  index CPU PyTorch. Run QC Actions final:
+  https://github.com/marysama/storytelling-studio/actions/runs/48709984219
+  (artifact `qc-ep01-dont-answer-the-well`, 224 KB, berisi
+  `qc_report.md/json` + `qa_sheet.jpg`). Laporan tersimpan juga di
+  `docs/qc-ep01-2026-12-11.md/json`.
+- Catatan perjalanan: run QC pertama (48709000446) menghasilkan laporan
+  palsu (durasi 0, "tidak ada audio") karena path MP4 di artifact
+  ditebak salah — diperbaiki dengan `find` MP4 + guard file-tidak-ada
+  di `qc-auto.py`.
