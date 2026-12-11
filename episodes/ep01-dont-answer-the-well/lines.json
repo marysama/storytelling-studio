@@ -72,7 +72,7 @@
  {
   "id": "l19",
   "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 900,
+  "start_frame": 860,
   "text": "What rules, Grandma?",
   "who": "mia"
  },
@@ -212,7 +212,7 @@
  {
   "id": "l07",
   "ref": "voice-ab/refs/ref-father.wav",
-  "start_frame": 2720,
+  "start_frame": 2690,
   "text": "Stay inside. I'll prove it.",
   "who": "father"
  },
@@ -247,7 +247,7 @@
  {
   "id": "l08",
   "ref": "voice-ab/refs/ref-father.wav",
-  "start_frame": 3180,
+  "start_frame": 3140,
   "text": "Hello?",
   "who": "father"
  },
@@ -268,7 +268,7 @@
  {
   "id": "l42",
   "ref": "voice-ab/refs/ref-father.wav",
-  "start_frame": 3440,
+  "start_frame": 3410,
   "text": "Hair? No. No, no, no.",
   "who": "father"
  },
@@ -296,7 +296,7 @@
  {
   "id": "l45",
   "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 3860,
+  "start_frame": 3800,
   "text": "Mom... it is knocking again.",
   "who": "mia"
  },
@@ -324,7 +324,7 @@
  {
   "id": "l10",
   "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 4220,
+  "start_frame": 4190,
   "text": "Dad? Is that you?",
   "who": "mia"
  },
@@ -345,14 +345,14 @@
  {
   "id": "l11",
   "ref": "voice-ab/refs/ref-mother.wav",
-  "start_frame": 4490,
+  "start_frame": 4470,
   "text": "Why are there four chairs?",
   "who": "mother"
  },
  {
   "id": "l51",
   "ref": "voice-ab/refs/ref-father.wav",
-  "start_frame": 4590,
+  "start_frame": 4555,
   "text": "We counted three chairs last night.",
   "who": "father"
  },
@@ -380,7 +380,7 @@
  {
   "id": "l55",
   "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 4940,
+  "start_frame": 4910,
   "text": "It knocked again... twice.",
   "who": "mia"
  },
