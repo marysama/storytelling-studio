@@ -55,7 +55,7 @@ jobs:
         run: |
           EP="${{ inputs.episode }}"
           python3 -m pip install -q --upgrade pip
-          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
           python3 -m pip install -q avqa==0.1.0 video-qc-gate==0.1.1 scenedetect silero-vad
           python3 -m pip install -q open_clip_torch || echo "open_clip gagal, CLIP check di-skip"
           python3 scripts/qc-auto.py "build/$EP/out/$EP.mp4" --episode "$EP" --out "build/$EP/qc" || echo "QC verdict FAIL (lihat qc_report.md)"

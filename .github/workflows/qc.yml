@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python3 -m pip install -q --upgrade pip
-          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
           python3 -m pip install -q avqa==0.1.0 video-qc-gate==0.1.1 scenedetect silero-vad
           # CLIP zero-shot (WARN-only, best-effort — gagal install = cek di-skip)
           python3 -m pip install -q open_clip_torch || echo "open_clip gagal, CLIP check di-skip"
