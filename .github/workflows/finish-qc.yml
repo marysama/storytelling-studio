@@ -2,7 +2,9 @@ name: Finish + QC
 # Gabung artifact frame per shot + mix audio -> MP4 -14 LUFS + QC sheet.
 # Jalankan manual setelah workflow Render selesai; isi run_id render-nya.
 # Audio: episodes/<slug>/mix.mp3 (hasil voice-full). Subtitle: bakar
-# episodes/<slug>/captions.srt ke video bila ada (Shorts/Reels = burned-in).
+# episodes/<slug>/captions.ass ke video bila ada (Shorts/Reels = burned-in).
+# .ass eksplisit (PlayRes 720x1280) — filter subtitles dari .srt memakai PlayRes
+# default 384x288 sehingga teks jadi raksasa di atas frame.
 on:
   workflow_dispatch:
     inputs:
@@ -27,11 +29,14 @@ jobs:
           EP="${{ inputs.episode }}"
           mkdir -p "build/$EP/out"
           SUB=""
-          if [ -f "episodes/$EP/captions.srt" ]; then
-            SUB=",subtitles=episodes/$EP/captions.srt:force_style='FontName=DejaVu Sans,FontSize=24,PrimaryColour=&HFFFFFF&,OutlineColour=&H000000&,BorderStyle=1,Outline=2,Alignment=2,MarginV=190'"
-            echo "burning captions: $(grep -c '^[0-9]*$' "episodes/$EP/captions.srt") cues"
+          if [ -f "episodes/$EP/captions.ass" ]; then
+            SUB=",ass=episodes/$EP/captions.ass"
+            echo "burning captions: $(grep -c '^Dialogue:' "episodes/$EP/captions.ass") cues (ASS)"
+          elif [ -f "episodes/$EP/captions.srt" ]; then
+            SUB=",subtitles=episodes/$EP/captions.srt"
+            echo "WARNING: captions.ass tidak ada, fallback subtitles .srt (ukuran bisa meleset)"
           else
-            echo "WARNING: no captions.srt, MP4 tanpa subtitle bakar"
+            echo "WARNING: no captions, MP4 tanpa subtitle bakar"
           fi
           ffmpeg -v error -y -framerate 30 -i "build/$EP/frames-all/f%04d.jpg" \
             -i "episodes/$EP/mix.mp3" -map 0:v:0 -map 1:a:0 \
@@ -47,4 +52,5 @@ jobs:
             build/${{ inputs.episode }}/out/
             qa_sheet.jpg
             episodes/${{ inputs.episode }}/captions.srt
+            episodes/${{ inputs.episode }}/captions.ass
           retention-days: 14
