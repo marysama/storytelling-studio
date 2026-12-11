@@ -1,0 +1,110 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.77,0:00:01.40,Default,,0,0,0,,Mom...
+Dialogue: 0,0:00:01.63,0:00:02.39,Default,,0,0,0,,someone's knocking.
+Dialogue: 0,0:00:02.62,0:00:03.18,Default,,0,0,0,,From the well.
+Dialogue: 0,0:00:04.09,0:00:04.47,Default,,0,0,0,,Mia!
+Dialogue: 0,0:00:04.91,0:00:05.83,Default,,0,0,0,,Not after dark!
+Dialogue: 0,0:00:06.72,0:00:07.08,Default,,0,0,0,,See?
+Dialogue: 0,0:00:07.46,0:00:08.00,Default,,0,0,0,,Big yard,
+Dialogue: 0,0:00:08.23,0:00:08.78,Default,,0,0,0,,fresh air!
+Dialogue: 0,0:00:09.76,0:00:11.29,Default,,0,0,0,,It looks smaller than the photos.
+Dialogue: 0,0:00:13.11,0:00:14.06,Default,,0,0,0,,Can I see the well?
+Dialogue: 0,0:00:14.36,0:00:14.83,Default,,0,0,0,,Please?
+Dialogue: 0,0:00:15.76,0:00:16.16,Default,,0,0,0,,Tomorrow.
+Dialogue: 0,0:00:16.57,0:00:17.75,Default,,0,0,0,,First, we unpack.
+Dialogue: 0,0:00:18.33,0:00:19.81,Default,,0,0,0,,And nobody goes out after dark.
+Dialogue: 0,0:00:20.75,0:00:21.83,Default,,0,0,0,,You rented this house?
+Dialogue: 0,0:00:22.22,0:00:23.24,Default,,0,0,0,,Then listen carefully.
+Dialogue: 0,0:00:24.09,0:00:25.05,Default,,0,0,0,,We just moved in today.
+Dialogue: 0,0:00:26.76,0:00:28.06,Default,,0,0,0,,Then you should know the rules.
+Dialogue: 0,0:00:28.77,0:00:29.92,Default,,0,0,0,,What rules, Grandma?
+Dialogue: 0,0:00:32.09,0:00:32.60,Default,,0,0,0,,We are listening.
+Dialogue: 0,0:00:32.83,0:00:33.19,Default,,0,0,0,,Go on.
+Dialogue: 0,0:00:34.77,0:00:37.10,Default,,0,0,0,,If you hear knocking from the well after midnight,
+Dialogue: 0,0:00:37.33,0:00:38.00,Default,,0,0,0,,don't answer.
+Dialogue: 0,0:00:38.71,0:00:40.68,Default,,0,0,0,,If you answer, she knows you've come home.
+Dialogue: 0,0:00:41.38,0:00:41.97,Default,,0,0,0,,With respect,
+Dialogue: 0,0:00:42.44,0:00:43.63,Default,,0,0,0,,it is just an old well.
+Dialogue: 0,0:00:45.10,0:00:46.90,Default,,0,0,0,,Wood does not knock three times.
+Dialogue: 0,0:00:48.05,0:00:48.94,Default,,0,0,0,,Three times?
+Dialogue: 0,0:00:49.78,0:00:50.55,Default,,0,0,0,,Three times.
+Dialogue: 0,0:00:51.01,0:00:51.74,Default,,0,0,0,,Then she comes.
+Dialogue: 0,0:00:52.72,0:00:54.39,Default,,0,0,0,,She knows when a family comes home.
+Dialogue: 0,0:00:55.47,0:00:56.69,Default,,0,0,0,,Did someone answer it before?
+Dialogue: 0,0:00:58.07,0:00:59.40,Default,,0,0,0,,Two families.
+Dialogue: 0,0:00:59.80,0:01:00.77,Default,,0,0,0,,They are not here anymore.
+Dialogue: 0,0:01:01.76,0:01:03.25,Default,,0,0,0,,Then we will not answer either.
+Dialogue: 0,0:01:04.77,0:01:05.62,Default,,0,0,0,,It's an old well.
+Dialogue: 0,0:01:06.15,0:01:07.26,Default,,0,0,0,,Wood knocks in the rain.
+Dialogue: 0,0:01:08.12,0:01:08.93,Default,,0,0,0,,Stop laughing.
+Dialogue: 0,0:01:09.11,0:01:09.99,Default,,0,0,0,,She is serious.
+Dialogue: 0,0:01:10.75,0:01:11.02,Default,,0,0,0,,Fine.
+Dialogue: 0,0:01:11.35,0:01:12.40,Default,,0,0,0,,Nobody answers anything.
+Dialogue: 0,0:01:12.67,0:01:13.02,Default,,0,0,0,,Happy?
+Dialogue: 0,0:01:13.62,0:01:14.58,Default,,0,0,0,,I am not happy.
+Dialogue: 0,0:01:14.98,0:01:15.71,Default,,0,0,0,,I am scared.
+Dialogue: 0,0:01:16.77,0:01:17.03,Default,,0,0,0,,Dad?
+Dialogue: 0,0:01:17.39,0:01:18.28,Default,,0,0,0,,I heard it again.
+Dialogue: 0,0:01:19.44,0:01:19.81,Default,,0,0,0,,Mia,
+Dialogue: 0,0:01:20.00,0:01:20.68,Default,,0,0,0,,come back to bed.
+Dialogue: 0,0:01:22.10,0:01:23.43,Default,,0,0,0,,It knocked three times, Mom.
+Dialogue: 0,0:01:24.77,0:01:25.51,Default,,0,0,0,,It is the rain.
+Dialogue: 0,0:01:25.80,0:01:26.23,Default,,0,0,0,,Sleep.
+Dialogue: 0,0:01:27.42,0:01:28.88,Default,,0,0,0,,Rain does not knock, Mom.
+Dialogue: 0,0:01:29.75,0:01:30.56,Default,,0,0,0,,Stay inside.
+Dialogue: 0,0:01:30.84,0:01:31.30,Default,,0,0,0,,I'll prove it.
+Dialogue: 0,0:01:33.45,0:01:34.01,Default,,0,0,0,,Be careful.
+Dialogue: 0,0:01:34.41,0:01:35.10,Default,,0,0,0,,Take the light.
+Dialogue: 0,0:01:36.10,0:01:37.28,Default,,0,0,0,,If it knocks, I will knock back.
+Dialogue: 0,0:01:37.40,0:01:37.72,Default,,0,0,0,,Dad,
+Dialogue: 0,0:01:39.46,0:01:39.78,Default,,0,0,0,,please don't.
+Dialogue: 0,0:01:40.13,0:01:40.92,Default,,0,0,0,,Stay with your mother.
+Dialogue: 0,0:01:41.70,0:01:42.54,Default,,0,0,0,,Lock the door.
+Dialogue: 0,0:01:42.87,0:01:43.62,Default,,0,0,0,,Hello?
+Dialogue: 0,0:01:44.75,0:01:45.06,Default,,0,0,0,,Who is there?
+Dialogue: 0,0:01:48.15,0:01:48.67,Default,,0,0,0,,Show yourself.
+Dialogue: 0,0:01:49.06,0:01:49.94,Default,,0,0,0,,What is that...
+Dialogue: 0,0:01:51.44,0:01:52.01,Default,,0,0,0,,on the lid?
+Dialogue: 0,0:01:52.71,0:01:53.30,Default,,0,0,0,,Hair?
+Dialogue: 0,0:01:53.92,0:01:54.31,Default,,0,0,0,,No.
+Dialogue: 0,0:01:54.58,0:01:54.83,Default,,0,0,0,,No,
+Dialogue: 0,0:01:55.21,0:01:55.42,Default,,0,0,0,,no,
+Dialogue: 0,0:01:55.69,0:01:55.89,Default,,0,0,0,,no.
+Dialogue: 0,0:01:56.12,0:01:56.36,Default,,0,0,0,,See?
+Dialogue: 0,0:01:58.09,0:01:58.78,Default,,0,0,0,,Nothing.
+Dialogue: 0,0:02:00.78,0:02:01.45,Default,,0,0,0,,You look pale.
+Dialogue: 0,0:02:01.76,0:02:02.39,Default,,0,0,0,,Come inside.
+Dialogue: 0,0:02:03.41,0:02:04.28,Default,,0,0,0,,It was only the rain.
+Dialogue: 0,0:02:04.91,0:02:05.42,Default,,0,0,0,,I told you.
+Dialogue: 0,0:02:06.73,0:02:07.23,Default,,0,0,0,,Mom...
+Dialogue: 0,0:02:07.87,0:02:08.88,Default,,0,0,0,,it is knocking again.
+Dialogue: 0,0:02:11.47,0:02:12.22,Default,,0,0,0,,Do not answer it.
+Dialogue: 0,0:02:12.41,0:02:12.99,Default,,0,0,0,,Do not move.
+Dialogue: 0,0:02:14.43,0:02:15.53,Default,,0,0,0,,But it sounds like Dad.
+Dialogue: 0,0:02:17.11,0:02:18.49,Default,,0,0,0,,Your father is right here, Mia.
+Dialogue: 0,0:02:19.78,0:02:20.08,Default,,0,0,0,,Dad?
+Dialogue: 0,0:02:20.42,0:02:21.00,Default,,0,0,0,,Is that you?
+Dialogue: 0,0:02:23.07,0:02:23.36,Default,,0,0,0,,Mia!
+Dialogue: 0,0:02:23.81,0:02:24.96,Default,,0,0,0,,Do not open that door!
+Dialogue: 0,0:02:26.11,0:02:26.49,Default,,0,0,0,,Mia,
+Dialogue: 0,0:02:26.69,0:02:27.92,Default,,0,0,0,,step away from the door!
+Dialogue: 0,0:02:29.10,0:02:30.46,Default,,0,0,0,,Why are there four chairs?
+Dialogue: 0,0:02:31.91,0:02:33.43,Default,,0,0,0,,We counted three chairs last night.
+Dialogue: 0,0:02:36.11,0:02:37.35,Default,,0,0,0,,And my doll was not there.
+Dialogue: 0,0:02:39.11,0:02:40.69,Default,,0,0,0,,Nobody sits in the fourth chair.
+Dialogue: 0,0:02:40.94,0:02:41.30,Default,,0,0,0,,Ever.
+Dialogue: 0,0:02:42.13,0:02:42.85,Default,,0,0,0,,Then who moved it?
+Dialogue: 0,0:02:43.79,0:02:44.58,Default,,0,0,0,,It knocked again...
+Dialogue: 0,0:02:44.93,0:02:45.45,Default,,0,0,0,,twice.
+Dialogue: 0,0:02:47.40,0:02:48.95,Default,,0,0,0,,Tomorrow, we leave this house.

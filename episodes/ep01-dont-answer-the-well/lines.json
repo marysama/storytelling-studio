@@ -79,7 +79,7 @@
  {
   "id": "l20",
   "ref": "voice-ab/refs/ref-father.wav",
-  "start_frame": 960,
+  "start_frame": 930,
   "text": "We are listening. Go on.",
   "who": "father"
  },
@@ -359,7 +359,7 @@
  {
   "id": "l52",
   "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 4680,
+  "start_frame": 4640,
   "text": "And my doll was not there.",
   "who": "mia"
  },

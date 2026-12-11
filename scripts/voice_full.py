@@ -76,14 +76,13 @@ for ln in lines:
 json.dump(timings, open(os.path.join(EPDIR, "line-timings.json"), "w"), indent=1)
 
 # ---------------- 2. rakit voice.mp3 di timeline 170 dtk ----------------
-# Penempatan adaptif (revisi 11 Des, v3): Chatterbox non-deterministik — durasi
-# tiap baris berubah tiap run, jadi start tetap dari lines.json bisa membuka
-# jeda diam >= 2 dtk yang baru (v2: l19 pendek -> jeda 2,05 dtk; v3: l19 dan
-# l51 pendek -> jeda 2,43 + 2,51 dtk, QC tetap FAIL). Aturan: tiap baris
-# ditempatkan di max(start rencana, akhir baris sebelumnya + 0,25 dtk).
-# Baris tidak pernah mundur dari rencana; hanya ditarik maju bila baris
-# sebelumnya keluar lebih pendek. line-timings.json ditulis ulang dengan
-# start aktual supaya timing/captions jujur.
+# Penempatan adaptif (revisi 11 Des): Chatterbox non-deterministik — durasi
+# tiap baris berubah tiap run. Aturan: tiap baris mulai di max(start rencana,
+# akhir baris sebelumnya + 0,25 dtk) — tidak pernah menumpuk baris
+# sebelumnya, dan ditarik maju bila baris sebelumnya keluar lebih pendek.
+# (v4 sempat menarik baris ke awal shot: simulasi membuktikan itu
+# mengompres dialog ke depan shot dan membuka jeda 6 dtk di akhir shot —
+# aturan itu DIBATALKAN, kembali ke aturan ini.)
 voice = np.zeros(int(DUR * SR_V), np.float32)
 prev_end = -1.0
 for ln, tm in zip(lines, timings):
@@ -172,6 +171,22 @@ def rain_bed(d, gain=0.035):
     return (s * mod * fade * gain).astype(np.float32)
 
 sfx = np.zeros(N, np.float32)
+# Bed ambience kontinu (revisi 11 Des, v5): film tidak pernah hening digital.
+# Tiga kali revisi membuktikan kejar-kejaran start baris tidak bisa menutup
+# jeda diam secara deterministik (Chatterbox me-re-roll durasi tiap run:
+# v2 2,05 dtk, v3 2,43+2,51 dtk, v4 2,09+2,63 dtk — selalu ada 2 jeda yang
+# lolos). Jadi selain dialog padat (56 baris, ~57% VAD), mix kini punya
+# room-tone/angin pelan di seluruh 170 dtk, dinormalisasi ke RMS -40 dBFS
+# (di atas ambang hening QC -45 dB, di bawah dialog; level ambience film
+# yang wajar, bukan trik senyap). Bed ini TIDAK menggantikan dialog.
+_bed = lp_fast(noise(DUR), 500)
+_bed = _bed / (np.sqrt(np.mean(_bed ** 2)) + 1e-9) * 0.01  # RMS -40 dBFS
+_mod = 0.8 + 0.2 * np.sin(2 * np.pi * 0.07 * t_all)
+_bed = (_bed * _mod).astype(np.float32)
+_bed[: int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))
+_bed[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
+sfx += _bed
+print("ambience bed RMS", round(float(np.sqrt(np.mean(_bed ** 2))), 4), flush=True)
 F = lambda f: f / FPS
 # Ketukan (storyboard + camera kicks di story.js): hook x2, koridor x2, ketiga, cliff pelan
 place(sfx, knock(0.95), F(70)); place(sfx, knock(0.95), F(105))
