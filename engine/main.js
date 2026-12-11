@@ -115,7 +115,7 @@ const WM = {
   paneNight: new THREE.MeshBasicMaterial({ color: '#1a2c47', fog: true }),
   paneWarm: new THREE.MeshBasicMaterial({ color: '#ffcf87', fog: true }),
   glow: new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,205,120', 0.95)), transparent: true, depthWrite: false, fog: false }),
-  beamCone: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0.16, depthWrite: false, fog: false, side: THREE.DoubleSide }),
+  beamCone: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0.30, depthWrite: false, fog: false, side: THREE.DoubleSide }),
 };
 const B = (w, h, d, mat, x, y, z, parent = world, opts = {}) => add(tbox(w, h, d, 2), mat, x, y, z, parent, opts);
 const CY = (r0, r1, h, mat, x, y, z, parent = world, seg = 12, opts = {}) => add(new THREE.CylinderGeometry(r0, r1, h, seg), mat, x, y, z, parent, opts);
@@ -222,8 +222,9 @@ fenceRun(-8.6, 4.4, -2.4, 4.4); fenceRun(3.6, 4.4, 8.6, 4.4); // front fence wit
 { const r = P.rng(61);
   const stalk = (x, z, h) => { const s = CY(0.085 + r() * 0.05, 0.11 + r() * 0.05, h, r() < 0.6 ? WM.bamboo : WM.bambooPale, x, h / 2, z, world, 7);
     s.rotation.z = (r() - 0.5) * 0.06;
-    for (let k = 0; k < 2; k++) { const lf = add(new THREE.SphereGeometry(0.58 + r() * 0.45, 9, 7), k ? WM.leaf : WM.leafDark, x + (r() - 0.5) * 0.9, h * (0.68 + k * 0.24), z + (r() - 0.5) * 0.5, world, { cast: false });
-      lf.scale.set(1.7, 0.36, 0.95); lf.rotation.y = r() * 3; } };
+    for (let k = 0; k < 2; k++) { const lf = add(new THREE.SphereGeometry(0.48 + r() * 0.32, 9, 7), k ? WM.leaf : WM.leafDark, x + (r() - 0.5) * 0.9, h * (0.68 + k * 0.24), z + (r() - 0.5) * 0.5, world, { cast: false });
+      // Daun bambu lollipop (11 Des): bulat pipih simetris -> rumpun memanjang, miring acak.
+      lf.scale.set(2.35, 0.28, 0.72); lf.rotation.y = r() * 3; lf.rotation.z = (r() - 0.5) * 0.5; } };
   for (let i = 0; i < 40; i++) stalk(-16 + r() * 32, -11.5 - r() * 7, 7 + r() * 4.5);
   for (let i = 0; i < 11; i++) { stalk(-10.5 - r() * 4, -9 + r() * 13, 6.5 + r() * 4); stalk(10.5 + r() * 4, -9 + r() * 13, 6.5 + r() * 4); }
   for (let i = 0; i < 7; i++) { const a = r() * Math.PI * 2, d = 95 + r() * 70;
@@ -243,7 +244,7 @@ const clouds = [];
 // ---------- flashlight beam (worldState aims it) ----------
 const beam = noNd(add(new THREE.ConeGeometry(1.05, 4.6, 20, 1, true), WM.beamCone, 0, -10, 0, world, { cast: false }));
 beam.renderOrder = 6; beam.visible = false;
-const beamSpot = noNd(add(new THREE.CircleGeometry(0.85, 20), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,240,190', 0.9)), transparent: true, depthWrite: false, fog: false }), 0, -10, 0, world, { cast: false }));
+const beamSpot = noNd(add(new THREE.CircleGeometry(0.85, 20), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,240,190', 0.6)), transparent: true, depthWrite: false, fog: false }), 0, -10, 0, world, { cast: false }));
 beamSpot.renderOrder = 6; beamSpot.visible = false;
 
 // ---------- interior stage (x=30): dining room / corridor ----------
@@ -443,7 +444,11 @@ function worldState(S, f) {
     beam.visible = beamSpot.visible = true;
     beam.position.copy(from).add(to).multiplyScalar(0.5);
     beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), from.clone().sub(to).normalize());
-    beam.scale.set(len / 4.6, len / 4.6, len / 4.6);
+    // Panjang kerucut = jarak (pas), tapi radius minimum supaya beam pendek (shot sumur)
+    // tetap kelihatan; sebelumnya scale seragam len/4.6 membuat beam sumur nyaris hilang.
+    const bs = Math.max(len / 4.6, 0.35);
+    beam.scale.set(bs * 1.4, len / 4.6, bs * 1.4);
+    beamSpot.scale.setScalar(0.6);
     beamSpot.position.copy(to).lerp(from, 0.04); beamSpot.lookAt(from);
   } else beam.visible = beamSpot.visible = false;
   waterU.t.value = f / 30;

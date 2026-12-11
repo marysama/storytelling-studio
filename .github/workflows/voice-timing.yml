@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-python@v5
@@ -28,6 +29,15 @@ jobs:
         run: |
           EP="${{ inputs.episode }}"
           python3 tools/timing.py "episodes/$EP/voice.mp3" "episodes/$EP/script.txt" --out "build/$EP/work/"
+      - name: Commit timing ke repo (untuk captions)
+        run: |
+          EP="${{ inputs.episode }}"
+          mkdir -p "episodes/$EP/work"
+          cp "build/$EP/work/words.json" "build/$EP/work/phrases.json" "episodes/$EP/work/"
+          git config user.name "storytelling-studio-bot"
+          git config user.email "bot@storytelling-studio.local"
+          git add "episodes/$EP/work/words.json" "episodes/$EP/work/phrases.json"
+          git diff --cached --quiet && echo "nothing to commit" || { git commit -m "Voice timing $EP"; git push; }
       - uses: actions/upload-artifact@v4
         with:
           name: timing-${{ inputs.episode }}

@@ -3,7 +3,10 @@
 Subtitle ramping tanpa kotak, aman zona Shorts."""
 import json, sys, pathlib
 ep = sys.argv[1] if len(sys.argv) > 1 else 'ep01-dont-answer-the-well'
+# 1) hasil timing di build/ (fresh run) atau 2) yang sudah di-commit di episodes/
 work = pathlib.Path('build') / ep / 'work'
+if not (work / 'phrases.json').exists():
+    work = pathlib.Path('episodes') / ep / 'work'
 phrases = json.loads((work / 'phrases.json').read_text())
 def ts(t, ass=False):
     h, r = divmod(t, 3600); m, s = divmod(r, 60)
@@ -12,5 +15,11 @@ def ts(t, ass=False):
 srt = []
 for i, p in enumerate(phrases, 1):
     srt.append(f"{i}\n{ts(p['start'])} --> {ts(p['end'])}\n{p['text']}\n")
-(work / 'captions.srt').write_text('\n'.join(srt))
-print(f"captions: {len(phrases)} baris -> {work/'captions.srt'}")
+text = '\n'.join(srt)
+# tulis ke build/ (artifact) dan ke repo (finish-qc membakarnya ke MP4)
+build_cap = pathlib.Path('build') / ep / 'work' / 'captions.srt'
+build_cap.parent.mkdir(parents=True, exist_ok=True)
+build_cap.write_text(text)
+repo_cap = pathlib.Path('episodes') / ep / 'captions.srt'
+repo_cap.write_text(text)
+print(f"captions: {len(phrases)} baris -> {build_cap} + {repo_cap}")

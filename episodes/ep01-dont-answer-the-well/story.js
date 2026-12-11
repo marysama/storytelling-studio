@@ -9,7 +9,7 @@ export const SHOTS = [
   { id: 'rule', a: 1020, b: 1559, light: 'golden' },
   { id: 'headman', a: 1560, b: 1919, light: 'night-blue' },
   { id: 'skeptic', a: 1920, b: 2279, light: 'golden' },
-  { id: 'corridor', a: 2280, b: 2699, light: 'night-blue' },
+  { id: 'corridor', a: 2280, b: 2699, light: 'corridor' },
   { id: 'flashlight', a: 2700, b: 3179, light: 'rain-night' },
   { id: 'well', a: 3180, b: 3539, light: 'rain-night' },
   { id: 'calm', a: 3540, b: 3839, light: 'golden' },
@@ -26,15 +26,20 @@ export const LIGHTS = {
   // Pencahayaan mencekam (10 Des, permintaan user): malam/hujan gelap, fog rapat, kontras+vignette
   // kuat, satu-satunya sumber hangat = lentera teras / lampu gantung (PointLight di engine/main.js).
   // Desain karakter TIDAK diubah — ini murni lighting/grade.
-  golden: { az: 82, el: 26, sky: '#c8b490', ground: '#6a5a44', hemi: 0.98, sun: '#ffb46c', sunI: 2.3, fog: '#e8c49a', fogNear: 34, fogFar: 300,
-    skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.08, gain: '#fff2e2', waterDeep: '#3d5a86', waterShal: '#d99a6e',
+  golden: { az: 82, el: 26, sky: '#c8b490', ground: '#6a5a44', hemi: 0.98, sun: '#ffc890', sunI: 2.0, fog: '#dfc6a8', fogNear: 34, fogFar: 300,
+    skyTop: '#6f6eb0', skyHor: '#f4c48c', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.0, gain: '#fdf0dd', waterDeep: '#3d5a86', waterShal: '#d99a6e',
     glint: '#ffe2a8', vig: 0.32, shadowExt: 16 },
   'night-blue': { az: 105, el: 38, sky: '#46587e', ground: '#1e2635', hemi: 0.42, sun: '#a8c2e8', sunI: 0.62, fog: '#1b2740', fogNear: 9, fogFar: 72,
     skyTop: '#0a1426', skyHor: '#223350', sunDisc: '#e8eef8', sunSize: 0.0022, sat: 0.86, gain: '#d3def2', lift: '#03060c', waterDeep: '#16283e', waterShal: '#2c4a66',
     glint: '#cfe2ff', vig: 0.52, shadowExt: 15 },
-  'rain-night': { az: 105, el: 34, sky: '#394a6b', ground: '#181f2c', hemi: 0.34, sun: '#93aed6', sunI: 0.48, fog: '#141f31', fogNear: 6, fogFar: 50,
+  'rain-night': { az: 105, el: 34, sky: '#394a6b', ground: '#181f2c', hemi: 0.34, sun: '#93aed6', sunI: 0.48, fog: '#141f31', fogNear: 8, fogFar: 85,
     skyTop: '#060d1a', skyHor: '#1a2942', sat: 0.8, gain: '#c2d0ea', lift: '#02040a', waterDeep: '#122136', waterShal: '#243e58',
     glint: '#bcd4f2', vig: 0.6, shadowExt: 15 },
+  // Koridor (11 Des): night-blue terlalu gelap, Mia tenggelam. Varian khusus: ambient naik,
+  // fog lebih jauh, vignette lebih ringan — tetap malam, tapi karakter terbaca.
+  corridor: { az: 105, el: 38, sky: '#5a6c92', ground: '#2a3247', hemi: 0.75, sun: '#c3d2ee', sunI: 0.95, fog: '#2c3a55', fogNear: 12, fogFar: 110,
+    skyTop: '#131f36', skyHor: '#33445f', sunDisc: '#eef2fa', sunSize: 0.0022, sat: 0.92, gain: '#dde6f4', lift: '#02040a', waterDeep: '#16283e', waterShal: '#2c4a66',
+    glint: '#cfe2ff', vig: 0.42, shadowExt: 15 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 const IX = 30;
@@ -47,24 +52,24 @@ const CAMS = {
             { f: 1019, pos: [0.55, 1.75, 6.7], look: [0.6, 1.12, -0.7], fov: 44 }],
   rule: [{ f: 1020, pos: [0.2, 1.7, 5.6], look: [1.15, 1.2, -0.9], fov: 45 },
          { f: 1559, pos: [0.35, 1.62, 5.0], look: [1.25, 1.18, -0.9], fov: 43 }],
-  headman: [{ f: 1560, pos: [-0.15, 0.62, 4.9], look: [0.15, 1.45, -0.8], fov: 45 },
-            { f: 1919, pos: [0.05, 0.7, 4.45], look: [0.2, 1.42, -0.8], fov: 43 }],
+  headman: [{ f: 1560, pos: [-0.1, 0.7, 5.6], look: [0.0, 1.42, -0.8], fov: 48 },
+            { f: 1919, pos: [0.05, 0.75, 5.1], look: [0.0, 1.4, -0.8], fov: 46 }],
   skeptic: [{ f: 1920, pos: [IX - 0.15, 1.58, 3.55], look: [IX - 0.15, 1.22, -0.6], fov: 42 },
             { f: 2279, pos: [IX - 0.1, 1.52, 3.15], look: [IX - 0.15, 1.2, -0.6], fov: 40 }],
-  corridor: [{ f: 2280, pos: [IX + 1.35, 1.32, 3.1], look: [IX + 2.3, 0.92, -2.1], fov: 43 },
-             { f: 2699, pos: [IX + 1.6, 1.26, 2.2], look: [IX + 2.35, 0.9, -2.1], fov: 41 }],
+  corridor: [{ f: 2280, pos: [IX + 1.45, 1.3, 2.6], look: [IX + 2.3, 0.92, -2.1], fov: 43 },
+             { f: 2699, pos: [IX + 1.7, 1.26, 1.9], look: [IX + 2.35, 0.9, -2.1], fov: 41 }],
   flashlight: [{ f: 2700, pos: [-2.1, 1.85, 5.2], look: [1.35, 1.0, -0.9], fov: 46 },
                { f: 3179, pos: [-1.3, 1.7, 4.4], look: [2.0, 1.0, -1.2], fov: 44 }],
-  well: [{ f: 3180, pos: [0.55, 1.95, 2.05], look: [2.55, 1.02, -1.45], fov: 46 },
-         { f: 3539, pos: [0.85, 1.82, 1.6], look: [2.65, 1.0, -1.45], fov: 44 }],
+  well: [{ f: 3180, pos: [0.75, 1.95, 2.2], look: [2.35, 1.02, -1.45], fov: 46 },
+         { f: 3539, pos: [0.95, 1.82, 1.75], look: [2.45, 1.0, -1.45], fov: 44 }],
   calm: [{ f: 3540, pos: [IX - 0.3, 1.85, 4.6], look: [IX - 0.35, 1.02, -1.0], fov: 46 },
          { f: 3839, pos: [IX - 0.25, 1.78, 4.15], look: [IX - 0.3, 1.0, -1.0], fov: 44 }],
   knock3: [{ f: 3840, pos: [IX + 0.15, 1.28, 3.6], look: [IX + 0.45, 0.95, -0.7], fov: 43 },
            { f: 4199, pos: [IX + 0.25, 1.22, 3.15], look: [IX + 0.5, 0.93, -0.7], fov: 41 }],
-  answer: [{ f: 4200, pos: [IX - 0.2, 1.52, 3.85], look: [IX - 0.2, 1.02, -0.35], fov: 44 },
-           { f: 4499, pos: [IX - 0.18, 1.48, 3.6], look: [IX - 0.2, 1.0, -0.35], fov: 43 }],
-  morning: [{ f: 4500, pos: [IX, 2.05, 4.85], look: [IX, 0.85, -0.95], fov: 47 },
-            { f: 4919, pos: [IX, 1.95, 4.4], look: [IX, 0.83, -0.95], fov: 45 }],
+  answer: [{ f: 4200, pos: [IX - 0.2, 1.52, 4.25], look: [IX - 0.2, 1.02, -0.35], fov: 48 },
+           { f: 4499, pos: [IX - 0.18, 1.48, 4.0], look: [IX - 0.2, 1.0, -0.35], fov: 46 }],
+  morning: [{ f: 4500, pos: [IX, 2.05, 5.4], look: [IX, 0.85, -0.95], fov: 50 },
+            { f: 4919, pos: [IX, 1.95, 5.0], look: [IX, 0.83, -0.95], fov: 48 }],
   cliff: [{ f: 4920, pos: [2.8, 1.62, 3.15], look: [3.08, 1.42, -1.6], fov: 45 },
           { f: 5099, pos: [2.9, 1.55, 2.65], look: [3.1, 1.4, -1.6], fov: 43 }],
 };
@@ -195,7 +200,7 @@ export const fxAt = (f, T) => {
     case 'headman': rain(RAIN_EXT.slice(0, 3), 2.3, 0.3); fog(FOG_EXT, 3.0, 0.15); break;
     case 'corridor': fog([[IX, 0, -2.6]], 2.6, 0.22); break;
     case 'flashlight': case 'well':
-      rain(RAIN_EXT, 2.4, 0.5); fog(FOG_EXT, 3.0, 0.16); break;
+      rain(RAIN_EXT, 2.4, 0.5); fog(FOG_EXT, 3.0, 0.10); break; // fog 0.16 -> 0.10: sumur washed-out di stills
     case 'knock3': { const t = q(((f - 3840) % 120) / 120, 2);
       out.push(FX('ring' + t, (p) => T.fxRing(p, t), [IX + 2.3, 0.75, -2.9], 0.85, { alpha: 0.9 })); break; }
     case 'cliff': { rain(RAIN_EXT, 2.4, 0.5); fog(FOG_EXT, 3.0, 0.16);

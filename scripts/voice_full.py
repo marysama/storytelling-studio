@@ -1,0 +1,183 @@
+"""Voice penuh Episode 1 + mix SFX -> voice.mp3 + mix.mp3 (170 detik, 30fps timeline).
+
+Keputusan produksi (11 Des 2026):
+- Chatterbox Turbo CPU, tempo natural, TANPA pengarahan intonasi manual.
+- Referensi clone per karakter = output Kokoro (Apache-2.0) dari casting yang
+  user setujui, di-pitch-shift bila perlu (grandma/mia); ayah/ibu/kepala desa
+  ref Kokoro mentah. Bukan rekaman orang asli — batas jujur yang sudah dicatat.
+- Dialog + start frame dari episodes/<slug>/lines.json (storyboard STORYBOARD.md).
+- SFX disintesis numpy (ketukan, hujan, guntur, detak jantung, detik jam,
+  langkah basah). Tanpa musik bed — storyboard hanya minta musik berhenti di
+  shot 3, dan SFX + hening adalah identitas episode ini.
+
+Jalan di GitHub Actions (workflow voice-full.yml). Output di-commit ke repo:
+episodes/<slug>/voice.mp3, mix.mp3, line-timings.json — supaya voice-timing,
+captions, dan finish-qc bisa jalan tanpa plumbing run-id antar workflow.
+"""
+import json, os, subprocess, sys, time
+import numpy as np
+
+EP = sys.argv[1] if len(sys.argv) > 1 else "ep01-dont-answer-the-well"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EPDIR = os.path.join(ROOT, "episodes", EP)
+WORK = os.path.join(ROOT, "build", EP, "work")
+os.makedirs(os.path.join(WORK, "lines"), exist_ok=True)
+SR_V = 24000  # Chatterbox native
+SR = 48000
+DUR = 5100 / 30  # 170 detik
+FPS = 30
+
+lines = json.load(open(os.path.join(EPDIR, "lines.json")))
+print(f"{len(lines)} lines", flush=True)
+
+# ---------------- 1. generate per line ----------------
+import torchaudio as ta
+from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+t0 = time.time()
+model = ChatterboxTurboTTS.from_pretrained(device="cpu")
+print("model load", round(time.time() - t0, 1), "s", flush=True)
+
+timings = []
+for ln in lines:
+    t = time.time()
+    ref = os.path.join(ROOT, ln["ref"])
+    wav = model.generate(ln["text"], audio_prompt_path=ref)
+    path = os.path.join(WORK, "lines", ln["id"] + ".wav")
+    ta.save(path, wav, model.sr)
+    dur = wav.shape[1] / model.sr
+    start = ln["start_frame"] / FPS
+    # cari shot tempat baris ini berada (dari story.js SHOTS, hardcode ringan via frame)
+    timings.append({**ln, "gen_s": round(time.time() - t, 1), "dur_s": round(dur, 2),
+                    "start_s": round(start, 2), "end_s": round(start + dur, 2),
+                    "end_frame": int(round((start + dur) * FPS))})
+    print(ln["id"], ln["who"], f"{dur:.2f}s", f"f{ln['start_frame']}-{int(round((start + dur) * FPS))}", flush=True)
+
+json.dump(timings, open(os.path.join(EPDIR, "line-timings.json"), "w"), indent=1)
+
+# ---------------- 2. rakit voice.mp3 di timeline 170 dtk ----------------
+voice = np.zeros(int(DUR * SR_V), np.float32)
+for ln, tm in zip(lines, timings):
+    wav, sr = ta.load(os.path.join(WORK, "lines", ln["id"] + ".wav"))
+    assert sr == SR_V
+    v = wav[0].numpy().astype(np.float32)
+    i = int(tm["start_s"] * SR_V)
+    j = min(len(voice), i + len(v))
+    voice[i:j] += v[: j - i]
+# normalisasi puncak ringan, tanpa kompresor/emosi tambahan
+peak = np.abs(voice).max() or 1.0
+voice = voice / peak * 0.85
+ta.save(os.path.join(WORK, "voice24.wav"), voice[None, :], SR_V)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(WORK, "voice24.wav"),
+                "-codec:a", "libmp3lame", "-b:a", "128k",
+                os.path.join(EPDIR, "voice.mp3")], check=True)
+print("voice.mp3 ok", flush=True)
+
+# ---------------- 3. mix SFX + voice -> mix.mp3 ----------------
+rng = np.random.default_rng(11)
+N = int(DUR * SR)
+t_all = np.arange(N) / SR
+
+def place(buf, sig, t0, gain=1.0):
+    i = int(t0 * SR); j = min(N, i + len(sig))
+    if i < N and j > i:
+        buf[i:j] += sig[: j - i] * gain
+
+def env(n, a=0.005, r=0.2):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / r)
+
+def lp_fast(x, cutoff):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= 1 / (1 + (f / cutoff) ** 4); return np.fft.irfft(X, len(x)).astype(np.float32)
+
+def hp_fast(x, cutoff):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= 1 - 1 / (1 + (f / cutoff) ** 4); return np.fft.irfft(X, len(x)).astype(np.float32)
+
+def noise(d):
+    return rng.standard_normal(int(d * SR)).astype(np.float32)
+
+def knock(gain=1.0, f0=78):
+    """TOK ketukan pintu/sumur: pukul kayu + klik."""
+    d = 0.32; n = int(d * SR); t = np.arange(n) / SR
+    body = (np.sin(2 * np.pi * f0 * t * (1 + 0.5 * np.exp(-t * 40))) * np.exp(-t * 16)
+            + lp_fast(noise(d), 1200) * np.exp(-t * 28) * 0.5)
+    return (body * gain).astype(np.float32)
+
+def rumble(d, gain=1.0):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (lp_fast(noise(d), 160) * 3 * np.minimum(1, t / 0.2) * np.exp(-t / (d * 0.45)) * gain).astype(np.float32)
+
+def thump():
+    """Detak jantung tunggal (lub)."""
+    d = 0.22; n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 52 * t) * np.exp(-t * 18) * 0.9).astype(np.float32)
+
+def tick():
+    d = 0.06; n = int(d * SR); t = np.arange(n) / SR
+    return (hp_fast(noise(d), 2500) * np.exp(-t * 60) * 0.5).astype(np.float32)
+
+def step_wet():
+    d = 0.28; n = int(d * SR); t = np.arange(n) / SR
+    return (lp_fast(noise(d), 700) * np.exp(-t * 12) * 0.8
+            + np.sin(2 * np.pi * 65 * t) * np.exp(-t * 14) * 0.5).astype(np.float32)
+
+def rain_bed(d, gain=0.05):
+    """Hujan jauh: noise pita menengah, naik-turun pelan."""
+    n = int(d * SR); t = np.arange(n) / SR
+    s = hp_fast(lp_fast(noise(d), 4500), 1200)
+    mod = 0.75 + 0.25 * np.sin(2 * np.pi * 0.23 * t)
+    fade = np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.8)
+    return (s * mod * fade * gain).astype(np.float32)
+
+sfx = np.zeros(N, np.float32)
+F = lambda f: f / FPS
+# Ketukan (storyboard + camera kicks di story.js): hook x2, koridor x2, ketiga, cliff pelan
+place(sfx, knock(0.95), F(70)); place(sfx, knock(0.95), F(105))
+place(sfx, knock(0.85), F(2380)); place(sfx, knock(0.85), F(2470))
+place(sfx, knock(1.0), F(4020))
+place(sfx, knock(0.5), F(5010))
+# Hujan jauh di shot hujan/malam: hook, headman, flashlight+well, cliff
+for a, b in [(0, 6), (52, 64), (90, 118), (164, 170)]:
+    place(sfx, rain_bed(b - a), a)
+# Guntur jauh di awal shot kepala desa
+place(sfx, rumble(2.6, 0.5), F(1560))
+# Langkah basah ayah ke sumur (shot 8): tiap ~0.8 dtk
+tt = F(2700)
+while tt < F(3160):
+    place(sfx, step_wet(), tt, 0.5); tt += 0.8
+# Detik jam di false calm (shot 10)
+tt = F(3540)
+while tt < F(3839):
+    place(sfx, tick(), tt, 0.5); tt += 1.0
+# Detak jantung di third knock (shot 11): lub-dub tiap 1.05 dtk
+tt = F(3840)
+while tt < F(4190):
+    place(sfx, thump(), tt, 0.7); place(sfx, thump(), tt + 0.16, 0.45); tt += 1.05
+
+# Voice ke 48k (resample torchaudio), ducking SFX di bawah suara
+v48 = np.zeros(N, np.float32)
+import torch
+res = ta.transforms.Resample(SR_V, SR)
+up = res(torch.from_numpy(voice)[None, :])[0].numpy().astype(np.float32)
+v48[: len(up)] = up
+ve = np.abs(v48); k = int(0.05 * SR)
+ve = np.convolve(ve, np.ones(k) / k, "same")
+duck = 1 - 0.5 * np.clip(ve / (np.abs(v48).max() * 0.25 + 1e-6), 0, 1)
+mix = v48 + sfx * duck
+mix = np.tanh(mix * 0.95) / np.tanh(0.95)
+peak = np.abs(mix).max() or 1.0
+mix = mix / peak * 0.89
+fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
+stereo = np.stack([mix, mix], axis=1)
+pcm = (np.clip(stereo, -1, 1) * 32767).astype(np.int16)
+import wave
+with wave.open(os.path.join(WORK, "mix48.wav"), "wb") as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(WORK, "mix48.wav"),
+                "-codec:a", "libmp3lame", "-b:a", "160k",
+                os.path.join(EPDIR, "mix.mp3")], check=True)
+print("mix.mp3 ok, dur", DUR, "s; peak", round(float(peak), 3), flush=True)
+for tm in timings:
+    print(tm["id"], tm["who"], f"start f{tm['start_frame']} end f{tm['end_frame']} dur {tm['dur_s']}s")

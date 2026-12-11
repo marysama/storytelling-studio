@@ -1,5 +1,5 @@
 name: Captions
-# Dari phrases.json (artifact timing / file di repo) -> captions.srt
+# Dari phrases.json (artifact timing / file di repo) -> captions.srt, commit ke repo.
 on:
   workflow_dispatch:
     inputs:
@@ -9,9 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python3 scripts/captions.py "${{ inputs.episode }}"
+      - name: Commit captions ke repo (untuk finish-qc)
+        run: |
+          EP="${{ inputs.episode }}"
+          git config user.name "storytelling-studio-bot"
+          git config user.email "bot@storytelling-studio.local"
+          git add "episodes/$EP/captions.srt"
+          git diff --cached --quiet && echo "nothing to commit" || { git commit -m "Captions $EP"; git push; }
       - uses: actions/upload-artifact@v4
         with:
           name: captions-${{ inputs.episode }}

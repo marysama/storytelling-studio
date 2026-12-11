@@ -1,6 +1,8 @@
 name: Finish + QC
 # Gabung artifact frame per shot + mix audio -> MP4 -14 LUFS + QC sheet.
 # Jalankan manual setelah workflow Render selesai; isi run_id render-nya.
+# Audio: episodes/<slug>/mix.mp3 (hasil voice-full). Subtitle: bakar
+# episodes/<slug>/captions.srt ke video bila ada (Shorts/Reels = burned-in).
 on:
   workflow_dispatch:
     inputs:
@@ -24,8 +26,16 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           EP="${{ inputs.episode }}"
           mkdir -p "build/$EP/out"
+          SUB=""
+          if [ -f "episodes/$EP/captions.srt" ]; then
+            SUB=",subtitles=episodes/$EP/captions.srt:force_style='FontName=DejaVu Sans,FontSize=24,PrimaryColour=&HFFFFFF&,OutlineColour=&H000000&,BorderStyle=1,Outline=2,Alignment=2,MarginV=190'"
+            echo "burning captions: $(grep -c '^[0-9]*$' "episodes/$EP/captions.srt") cues"
+          else
+            echo "WARNING: no captions.srt, MP4 tanpa subtitle bakar"
+          fi
           ffmpeg -v error -y -framerate 30 -i "build/$EP/frames-all/f%04d.jpg" \
-            -i "episodes/$EP/mix.wav" -map 0:v:0 -map 1:a:0 \
+            -i "episodes/$EP/mix.mp3" -map 0:v:0 -map 1:a:0 \
+            -vf "format=yuv420p${SUB}" \
             -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k \
             -af loudnorm=I=-14:TP=-1.5:LRA=7 -shortest -movflags +faststart \
             "build/$EP/out/$EP.mp4"
@@ -36,4 +46,5 @@ jobs:
           path: |
             build/${{ inputs.episode }}/out/
             qa_sheet.jpg
+            episodes/${{ inputs.episode }}/captions.srt
           retention-days: 14
