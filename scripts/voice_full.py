@@ -31,8 +31,28 @@ lines = json.load(open(os.path.join(EPDIR, "lines.json")))
 print(f"{len(lines)} lines", flush=True)
 
 # ---------------- 1. generate per line ----------------
+import torch
 import torchaudio as ta
 from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+def ref_path(ln):
+    """Ref clone per karakter. Chatterbox Turbo menolak prompt audio < 5 dtk —
+    ref ayah/ibu/kepala desa (kalimat casting Kokoro, 3,6-4,2 dtk) diulang
+    (tile + jeda 0,15 dtk) sampai ~7,5 dtk. Isi suara sama, hanya durasi prompt."""
+    src = os.path.join(ROOT, ln["ref"])
+    wav, sr = ta.load(src)
+    dur = wav.shape[1] / sr
+    if dur >= 6.0:
+        return src
+    gap = torch.zeros(1, int(0.15 * sr))
+    tiled = wav
+    while tiled.shape[1] / sr < 7.5:
+        tiled = torch.cat([tiled, gap, wav], dim=1)
+    out = os.path.join(WORK, "refs", ln["who"] + ".wav")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    ta.save(out, tiled, sr)
+    print(ln["who"], "ref tiled", round(dur, 2), "->", round(tiled.shape[1] / sr, 2), "s", flush=True)
+    return out
 
 t0 = time.time()
 model = ChatterboxTurboTTS.from_pretrained(device="cpu")
@@ -41,7 +61,7 @@ print("model load", round(time.time() - t0, 1), "s", flush=True)
 timings = []
 for ln in lines:
     t = time.time()
-    ref = os.path.join(ROOT, ln["ref"])
+    ref = ref_path(ln)
     wav = model.generate(ln["text"], audio_prompt_path=ref)
     path = os.path.join(WORK, "lines", ln["id"] + ".wav")
     ta.save(path, wav, model.sr)
@@ -158,7 +178,6 @@ while tt < F(4190):
 
 # Voice ke 48k (resample torchaudio), ducking SFX di bawah suara
 v48 = np.zeros(N, np.float32)
-import torch
 res = ta.transforms.Resample(SR_V, SR)
 up = res(torch.from_numpy(voice)[None, :])[0].numpy().astype(np.float32)
 v48[: len(up)] = up

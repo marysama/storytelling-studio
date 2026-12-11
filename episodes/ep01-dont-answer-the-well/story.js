@@ -48,8 +48,8 @@ const CAMS = {
          { f: 179, pos: [IX - 1.55, 1.12, 0.9], look: [IX - 1.95, 0.9, -1.5], fov: 38 }],
   arrival: [{ f: 180, pos: [1.6, 2.45, 9.4], look: [0.0, 1.12, -1.7], fov: 48 },
             { f: 599, pos: [0.9, 2.2, 8.4], look: [-0.1, 1.08, -1.8], fov: 46 }],
-  warning: [{ f: 600, pos: [0.7, 1.85, 7.4], look: [0.55, 1.15, -0.7], fov: 46 },
-            { f: 1019, pos: [0.55, 1.75, 6.7], look: [0.6, 1.12, -0.7], fov: 44 }],
+  warning: [{ f: 600, pos: [0.7, 1.85, 8.0], look: [0.35, 1.15, -0.7], fov: 47 },
+            { f: 1019, pos: [0.55, 1.75, 7.3], look: [0.4, 1.12, -0.7], fov: 45 }],
   rule: [{ f: 1020, pos: [0.2, 1.7, 5.6], look: [1.15, 1.2, -0.9], fov: 45 },
          { f: 1559, pos: [0.35, 1.62, 5.0], look: [1.25, 1.18, -0.9], fov: 43 }],
   headman: [{ f: 1560, pos: [-0.1, 0.7, 5.6], look: [0.0, 1.42, -0.8], fov: 48 },
@@ -68,8 +68,8 @@ const CAMS = {
            { f: 4199, pos: [IX + 0.25, 1.22, 3.15], look: [IX + 0.5, 0.93, -0.7], fov: 41 }],
   answer: [{ f: 4200, pos: [IX - 0.2, 1.52, 4.25], look: [IX - 0.2, 1.02, -0.35], fov: 48 },
            { f: 4499, pos: [IX - 0.18, 1.48, 4.0], look: [IX - 0.2, 1.0, -0.35], fov: 46 }],
-  morning: [{ f: 4500, pos: [IX, 2.05, 5.4], look: [IX, 0.85, -0.95], fov: 50 },
-            { f: 4919, pos: [IX, 1.95, 5.0], look: [IX, 0.83, -0.95], fov: 48 }],
+  morning: [{ f: 4500, pos: [IX - 0.2, 2.05, 6.3], look: [IX - 0.2, 0.85, -0.95], fov: 50 },
+            { f: 4919, pos: [IX - 0.2, 1.95, 5.9], look: [IX - 0.2, 0.83, -0.95], fov: 48 }],
   cliff: [{ f: 4920, pos: [2.8, 1.62, 3.15], look: [3.08, 1.42, -1.6], fov: 45 },
           { f: 5099, pos: [2.9, 1.55, 2.65], look: [3.1, 1.4, -1.6], fov: 43 }],
 };
@@ -170,7 +170,7 @@ export const actorsAt = (f, T) => {
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 const drawRain = (phase, seed) => (p) => {
-  const g = p.g; g.save(); g.strokeStyle = 'rgba(195,218,248,0.8)'; g.lineWidth = 3; g.lineCap = 'round';
+  const g = p.g; g.save(); g.strokeStyle = 'rgba(195,218,248,0.8)'; g.lineWidth = 2.5; g.lineCap = 'round';
   for (let i = 0; i < 80; i++) {
     const x = ((i * 97 + seed * 131) % 620) - 10, y = ((i * 173 + seed * 57 + phase * 460) % 1040) - 20, l = 34 + (i % 5) * 9;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x - l * 0.22, y + l); g.stroke();
@@ -200,7 +200,7 @@ export const fxAt = (f, T) => {
     case 'headman': rain(RAIN_EXT.slice(0, 3), 2.3, 0.3); fog(FOG_EXT, 3.0, 0.15); break;
     case 'corridor': fog([[IX, 0, -2.6]], 2.6, 0.22); break;
     case 'flashlight': case 'well':
-      rain(RAIN_EXT, 2.4, 0.5); fog(FOG_EXT, 3.0, 0.10); break; // fog 0.16 -> 0.10: sumur washed-out di stills
+      rain(RAIN_EXT, 2.4, 0.4); fog(FOG_EXT, 3.0, 0.10); break; // fog 0.16 -> 0.10, hujan 0.5 -> 0.4: sumur washed-out di stills
     case 'knock3': { const t = q(((f - 3840) % 120) / 120, 2);
       out.push(FX('ring' + t, (p) => T.fxRing(p, t), [IX + 2.3, 0.75, -2.9], 0.85, { alpha: 0.9 })); break; }
     case 'cliff': { rain(RAIN_EXT, 2.4, 0.5); fog(FOG_EXT, 3.0, 0.16);

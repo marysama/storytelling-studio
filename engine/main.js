@@ -244,7 +244,7 @@ const clouds = [];
 // ---------- flashlight beam (worldState aims it) ----------
 const beam = noNd(add(new THREE.ConeGeometry(1.05, 4.6, 20, 1, true), WM.beamCone, 0, -10, 0, world, { cast: false }));
 beam.renderOrder = 6; beam.visible = false;
-const beamSpot = noNd(add(new THREE.CircleGeometry(0.85, 20), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,240,190', 0.6)), transparent: true, depthWrite: false, fog: false }), 0, -10, 0, world, { cast: false }));
+const beamSpot = noNd(add(new THREE.CircleGeometry(0.85, 20), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,240,190', 0.45)), transparent: true, depthWrite: false, fog: false }), 0, -10, 0, world, { cast: false }));
 beamSpot.renderOrder = 6; beamSpot.visible = false;
 
 // ---------- interior stage (x=30): dining room / corridor ----------
@@ -448,7 +448,7 @@ function worldState(S, f) {
     // tetap kelihatan; sebelumnya scale seragam len/4.6 membuat beam sumur nyaris hilang.
     const bs = Math.max(len / 4.6, 0.35);
     beam.scale.set(bs * 1.4, len / 4.6, bs * 1.4);
-    beamSpot.scale.setScalar(0.6);
+    beamSpot.scale.setScalar(0.45);
     beamSpot.position.copy(to).lerp(from, 0.04); beamSpot.lookAt(from);
   } else beam.visible = beamSpot.visible = false;
   waterU.t.value = f / 30;
