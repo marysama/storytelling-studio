@@ -76,14 +76,32 @@ for ln in lines:
 json.dump(timings, open(os.path.join(EPDIR, "line-timings.json"), "w"), indent=1)
 
 # ---------------- 2. rakit voice.mp3 di timeline 170 dtk ----------------
+# Penempatan adaptif (revisi 11 Des, v3): Chatterbox non-deterministik — durasi
+# tiap baris berubah tiap run, jadi start tetap dari lines.json bisa membuka
+# jeda diam >= 2 dtk yang baru (v2: l19 pendek -> jeda 2,05 dtk; v3: l19 dan
+# l51 pendek -> jeda 2,43 + 2,51 dtk, QC tetap FAIL). Aturan: tiap baris
+# ditempatkan di max(start rencana, akhir baris sebelumnya + 0,25 dtk).
+# Baris tidak pernah mundur dari rencana; hanya ditarik maju bila baris
+# sebelumnya keluar lebih pendek. line-timings.json ditulis ulang dengan
+# start aktual supaya timing/captions jujur.
 voice = np.zeros(int(DUR * SR_V), np.float32)
+prev_end = -1.0
 for ln, tm in zip(lines, timings):
     wav, sr = ta.load(os.path.join(WORK, "lines", ln["id"] + ".wav"))
     assert sr == SR_V
     v = wav[0].numpy().astype(np.float32)
-    i = int(tm["start_s"] * SR_V)
+    dur = len(v) / SR_V
+    start = max(tm["start_s"], prev_end + 0.25)
+    tm["start_s"] = round(start, 2)
+    tm["start_frame"] = int(round(start * FPS))
+    tm["end_s"] = round(start + dur, 2)
+    tm["end_frame"] = int(round((start + dur) * FPS))
+    i = int(start * SR_V)
     j = min(len(voice), i + len(v))
     voice[i:j] += v[: j - i]
+    prev_end = start + dur
+    print(ln["id"], "placed f", tm["start_frame"], "-", tm["end_frame"], flush=True)
+json.dump(timings, open(os.path.join(EPDIR, "line-timings.json"), "w"), indent=1)
 # normalisasi puncak ringan, tanpa kompresor/emosi tambahan
 peak = np.abs(voice).max() or 1.0
 voice = voice / peak * 0.85
