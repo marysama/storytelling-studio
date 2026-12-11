@@ -23,6 +23,8 @@ jobs:
       - run: npm ci || npm install
       - run: npx playwright install --with-deps chromium
       - run: pip install numpy pillow faster-whisper
+      - name: Install ffmpeg (timing.py butuh ffprobe/ffmpeg)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Siapkan episode (engine + three.js + toon base)
         run: bash scripts/prepare-episode.sh "${{ inputs.episode || 'ep01-dont-answer-the-well' }}"
       - name: Timing dari voice asli
