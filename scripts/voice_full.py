@@ -87,7 +87,7 @@ for ln, tm in zip(lines, timings):
 # normalisasi puncak ringan, tanpa kompresor/emosi tambahan
 peak = np.abs(voice).max() or 1.0
 voice = voice / peak * 0.85
-ta.save(os.path.join(WORK, "voice24.wav"), voice[None, :], SR_V)
+ta.save(os.path.join(WORK, "voice24.wav"), torch.from_numpy(voice)[None, :], SR_V)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(WORK, "voice24.wav"),
                 "-codec:a", "libmp3lame", "-b:a", "128k",
                 os.path.join(EPDIR, "voice.mp3")], check=True)
