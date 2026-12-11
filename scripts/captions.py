@@ -7,7 +7,9 @@ ep = sys.argv[1] if len(sys.argv) > 1 else 'ep01-dont-answer-the-well'
 work = pathlib.Path('build') / ep / 'work'
 if not (work / 'phrases.json').exists():
     work = pathlib.Path('episodes') / ep / 'work'
-phrases = json.loads((work / 'phrases.json').read_text())
+data = json.loads((work / 'phrases.json').read_text())
+# timing.py menulis dict {"phrases": [...], ...}; terima juga list polos.
+phrases = data["phrases"] if isinstance(data, dict) else data
 def ts(t, ass=False):
     h, r = divmod(t, 3600); m, s = divmod(r, 60)
     return (f"{int(h)}:{int(m):02d}:{s:05.2f}".replace('.', ',') if not ass
