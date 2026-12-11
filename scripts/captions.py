@@ -16,7 +16,9 @@ def ts(t, ass=False):
             else f"{int(h)}:{int(m):02d}:{s:05.2f}")
 srt = []
 for i, p in enumerate(phrases, 1):
-    srt.append(f"{i}\n{ts(p['start'])} --> {ts(p['end'])}\n{p['text']}\n")
+    # timing.py menulis kunci 's'/'e' (bukan 'start'/'end')
+    s0, e0 = p.get('s', p.get('start')), p.get('e', p.get('end'))
+    srt.append(f"{i}\n{ts(s0)} --> {ts(e0)}\n{p['text']}\n")
 text = '\n'.join(srt)
 # tulis ke build/ (artifact) dan ke repo (finish-qc membakarnya ke MP4)
 build_cap = pathlib.Path('build') / ep / 'work' / 'captions.srt'
