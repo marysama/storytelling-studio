@@ -27,7 +27,7 @@ export const OUTFITS = {
   // ---- Bloody Mary cast: desain default kit, beda rambut/kostum saja ----
   lena: { big: 154, tunic: "#11161f", skin: "#232b38", hair: "#05070a", dress: "#0b0f16", longHair: "#05070a", shoes: "#05070a" },
   june: { big: 150, tunic: "#10141c", skin: "#1e2632", hair: "#05070a", pants: "#0a0e14", shirt: true, shoes: "#05070a" },
-  mary: { big: 168, tunic: "#39424e", skin: "#77828f", dress: "#2c343f", faceHair: "#04060a", shoes: "#2c343f" },
+  mary: { big: 168, tunic: "#39424e", skin: "#9aa5b1", dress: "#2c343f", longHair: "#04060a", hair: "#04060a", shoes: "#2c343f" },
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
