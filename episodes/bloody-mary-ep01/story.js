@@ -7,7 +7,16 @@
 import { clamp, lerp, ramp, camFromKeys, idle, blinkAt, q } from './motion.js';
 export const FPS = 30, TOTAL = 2400, DECK = 0;
 const IDS = ['hook', 'lock', 'who', 'first', 'second', 'third', 'behind', 'scratch'];
-export const SHOTS = IDS.map((id, i) => ({ id, a: i * 300, b: i * 300 + 299, light: 'bath-dark' }));
+export const SHOTS = [
+  { id: 'hook', a: 0, b: 299, light: 'bath-dark' },
+  { id: 'lock', a: 300, b: 599, light: 'bath-dark' },
+  { id: 'who', a: 600, b: 899, light: 'bath-dark' },
+  { id: 'first', a: 900, b: 1199, light: 'bath-dark' },
+  { id: 'second', a: 1200, b: 1499, light: 'bath-dark' },
+  { id: 'third', a: 1500, b: 1799, light: 'bath-dark' },
+  { id: 'behind', a: 1800, b: 2099, light: 'bath-dark' },
+  { id: 'scratch', a: 2100, b: 2399, light: 'bath-dark' },
+];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 export const LIGHTS = {
   'bath-dark': { az: 105, el: 30, sky: '#26334a', ground: '#0c1119', hemi: 0.22, sun: '#7d94b8', sunI: 0.25, fog: '#0a1019', fogNear: 5, fogFar: 55,
