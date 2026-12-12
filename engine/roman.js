@@ -24,6 +24,10 @@ export const OUTFITS = {
   grandma: { big: 146, tunic: "#7a4fa3", skin: "#f3d6bb", hair: "#c9c4bb", dress: "#53386f", bun: "#b9b4ac", beads: true, glasses: true, sash: "#e0a81e", shoes: "#3a2e3a" },
   headman: { big: 150, tunic: "#8a5a30", skin: "#e8c39a", cap: "#3f5a3a", pants: "#40382e", shoes: "#33261a", cardigan: true, cane: true, moustache: "#f0ece2", brows: "#f0ece2" },
   wellgirl: { big: 162, tunic: "#e3e0d2", skin: "#ece7d8", dress: "#d8d5c8", faceHair: "#100c0a", shoes: "#d8d5c8" },
+  // ---- Bloody Mary cast: desain default kit, beda rambut/kostum saja ----
+  lena: { big: 154, tunic: "#7a3b4f", skin: "#ffe2c2", hair: "#2b1a12", dress: "#4a2c3a", longHair: "#2b1a12", hairpin: "#c22e2e", shoes: "#33261a" },
+  june: { big: 150, tunic: "#2e5a6b", skin: "#f5c9a0", hair: "#6b4a1e", pants: "#23272e", shirt: true, shoes: "#4a3423" },
+  mary: { big: 164, tunic: "#ddd6c8", skin: "#e8e2d4", dress: "#cfc8ba", faceHair: "#0d0a08", shoes: "#cfc8ba" },
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */

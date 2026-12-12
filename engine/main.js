@@ -318,6 +318,54 @@ B(0.5, 0.08, 2.2, WM.wood, -4.85, 1.9, -1.2, room);
 for (let i = 0; i < 4; i++) CY(0.14, 0.16, 0.34 + (i % 2) * 0.14, toon({ color: ['#a03a34', '#5d7a8a', '#e0a81e', '#6b4a8f'][i] }), -4.85, 2.12 + (i % 2) * 0.07, -2.0 + i * 0.55, room, 10, { cast: false });
 
 
+// ---------- bathroom stage (x=60): Bloody Mary set minimal ----------
+// Kamar mandi kecil: dinding ubin, cermin besar, wastafel, dua lilin, pintu.
+// Desain default kit; yang berubah hanya set + lighting mencekam.
+const BX = 60;
+const bath = new THREE.Group(); bath.position.set(BX, 0, 0); world.add(bath);
+const tileMat = texM(P.plaster(61, 62), 3, 2, '#9fb8b4');
+const tileDark = texM(P.plaster(63, 64), 3, 2, '#5d7370');
+B(7, 0.16, 6, tileDark, 0, -0.08, 0, bath);
+B(7, 4.2, 0.28, tileMat, 0, 2.1, -2.6, bath);
+B(0.28, 4.2, 6, tileDark, -3.4, 2.1, 0, bath);
+B(0.28, 4.2, 6, tileDark, 3.4, 2.1, 0, bath);
+for (let i = -3; i <= 3; i++) B(0.04, 4.2, 0.05, WM.iron, i, 2.1, -2.44, bath, { cast: false });
+for (let i = 0; i < 4; i++) B(7, 0.04, 0.05, WM.iron, 0, 0.6 + i, -2.44, bath, { cast: false });
+// mirror: frame + dark glass + fog layer (opacity dari worldState)
+B(1.9, 2.5, 0.12, WM.woodDark, 0, 1.85, -2.42, bath, { cast: false });
+const mirrorGlass = noNd(add(box(1.66, 2.26, 0.05),
+  new THREE.MeshBasicMaterial({ color: '#1c2a38', fog: true }), 0, 1.85, -2.35, bath, { cast: false }));
+const mirrorFog = noNd(add(new THREE.PlaneGeometry(1.66, 2.26),
+  new THREE.MeshBasicMaterial({ color: '#cfe0ea', transparent: true, opacity: 0, fog: true }), 0, 1.85, -2.31, bath, { cast: false }));
+mirrorFog.renderOrder = 3;
+// sink counter + basin + faucet
+B(2.4, 0.12, 0.85, toon({ color: '#e8e4da' }), 0, 0.82, -2.0, bath);
+B(2.2, 0.78, 0.75, toon({ color: '#4a5a60' }), 0, 0.4, -2.02, bath);
+CY(0.34, 0.26, 0.16, toon({ color: '#f2eee4' }), 0, 0.92, -2.0, bath, 16, { cast: false });
+CY(0.035, 0.035, 0.34, WM.iron, 0, 1.08, -2.28, bath, 8, { cast: false });
+{ const sp = CY(0.03, 0.03, 0.34, WM.iron, 0, 1.24, -2.13, bath, 8, { cast: false }); sp.rotation.x = Math.PI / 2; }
+// candles on the counter + flames + glow
+const candleFlames = [];
+for (const cx of [-0.85, 0.85]) {
+  CY(0.07, 0.085, 0.34, toon({ color: '#f0e6d2' }), cx, 1.05, -2.05, bath, 10, { cast: false });
+  const fl = noNd(add(new THREE.SphereGeometry(0.055, 10, 8), WM.paneWarm, cx, 1.30, -2.05, bath, { cast: false }));
+  fl.scale.y = 1.9;
+  const gl = noNd(add(new THREE.PlaneGeometry(1.5, 1.5), WM.glow, cx, 1.32, -1.92, bath, { cast: false }));
+  gl.renderOrder = 4;
+  candleFlames.push(fl, gl);
+}
+const candleLight = new THREE.PointLight('#ffb45e', 0, 9, 2);
+candleLight.position.set(BX, 1.5, -1.6); scene.add(candleLight);
+const bathLight = new THREE.PointLight('#dfeaf2', 0, 12, 2);
+bathLight.position.set(BX, 3.4, 0.6); scene.add(bathLight);
+// door (right wall) + towel + small window high left
+B(0.12, 2.5, 1.15, WM.doorM, 3.28, 1.25, -1.2, bath, { cast: false });
+add(new THREE.SphereGeometry(0.055, 8, 8), WM.iron, 3.18, 1.15, -0.78, bath, { cast: false });
+B(0.5, 0.95, 0.06, toon({ color: '#8a3a44' }), -2.2, 1.55, -2.42, bath, { cast: false });
+B(0.95, 0.8, 0.1, WM.woodDark, -2.35, 3.15, -2.44, bath, { cast: false });
+B(0.8, 0.65, 0.05, WM.paneNight, -2.35, 3.15, -2.38, bath, { cast: false });
+
+
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
 {
@@ -437,6 +485,13 @@ function worldState(S, f) {
   lampGlow.visible = lampOn; lampBulb.material = lampOn ? WM.paneWarm : WM.iron;
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;                    // wet footprints (shot 13)
+  // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
+  const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
+  const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
+  candleFlames.forEach((m) => { m.visible = candleOn; });
+  candleLight.intensity = candleOn ? 9 * flick : 0;
+  mirrorFog.material.opacity = S.mirrorFog || 0;
+  bathLight.intensity = S.bathLight ? 14 : 0;
   roomDoor.rotation.y = S.door || 0;
   if (S.beam) {                                    // flashlight cone: apex at hand, base on target
     const from = new THREE.Vector3(...S.beam.from), to = new THREE.Vector3(...S.beam.to);

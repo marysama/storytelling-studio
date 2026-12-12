@@ -24,8 +24,12 @@ WORK = os.path.join(ROOT, "build", EP, "work")
 os.makedirs(os.path.join(WORK, "lines"), exist_ok=True)
 SR_V = 24000  # Chatterbox native
 SR = 48000
-DUR = 5100 / 30  # 170 detik
 FPS = 30
+_cfg = {}
+_cfgp = os.path.join(EPDIR, "config.json")
+if os.path.exists(_cfgp):
+    _cfg = json.load(open(_cfgp))
+DUR = _cfg.get("duration_frames", 5100) / FPS
 
 lines = json.load(open(os.path.join(EPDIR, "lines.json")))
 print(f"{len(lines)} lines", flush=True)
@@ -188,28 +192,56 @@ _bed[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
 sfx += _bed
 print("ambience bed RMS", round(float(np.sqrt(np.mean(_bed ** 2))), 4), flush=True)
 F = lambda f: f / FPS
-# Ketukan (storyboard + camera kicks di story.js): hook x2, koridor x2, ketiga, cliff pelan
-place(sfx, knock(0.95), F(70)); place(sfx, knock(0.95), F(105))
-place(sfx, knock(0.85), F(2380)); place(sfx, knock(0.85), F(2470))
-place(sfx, knock(1.0), F(4020))
-place(sfx, knock(0.5), F(5010))
-# Hujan jauh di shot hujan/malam: hook, headman, flashlight+well, cliff
-for a, b in [(0, 6), (52, 64), (90, 118), (164, 170)]:
-    place(sfx, rain_bed(b - a), a)
-# Guntur jauh di awal shot kepala desa
-place(sfx, rumble(2.6, 0.5), F(1560))
-# Langkah basah ayah ke sumur (shot 8): tiap ~0.8 dtk
-tt = F(2700)
-while tt < F(3160):
-    place(sfx, step_wet(), tt, 0.5); tt += 0.8
-# Detik jam di false calm (shot 10)
-tt = F(3540)
-while tt < F(3839):
-    place(sfx, tick(), tt, 0.5); tt += 1.0
-# Detak jantung di third knock (shot 11): lub-dub tiap 1.05 dtk
-tt = F(3840)
-while tt < F(4190):
-    place(sfx, thump(), tt, 0.7); place(sfx, thump(), tt + 0.16, 0.45); tt += 1.05
+if _cfg.get("sfx") == "bloody":
+    # Bloody Mary Ep1: SFX kuat di belakang narasi — tetes keran, heartbeat,
+    # garukan kaca 3x, sting, bisik noise. Timeline 110 dtk, shot 10 dtk.
+    def drip():
+        d = 0.18; n = int(d * SR); t = np.arange(n) / SR
+        return (np.sin(2 * np.pi * (900 - 500 * t) * t) * np.exp(-t * 30) * 0.5).astype(np.float32)
+    def scratch():
+        d = 0.7; n = int(d * SR); t = np.arange(n) / SR
+        x = hp_fast(noise(d), 3000) * np.sin(2 * np.pi * 13 * t) ** 2
+        return (x * np.exp(-t * 2.2) * 0.55).astype(np.float32)
+    def sting():
+        d = 1.6; n = int(d * SR); t = np.arange(n) / SR
+        return ((np.sin(2 * np.pi * 98 * t) + np.sin(2 * np.pi * 104 * t)) * np.exp(-t * 2.5) * 0.5).astype(np.float32)
+    tt = 1.0
+    while tt < DUR - 2:
+        place(sfx, drip(), tt, 0.55); tt += 2.7
+    place(sfx, knock(0.7, 120), 2.0)            # pintu ditutup
+    place(sfx, tick(), 33.0, 0.9)               # klik lampu mati
+    tt = 50.0
+    while tt < 100:                              # heartbeat shot 6-10
+        g = 0.45 + 0.4 * (tt - 50) / 50
+        place(sfx, thump(), tt, g); place(sfx, thump(), tt + 0.17, g * 0.6); tt += 1.0
+    place(sfx, sting(), 75.3)                    # nama ketiga + berputar
+    place(sfx, rumble(2.2, 0.6), 82.0)           # Mary di belakang
+    for i, tt in enumerate([92.0, 95.0, 98.0]):  # tiga garukan dari dalam kaca
+        place(sfx, scratch(), tt, 0.8 + i * 0.15)
+    place(sfx, knock(0.45, 90), 108.0)           # ketuk pelan penutup
+else:
+  # Ketukan (storyboard + camera kicks di story.js): hook x2, koridor x2, ketiga, cliff pelan
+  place(sfx, knock(0.95), F(70)); place(sfx, knock(0.95), F(105))
+  place(sfx, knock(0.85), F(2380)); place(sfx, knock(0.85), F(2470))
+  place(sfx, knock(1.0), F(4020))
+  place(sfx, knock(0.5), F(5010))
+  # Hujan jauh di shot hujan/malam: hook, headman, flashlight+well, cliff
+  for a, b in [(0, 6), (52, 64), (90, 118), (164, 170)]:
+      place(sfx, rain_bed(b - a), a)
+  # Guntur jauh di awal shot kepala desa
+  place(sfx, rumble(2.6, 0.5), F(1560))
+  # Langkah basah ayah ke sumur (shot 8): tiap ~0.8 dtk
+  tt = F(2700)
+  while tt < F(3160):
+      place(sfx, step_wet(), tt, 0.5); tt += 0.8
+  # Detik jam di false calm (shot 10)
+  tt = F(3540)
+  while tt < F(3839):
+      place(sfx, tick(), tt, 0.5); tt += 1.0
+  # Detak jantung di third knock (shot 11): lub-dub tiap 1.05 dtk
+  tt = F(3840)
+  while tt < F(4190):
+      place(sfx, thump(), tt, 0.7); place(sfx, thump(), tt + 0.16, 0.45); tt += 1.05
 
 # Voice ke 48k (resample torchaudio), ducking SFX di bawah suara
 v48 = np.zeros(N, np.float32)
