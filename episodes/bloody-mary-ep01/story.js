@@ -30,16 +30,16 @@ const CAM = (id, a, b, fov) => { const sh = SHOTS[IDS.indexOf(id)];
   return [{ f: sh.a, pos: a[0], look: a[1], fov }, { f: sh.b, pos: b[0], look: b[1], fov: fov - 3 }]; };
 const CAMS = {
   // hook: wajah Mary memenuhi cermin di frame pertama
-  hook: CAM('hook', [[BX + 0.15, 1.62, -0.55], [BX + 0.1, 1.55, -2.35]], [[BX - 0.05, 1.58, -0.95], [BX + 0.05, 1.52, -2.35]], 38),
+  hook: CAM('hook', [[BX + 0.35, 1.62, 0.75], [BX + 0.05, 1.5, -2.3]], [[BX + 0.12, 1.58, 0.25], [BX + 0.03, 1.48, -2.3]], 38),
   // POV masuk: pintu kanan ke cermin, parallax dinding
   lock: CAM('lock', [[BX + 2.1, 1.65, 1.9], [BX - 0.2, 1.25, -1.8]], [[BX + 1.2, 1.58, 0.9], [BX - 0.1, 1.28, -1.9]], 44),
   who: CAM('who', [[BX - 1.15, 1.6, 0.6], [BX + 0.1, 1.45, -2.2]], [[BX - 0.7, 1.56, 0.05], [BX + 0.08, 1.42, -2.25]], 40),
   first: CAM('first', [[BX - 0.95, 1.52, 0.35], [BX - 0.05, 1.35, -2.1]], [[BX - 0.72, 1.5, -0.15], [BX - 0.02, 1.33, -2.15]], 40),
   second: CAM('second', [[BX + 0.95, 1.54, 0.3], [BX + 0.05, 1.38, -2.15]], [[BX + 0.72, 1.51, -0.2], [BX + 0.02, 1.36, -2.2]], 40),
   third: CAM('third', [[BX - 1.35, 1.62, 1.15], [BX, 1.28, -1.7]], [[BX - 1.0, 1.58, 0.55], [BX, 1.3, -1.8]], 42),
-  behind: CAM('behind', [[BX + 0.8, 1.56, 0.55], [BX, 1.4, -2.1]], [[BX + 0.55, 1.53, 0.0], [BX, 1.38, -2.15]], 40),
+  behind: CAM('behind', [[BX + 0.95, 1.56, 1.0], [BX, 1.4, -2.1]], [[BX + 0.7, 1.53, 0.5], [BX, 1.38, -2.15]], 40),
   // cliffhanger benda: cermin berkabut + garukan, push sangat lambat
-  scratch: CAM('scratch', [[BX - 0.35, 1.56, 0.15], [BX + 0.05, 1.45, -2.3]], [[BX - 0.18, 1.53, -0.45], [BX + 0.03, 1.43, -2.32]], 38),
+  scratch: CAM('scratch', [[BX - 0.3, 1.56, 0.85], [BX + 0.05, 1.45, -2.3]], [[BX - 0.15, 1.53, 0.35], [BX + 0.03, 1.43, -2.32]], 38),
 };
 export const camAt = (f) => { const S = shotAt(f); const c = camFromKeys(CAMS[S.id], f, {});
   c.flash = 0; c.shadowAt = c.look; return c; };
@@ -69,7 +69,7 @@ export const actorsAt = (f, T) => {
   const MIRROR = [BX + 0.08, 0.32, -2.18];
   switch (S.id) {
     case 'hook': // wajah Mary di cermin, frame pertama langsung horor
-      C('mary', { expr: 'neutral', L: 'hang', R: 'hang', blink: 0, tilt: 0, headTilt: 5, bob: 0 }, MIRROR, { alpha: 0.95, blob: false, s: 0.95 });
+      C('mary', { expr: 'neutral', L: 'hang', R: 'hang', blink: 0, tilt: 0, headTilt: 5, bob: 0 }, MIRROR, { alpha: 0.95, blob: false, s: 0.8 });
       break;
     case 'lock': C('lena', { expr: 'nervous', L: 'belly', R: 'belly', look: 0.3 }, L); break;
     case 'who': C('lena', { expr: 'neutral', L: 'belly', R: 'belly', look: 0.3, blink: 0 }, L); break;
