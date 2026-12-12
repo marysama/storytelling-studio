@@ -1,29 +1,16 @@
-STORYTELLER: Every sleepover has one rule nobody breaks. Tonight, Lena broke it.
-STORYTELLER: The game is older than your grandmother. Dark bathroom. One candle. A mirror.
-JUNE: Lena, don't. Seriously. Don't say it.
-STORYTELLER: Some call her Mary Worth. Some whisper another name. Nobody agrees who she was.
-STORYTELLER: A witch they burned. A queen they feared. Or just a woman the mirror kept.
-STORYTELLER: The rules never change. Lock the door. Kill the light. Face your own reflection.
-STORYTELLER: Then say her name three times. Not two. Not four. Three.
-LENA: It's just a story, June. Watch.
-STORYTELLER: Lena lit the candle. The flame made her face look... wrong. Older. Tired.
-LENA: Bloody Mary.
-STORYTELLER: Nothing. June laughed, but her hands were shaking.
-LENA: Bloody Mary.
-STORYTELLER: The candle bent, though the air was still. The mirror fogged from the inside.
-JUNE: Stop. Please stop. The glass, look at the glass!
-STORYTELLER: Words appeared in the fog. Not written. Breathed. I BELIEVE IN YOU.
-STORYTELLER: That is the oldest version, children. Mary Whales, I believe in you.
-LENA: Bloody Mary.
-STORYTELLER: Then Lena did the last part. She turned around. Slowly. Once.
-STORYTELLER: Her reflection did not turn with her.
-STORYTELLER: In the mirror, Lena still faced the glass. And behind her, a woman was standing.
-STORYTELLER: Long hair. Wet dress. Eyes that had waited a hundred years to be looked at.
-JUNE: Lena... she's behind you. In the mirror, she's right behind you!
-STORYTELLER: Lena ran for the door. The lock would not turn. The candle died by itself.
-STORYTELLER: In the dark, something scratched the glass. From the inside. Slowly.
-STORYTELLER: Three scratches. One for every time she said the name.
-STORYTELLER: June pulled her out. They slept with every light in the house burning.
-STORYTELLER: But in the morning, Lena's reflection blinked... half a second late.
-STORYTELLER: And on the bathroom mirror, the fog was back. With three fresh scratches.
-STORYTELLER: Episode two: she stayed. Would you have said it the third time?
+NARRATOR: At our sleepover, one rule. Never say her name in a dark bathroom.
+NARRATOR: I laughed. One candle. Locked door. I faced the mirror alone.
+NARRATOR: They say she was Mary Worth. A witch they burned. A woman the mirror kept.
+NARRATOR: Nobody knows. That is the oldest part. And I ignored it.
+NARRATOR: The flame was the only light. My face looked older. Wrong.
+NARRATOR: I said it once. Bloody Mary. Nothing. Only the tap, dripping.
+NARRATOR: I said it twice. Bloody Mary. The candle bent. The air was still.
+NARRATOR: Then the mirror fogged. From the inside. Like something breathing.
+NARRATOR: Words in the fog. I believe in you. I had not written them.
+NARRATOR: My friend knocked. Stop, she whispered. Please. I was already turning.
+NARRATOR: I said it the third time. Bloody Mary. Then I turned. Once.
+NARRATOR: My reflection did not turn with me. It stayed, facing the glass.
+NARRATOR: Behind it, a woman stood. Long hair. Wet dress. Waiting.
+NARRATOR: The candle died. Something scratched the glass. From inside.
+NARRATOR: Three scratches. One for every time I said her name.
+NARRATOR: In the morning, the fog was back. My reflection blinked... late.

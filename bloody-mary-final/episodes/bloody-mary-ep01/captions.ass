@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:04.86,Default,,0,0,0,,Every sleepover has one rule nobody breaks. Tonight, Lena broke it.
+Dialogue: 0,0:00:05.11,0:00:10.59,Default,,0,0,0,,The game is older than your grandmother. Dark bathroom. One candle. A mirror.
+Dialogue: 0,0:00:10.84,0:00:13.44,Default,,0,0,0,,Lena, don't. Seriously. Don't say it.
+Dialogue: 0,0:00:13.69,0:00:19.49,Default,,0,0,0,,Some call her Mary Worth. Some whisper another name. Nobody agrees who she was.
+Dialogue: 0,0:00:19.74,0:00:24.74,Default,,0,0,0,,A witch they burned. A queen they feared. Or just a woman the mirror kept.
+Dialogue: 0,0:00:24.99,0:00:30.35,Default,,0,0,0,,The rules never change. Lock the door. Kill the light. Face your own reflection.
+Dialogue: 0,0:00:30.60,0:00:35.76,Default,,0,0,0,,Then say her name three times. Not two. Not four. Three.
+Dialogue: 0,0:00:36.01,0:00:38.53,Default,,0,0,0,,It's just a story, June. Watch.
+Dialogue: 0,0:00:38.78,0:00:44.66,Default,,0,0,0,,Lena lit the candle. The flame made her face look... wrong. Older. Tired.
+Dialogue: 0,0:00:44.91,0:00:46.15,Default,,0,0,0,,Bloody Mary.
+Dialogue: 0,0:00:46.40,0:00:49.56,Default,,0,0,0,,Nothing. June laughed, but her hands were shaking.
+Dialogue: 0,0:00:49.81,0:00:50.97,Default,,0,0,0,,Bloody Mary.
+Dialogue: 0,0:00:51.22,0:00:55.78,Default,,0,0,0,,The candle bent, though the air was still. The mirror fogged from the inside.
+Dialogue: 0,0:00:56.03,0:00:59.15,Default,,0,0,0,,Stop. Please stop. The glass, look at the glass!
+Dialogue: 0,0:00:59.40,0:01:05.36,Default,,0,0,0,,Words appeared in the fog. Not written. Breathed. I BELIEVE IN YOU.
+Dialogue: 0,0:01:05.61,0:01:09.73,Default,,0,0,0,,That is the oldest version, children. Mary Whales, I believe in you.
+Dialogue: 0,0:01:09.98,0:01:11.18,Default,,0,0,0,,Bloody Mary.
+Dialogue: 0,0:01:11.43,0:01:15.39,Default,,0,0,0,,Then Lena did the last part. She turned around. Slowly. Once.
+Dialogue: 0,0:01:15.64,0:01:17.84,Default,,0,0,0,,Her reflection did not turn with her.
+Dialogue: 0,0:01:18.09,0:01:22.89,Default,,0,0,0,,In the mirror, Lena still faced the glass. And behind her, a woman was standing.
+Dialogue: 0,0:01:23.14,0:01:28.14,Default,,0,0,0,,Long hair. Wet dress. Eyes that had waited a hundred years to be looked at.
+Dialogue: 0,0:01:28.39,0:01:31.95,Default,,0,0,0,,Lena... she's behind you. In the mirror, she's right behind you!
+Dialogue: 0,0:01:32.20,0:01:37.40,Default,,0,0,0,,Lena ran for the door. The lock would not turn. The candle died by itself.
+Dialogue: 0,0:01:37.65,0:01:41.93,Default,,0,0,0,,In the dark, something scratched the glass. From the inside. Slowly.
+Dialogue: 0,0:01:42.18,0:01:45.94,Default,,0,0,0,,Three scratches. One for every time she said the name.
+Dialogue: 0,0:01:46.19,0:01:50.03,Default,,0,0,0,,June pulled her out. They slept with every light in the house burning.
+Dialogue: 0,0:01:50.28,0:01:54.08,Default,,0,0,0,,But in the morning, Lena's reflection blinked... half a second late.
+Dialogue: 0,0:01:54.33,0:01:58.57,Default,,0,0,0,,And on the bathroom mirror, the fog was back. With three fresh scratches.
+Dialogue: 0,0:01:58.82,0:02:02.42,Default,,0,0,0,,Episode two: she stayed. Would you have said it the third time?

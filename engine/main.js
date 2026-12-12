@@ -323,8 +323,8 @@ for (let i = 0; i < 4; i++) CY(0.14, 0.16, 0.34 + (i % 2) * 0.14, toon({ color: 
 // Desain default kit; yang berubah hanya set + lighting mencekam.
 const BX = 60;
 const bath = new THREE.Group(); bath.position.set(BX, 0, 0); world.add(bath);
-const tileMat = texM(P.plaster(61, 62), 3, 2, '#9fb8b4');
-const tileDark = texM(P.plaster(63, 64), 3, 2, '#5d7370');
+const tileMat = texM(P.plaster(61, 62), 3, 2, '#3d4a55');
+const tileDark = texM(P.plaster(63, 64), 3, 2, '#232d36');
 B(7, 0.16, 6, tileDark, 0, -0.08, 0, bath);
 B(7, 4.2, 0.28, tileMat, 0, 2.1, -2.6, bath);
 B(0.28, 4.2, 6, tileDark, -3.4, 2.1, 0, bath);
@@ -346,7 +346,7 @@ CY(0.035, 0.035, 0.34, WM.iron, 0, 1.08, -2.28, bath, 8, { cast: false });
 { const sp = CY(0.03, 0.03, 0.34, WM.iron, 0, 1.24, -2.13, bath, 8, { cast: false }); sp.rotation.x = Math.PI / 2; }
 // candles on the counter + flames + glow
 const candleFlames = [];
-for (const cx of [-0.85, 0.85]) {
+for (const cx of [0.55]) { // satu lilin = satu cahaya hangat (pola referensi)
   CY(0.07, 0.085, 0.34, toon({ color: '#f0e6d2' }), cx, 1.05, -2.05, bath, 10, { cast: false });
   const fl = noNd(add(new THREE.SphereGeometry(0.055, 10, 8), WM.paneWarm, cx, 1.30, -2.05, bath, { cast: false }));
   fl.scale.y = 1.9;
@@ -355,13 +355,13 @@ for (const cx of [-0.85, 0.85]) {
   candleFlames.push(fl, gl);
 }
 const candleLight = new THREE.PointLight('#ffb45e', 0, 9, 2);
-candleLight.position.set(BX, 1.5, -1.6); scene.add(candleLight);
+candleLight.position.set(BX + 0.55, 1.45, -1.7); scene.add(candleLight);
 const bathLight = new THREE.PointLight('#dfeaf2', 0, 12, 2);
 bathLight.position.set(BX, 3.4, 0.6); scene.add(bathLight);
 // door (right wall) + towel + small window high left
 B(0.12, 2.5, 1.15, WM.doorM, 3.28, 1.25, -1.2, bath, { cast: false });
 add(new THREE.SphereGeometry(0.055, 8, 8), WM.iron, 3.18, 1.15, -0.78, bath, { cast: false });
-B(0.5, 0.95, 0.06, toon({ color: '#8a3a44' }), -2.2, 1.55, -2.42, bath, { cast: false });
+B(0.5, 0.95, 0.06, toon({ color: '#2e3742' }), -2.2, 1.55, -2.42, bath, { cast: false });
 B(0.95, 0.8, 0.1, WM.woodDark, -2.35, 3.15, -2.44, bath, { cast: false });
 B(0.8, 0.65, 0.05, WM.paneNight, -2.35, 3.15, -2.38, bath, { cast: false });
 

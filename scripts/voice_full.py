@@ -193,33 +193,42 @@ _bed[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
 sfx += _bed
 print("ambience bed RMS", round(float(np.sqrt(np.mean(_bed ** 2))), 4), flush=True)
 F = lambda f: f / FPS
-if _cfg.get("sfx") == "bloody":
-    # Bloody Mary Ep1: SFX kuat di belakang narasi — tetes keran, heartbeat,
-    # garukan kaca 3x, sting, bisik noise. Timeline 110 dtk, shot 10 dtk.
+if _cfg.get("sfx") in ("bloody", "bloody2"):
+    # Bloody Mary revisi pola referensi: SFX persis pada kata, music bed
+    # drone rendah ducking di bawah narasi (duck diterapkan di mix akhir).
     def drip():
         d = 0.18; n = int(d * SR); t = np.arange(n) / SR
         return (np.sin(2 * np.pi * (900 - 500 * t) * t) * np.exp(-t * 30) * 0.5).astype(np.float32)
     def scratch():
         d = 0.7; n = int(d * SR); t = np.arange(n) / SR
         x = hp_fast(noise(d), 3000) * np.sin(2 * np.pi * 13 * t) ** 2
-        return (x * np.exp(-t * 2.2) * 0.55).astype(np.float32)
+        return (x * np.exp(-t * 2.2) * 0.5).astype(np.float32)
     def sting():
         d = 1.6; n = int(d * SR); t = np.arange(n) / SR
-        return ((np.sin(2 * np.pi * 98 * t) + np.sin(2 * np.pi * 104 * t)) * np.exp(-t * 2.5) * 0.5).astype(np.float32)
-    tt = 1.0
+        return ((np.sin(2 * np.pi * 98 * t) + np.sin(2 * np.pi * 104 * t)) * np.exp(-t * 2.5) * 0.45).astype(np.float32)
+    # music bed: drone dua nada rendah + napas pelan, seluruh episode
+    _dr = (np.sin(2*np.pi*55*t_all) + 0.6*np.sin(2*np.pi*82.4*t_all) + 0.35*np.sin(2*np.pi*110*t_all))
+    _dr = _dr * (0.75 + 0.25*np.sin(2*np.pi*0.05*t_all))
+    _dr[:int(SR)] *= np.linspace(0,1,int(SR)); _dr[-int(SR):] *= np.linspace(1,0,int(SR))
+    sfx += (_dr * 0.045).astype(np.float32)
+    # tetes keran disebut di baris 6 (~25-30 dtk), pelan sepanjang
+    tt = 2.0
     while tt < DUR - 2:
-        place(sfx, drip(), tt, 0.55); tt += 2.7
-    place(sfx, knock(0.7, 120), 2.0)            # pintu ditutup
-    place(sfx, tick(), 38.0, 0.9)               # klik lampu mati
-    tt = 57.0
-    while tt < 114:                              # heartbeat shot 6-10
-        g = 0.45 + 0.4 * (tt - 57) / 57
+        place(sfx, drip(), tt, 0.4); tt += 3.1
+    place(sfx, knock(0.65, 120), 7.5)            # "locked door"
+    place(sfx, tick(), 12.0, 0.7)                # kunci berputar
+    tt = 32.0
+    while tt < 72:                               # heartbeat naik sebelum wajah
+        g = 0.35 + 0.5 * (tt - 32) / 40
         place(sfx, thump(), tt, g); place(sfx, thump(), tt + 0.17, g * 0.6); tt += 1.0
-    place(sfx, sting(), 85.6)                    # nama ketiga + berputar
-    place(sfx, rumble(2.2, 0.6), 93.0)           # Mary di belakang
-    for i, tt in enumerate([105.0, 108.0, 111.0]):  # tiga garukan dari dalam kaca
-        place(sfx, scratch(), tt, 0.8 + i * 0.15)
-    place(sfx, knock(0.45, 90), 123.0)           # ketuk pelan penutup
+    place(sfx, knock(0.8, 100), 45.5)            # "my friend knocked"
+    place(sfx, knock(0.6, 100), 46.3)
+    place(sfx, sting(), 53.0)                    # nama ketiga + berputar
+    place(sfx, rumble(2.2, 0.55), 62.0)          # perempuan di belakang
+    place(sfx, tick(), 65.2, 0.9)                # lilin mati
+    for i, tt in enumerate([67.5, 70.5, 73.5]):  # garukan pada kata scratch
+        place(sfx, scratch(), tt, 0.7 + i * 0.12)
+    place(sfx, knock(0.4, 90), 78.5)             # ketuk pelan penutup
 else:
   # Ketukan (storyboard + camera kicks di story.js): hook x2, koridor x2, ketiga, cliff pelan
   place(sfx, knock(0.95), F(70)); place(sfx, knock(0.95), F(105))

@@ -25,9 +25,9 @@ export const OUTFITS = {
   headman: { big: 150, tunic: "#8a5a30", skin: "#e8c39a", cap: "#3f5a3a", pants: "#40382e", shoes: "#33261a", cardigan: true, cane: true, moustache: "#f0ece2", brows: "#f0ece2" },
   wellgirl: { big: 162, tunic: "#e3e0d2", skin: "#ece7d8", dress: "#d8d5c8", faceHair: "#100c0a", shoes: "#d8d5c8" },
   // ---- Bloody Mary cast: desain default kit, beda rambut/kostum saja ----
-  lena: { big: 154, tunic: "#7a3b4f", skin: "#ffe2c2", hair: "#2b1a12", dress: "#4a2c3a", longHair: "#2b1a12", hairpin: "#c22e2e", shoes: "#33261a" },
-  june: { big: 150, tunic: "#2e5a6b", skin: "#f5c9a0", hair: "#6b4a1e", pants: "#23272e", shirt: true, shoes: "#4a3423" },
-  mary: { big: 164, tunic: "#ddd6c8", skin: "#e8e2d4", dress: "#cfc8ba", faceHair: "#0d0a08", shoes: "#cfc8ba" },
+  lena: { big: 154, tunic: "#11161f", skin: "#232b38", hair: "#05070a", dress: "#0b0f16", longHair: "#05070a", shoes: "#05070a" },
+  june: { big: 150, tunic: "#10141c", skin: "#1e2632", hair: "#05070a", pants: "#0a0e14", shirt: true, shoes: "#05070a" },
+  mary: { big: 168, tunic: "#39424e", skin: "#77828f", dress: "#2c343f", faceHair: "#04060a", shoes: "#2c343f" },
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */

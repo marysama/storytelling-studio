@@ -3,203 +3,112 @@
   "id": "l01",
   "ref": "voice-ab/refs/ref-grandma.wav",
   "start_frame": 15,
-  "text": "Every sleepover has one rule nobody breaks. Tonight, Lena broke it.",
-  "who": "storyteller"
+  "text": "At our sleepover, one rule. Never say her name in a dark bathroom.",
+  "who": "narrator"
  },
  {
   "id": "l02",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 123,
-  "text": "The game is older than your grandmother. Dark bathroom. One candle. A mirror.",
-  "who": "storyteller"
+  "start_frame": 165,
+  "text": "I laughed. One candle. Locked door. I faced the mirror alone.",
+  "who": "narrator"
  },
  {
   "id": "l03",
-  "ref": "voice-ab/refs/ref-mother.wav",
-  "start_frame": 231,
-  "text": "Lena, don't. Seriously. Don't say it.",
-  "who": "june"
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 315,
+  "text": "They say she was Mary Worth. A witch they burned. A woman the mirror kept.",
+  "who": "narrator"
  },
  {
   "id": "l04",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 339,
-  "text": "Some call her Mary Worth. Some whisper another name. Nobody agrees who she was.",
-  "who": "storyteller"
+  "start_frame": 465,
+  "text": "Nobody knows. That is the oldest part. And I ignored it.",
+  "who": "narrator"
  },
  {
   "id": "l05",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 447,
-  "text": "A witch they burned. A queen they feared. Or just a woman the mirror kept.",
-  "who": "storyteller"
+  "start_frame": 615,
+  "text": "The flame was the only light. My face looked older. Wrong.",
+  "who": "narrator"
  },
  {
   "id": "l06",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 555,
-  "text": "The rules never change. Lock the door. Kill the light. Face your own reflection.",
-  "who": "storyteller"
+  "start_frame": 765,
+  "text": "I said it once. Bloody Mary. Nothing. Only the tap, dripping.",
+  "who": "narrator"
  },
  {
   "id": "l07",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 663,
-  "text": "Then say her name three times. Not two. Not four. Three.",
-  "who": "storyteller"
+  "start_frame": 915,
+  "text": "I said it twice. Bloody Mary. The candle bent. The air was still.",
+  "who": "narrator"
  },
  {
   "id": "l08",
-  "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 771,
-  "text": "It's just a story, June. Watch.",
-  "who": "lena"
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1065,
+  "text": "Then the mirror fogged. From the inside. Like something breathing.",
+  "who": "narrator"
  },
  {
   "id": "l09",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 879,
-  "text": "Lena lit the candle. The flame made her face look... wrong. Older. Tired.",
-  "who": "storyteller"
+  "start_frame": 1215,
+  "text": "Words in the fog. I believe in you. I had not written them.",
+  "who": "narrator"
  },
  {
   "id": "l10",
-  "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 987,
-  "text": "Bloody Mary.",
-  "who": "lena"
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1365,
+  "text": "My friend knocked. Stop, she whispered. Please. I was already turning.",
+  "who": "narrator"
  },
  {
   "id": "l11",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 1095,
-  "text": "Nothing. June laughed, but her hands were shaking.",
-  "who": "storyteller"
+  "start_frame": 1515,
+  "text": "I said it the third time. Bloody Mary. Then I turned. Once.",
+  "who": "narrator"
  },
  {
   "id": "l12",
-  "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 1203,
-  "text": "Bloody Mary.",
-  "who": "lena"
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1665,
+  "text": "My reflection did not turn with me. It stayed, facing the glass.",
+  "who": "narrator"
  },
  {
   "id": "l13",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 1311,
-  "text": "The candle bent, though the air was still. The mirror fogged from the inside.",
-  "who": "storyteller"
+  "start_frame": 1815,
+  "text": "Behind it, a woman stood. Long hair. Wet dress. Waiting.",
+  "who": "narrator"
  },
  {
   "id": "l14",
-  "ref": "voice-ab/refs/ref-mother.wav",
-  "start_frame": 1419,
-  "text": "Stop. Please stop. The glass, look at the glass!",
-  "who": "june"
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1965,
+  "text": "The candle died. Something scratched the glass. From inside.",
+  "who": "narrator"
  },
  {
   "id": "l15",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 1527,
-  "text": "Words appeared in the fog. Not written. Breathed. I BELIEVE IN YOU.",
-  "who": "storyteller"
+  "start_frame": 2115,
+  "text": "Three scratches. One for every time I said her name.",
+  "who": "narrator"
  },
  {
   "id": "l16",
   "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 1635,
-  "text": "That is the oldest version, children. Mary Whales, I believe in you.",
-  "who": "storyteller"
- },
- {
-  "id": "l17",
-  "ref": "voice-ab/refs/ref-mia.wav",
-  "start_frame": 1743,
-  "text": "Bloody Mary.",
-  "who": "lena"
- },
- {
-  "id": "l18",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 1851,
-  "text": "Then Lena did the last part. She turned around. Slowly. Once.",
-  "who": "storyteller"
- },
- {
-  "id": "l19",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 1959,
-  "text": "Her reflection did not turn with her.",
-  "who": "storyteller"
- },
- {
-  "id": "l20",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2067,
-  "text": "In the mirror, Lena still faced the glass. And behind her, a woman was standing.",
-  "who": "storyteller"
- },
- {
-  "id": "l21",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2175,
-  "text": "Long hair. Wet dress. Eyes that had waited a hundred years to be looked at.",
-  "who": "storyteller"
- },
- {
-  "id": "l22",
-  "ref": "voice-ab/refs/ref-mother.wav",
-  "start_frame": 2283,
-  "text": "Lena... she's behind you. In the mirror, she's right behind you!",
-  "who": "june"
- },
- {
-  "id": "l23",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2391,
-  "text": "Lena ran for the door. The lock would not turn. The candle died by itself.",
-  "who": "storyteller"
- },
- {
-  "id": "l24",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2499,
-  "text": "In the dark, something scratched the glass. From the inside. Slowly.",
-  "who": "storyteller"
- },
- {
-  "id": "l25",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2607,
-  "text": "Three scratches. One for every time she said the name.",
-  "who": "storyteller"
- },
- {
-  "id": "l26",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2715,
-  "text": "June pulled her out. They slept with every light in the house burning.",
-  "who": "storyteller"
- },
- {
-  "id": "l27",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2823,
-  "text": "But in the morning, Lena's reflection blinked... half a second late.",
-  "who": "storyteller"
- },
- {
-  "id": "l28",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 2931,
-  "text": "And on the bathroom mirror, the fog was back. With three fresh scratches.",
-  "who": "storyteller"
- },
- {
-  "id": "l29",
-  "ref": "voice-ab/refs/ref-grandma.wav",
-  "start_frame": 3039,
-  "text": "Episode two: she stayed. Would you have said it the third time?",
-  "who": "storyteller"
+  "start_frame": 2265,
+  "text": "In the morning, the fog was back. My reflection blinked... late.",
+  "who": "narrator"
  }
 ]
