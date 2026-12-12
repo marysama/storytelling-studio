@@ -101,7 +101,8 @@ for ln, tm in zip(lines, timings):
     tm["end_frame"] = int(round((start + dur) * FPS))
     i = int(start * SR_V)
     j = min(len(voice), i + len(v))
-    voice[i:j] += v[: j - i]
+    if j > i:
+        voice[i:j] += v[: j - i]
     prev_end = start + dur
     print(ln["id"], "placed f", tm["start_frame"], "-", tm["end_frame"], flush=True)
 json.dump(timings, open(os.path.join(EPDIR, "line-timings.json"), "w"), indent=1)
@@ -209,16 +210,16 @@ if _cfg.get("sfx") == "bloody":
     while tt < DUR - 2:
         place(sfx, drip(), tt, 0.55); tt += 2.7
     place(sfx, knock(0.7, 120), 2.0)            # pintu ditutup
-    place(sfx, tick(), 33.0, 0.9)               # klik lampu mati
-    tt = 50.0
-    while tt < 100:                              # heartbeat shot 6-10
-        g = 0.45 + 0.4 * (tt - 50) / 50
+    place(sfx, tick(), 38.0, 0.9)               # klik lampu mati
+    tt = 57.0
+    while tt < 114:                              # heartbeat shot 6-10
+        g = 0.45 + 0.4 * (tt - 57) / 57
         place(sfx, thump(), tt, g); place(sfx, thump(), tt + 0.17, g * 0.6); tt += 1.0
-    place(sfx, sting(), 75.3)                    # nama ketiga + berputar
-    place(sfx, rumble(2.2, 0.6), 82.0)           # Mary di belakang
-    for i, tt in enumerate([92.0, 95.0, 98.0]):  # tiga garukan dari dalam kaca
+    place(sfx, sting(), 85.6)                    # nama ketiga + berputar
+    place(sfx, rumble(2.2, 0.6), 93.0)           # Mary di belakang
+    for i, tt in enumerate([105.0, 108.0, 111.0]):  # tiga garukan dari dalam kaca
         place(sfx, scratch(), tt, 0.8 + i * 0.15)
-    place(sfx, knock(0.45, 90), 108.0)           # ketuk pelan penutup
+    place(sfx, knock(0.45, 90), 123.0)           # ketuk pelan penutup
 else:
   # Ketukan (storyboard + camera kicks di story.js): hook x2, koridor x2, ketiga, cliff pelan
   place(sfx, knock(0.95), F(70)); place(sfx, knock(0.95), F(105))
