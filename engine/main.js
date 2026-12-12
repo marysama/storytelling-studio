@@ -336,7 +336,7 @@ B(1.9, 2.5, 0.12, WM.woodDark, 0, 1.85, -2.42, bath, { cast: false });
 const mirrorGlass = noNd(add(box(1.66, 2.26, 0.05),
   new THREE.MeshBasicMaterial({ color: '#1c2a38', fog: true }), 0, 1.85, -2.35, bath, { cast: false }));
 const mirrorFog = noNd(add(new THREE.PlaneGeometry(1.66, 2.26),
-  new THREE.MeshBasicMaterial({ color: '#cfe0ea', transparent: true, opacity: 0, fog: true }), 0, 1.85, -2.31, bath, { cast: false }));
+  new THREE.MeshBasicMaterial({ color: '#7e97a8', transparent: true, opacity: 0, fog: true }), 0, 1.85, -2.31, bath, { cast: false }));
 mirrorFog.renderOrder = 3;
 // sink counter + basin + faucet
 B(2.4, 0.12, 0.85, toon({ color: '#e8e4da' }), 0, 0.82, -2.0, bath);
@@ -490,7 +490,7 @@ function worldState(S, f) {
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
   candleFlames.forEach((m) => { m.visible = candleOn; });
   candleLight.intensity = candleOn ? 9 * flick : 0;
-  mirrorFog.material.opacity = S.mirrorFog || 0;
+  mirrorFog.material.opacity = (S.mirrorFog || 0) * 0.55;
   bathLight.intensity = S.bathLight ? 14 : 0;
   roomDoor.rotation.y = S.door || 0;
   if (S.beam) {                                    // flashlight cone: apex at hand, base on target

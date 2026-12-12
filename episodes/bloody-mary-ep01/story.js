@@ -91,10 +91,10 @@ export const actorsAt = (f, T) => {
       C('lena', { expr: f < S.a + 80 ? 'talk' : 'shock', L: 'hang', R: 'hang', yaw: 0, tilt: q(Math.sin(t * Math.PI) * 6, 1), blink: 0 }, L);
       C('june', { expr: 'shock', L: 'cheek', R: 'cheek' }, J, { s: 0.95 }); break; }
     case 'behind': C('lena', { expr: 'shock', L: 'hang', R: 'hang', blink: 0 }, [BX - 0.75, 0, -0.55]);
-      C('mary', { expr: 'neutral', L: 'hang', R: 'hang', blink: 0, tilt: 0, headTilt: 4, bob: 0 }, [BX + 0.28, 0.18, -1.95], { alpha: 0.92, blob: false });
+      C('mary', { expr: 'neutral', L: 'hang', R: 'hang', blink: 0, tilt: 0, headTilt: 4, bob: 0 }, [BX + 0.28, 0.18, -1.95], { alpha: 0.92, blob: false, s: 0.82 });
       C('june', { expr: 'shock', L: 'cheek', R: 'cheek' }, [BX + 1.15, 0, -0.2], { s: 0.95 }); break;
     case 'scratch': C('lena', { expr: 'plead', L: 'cheek', R: 'cheek', blink: 0 }, [BX - 0.8, 0, -0.6]);
-      C('mary', { expr: 'neutral', L: 'hang', R: 'hang', blink: 0, tilt: 0, headTilt: 5, bob: 0 }, [BX + 0.25, 0.18, -1.95], { alpha: 0.75, blob: false }); break;
+      C('mary', { expr: 'neutral', L: 'hang', R: 'hang', blink: 0, tilt: 0, headTilt: 5, bob: 0 }, [BX + 0.25, 0.18, -1.95], { alpha: 0.75, blob: false, s: 0.82 }); break;
     case 'morning': C('lena', { expr: 'worried', L: 'belly', R: 'belly', look: 0.3, blink: f > S.a + 170 && f < S.a + 185 ? 1 : 0 }, L);
       C('june', { expr: 'worried', L: 'belly', R: 'belly' }, J, { s: 0.95 }); break;
   }
@@ -107,7 +107,7 @@ export const fxAt = (f, T) => {
       g.font = '900 44px Arial, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = 'rgba(20,26,36,0.85)';
       const lines = S.id === 'fog' ? ['I BELIEVE', 'IN YOU'] : ['EPISODE 2:', 'SHE STAYED'];
       lines.forEach((ln, i) => { g.strokeText(ln, 300, 660 + i * 66); g.fillStyle = '#e8f0f8'; g.fillText(ln, 300, 660 + i * 66); });
-      g.restore(); }, x: BX, y: 0.75, z: -1.55, s: 0.72, blob: false, shadow: false, order: 7 });
+      g.restore(); }, x: BX + 0.35, y: 0.95, z: -1.55, s: 0.55, blob: false, shadow: false, order: 7 });
   }
   return out;
 };
