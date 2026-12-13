@@ -1,63 +1,203 @@
 1
-0:00:00,50 --> 0:00:05,46
-At our sleepover, one rule. Never say her name in a dark bathroom.
+0:00:00,50 --> 0:00:02,56
+At our sleepover, one rule.
 
 2
-0:00:05,71 --> 0:00:10,71
-I laughed. One candle. Locked door. I faced the mirror alone.
+0:00:02,56 --> 0:00:05,46
+Never say her name in a dark bathroom.
 
 3
-0:00:10,96 --> 0:00:15,68
-They say she was Mary Worth. A witch they burned. A woman the mirror kept.
+0:00:05,71 --> 0:00:06,57
+I laughed.
 
 4
-0:00:15,93 --> 0:00:19,57
-Nobody knows. That is the oldest part. And I ignored it.
+0:00:06,57 --> 0:00:07,52
+One candle.
 
 5
-0:00:20,50 --> 0:00:24,22
-The flame was the only light. My face looked older. Wrong.
+0:00:07,52 --> 0:00:08,55
+Locked door.
 
 6
-0:00:25,50 --> 0:00:29,54
-I said it once. Bloody Mary. Nothing. Only the tap, dripping.
+0:00:08,55 --> 0:00:10,71
+I faced the mirror alone.
 
 7
-0:00:30,50 --> 0:00:35,54
-I said it twice. Bloody Mary. The candle bent. The air was still.
+0:00:10,96 --> 0:00:12,80
+They say she was Mary Worth.
 
 8
-0:00:35,79 --> 0:00:39,87
-Then the mirror fogged. From the inside. Like something breathing.
+0:00:12,80 --> 0:00:14,11
+A witch they burned.
 
 9
-0:00:40,50 --> 0:00:44,54
-Words in the fog. I believe in you. I had not written them.
+0:00:14,11 --> 0:00:15,68
+A woman the mirror kept.
 
 10
-0:00:45,50 --> 0:00:50,54
-My friend knocked. Stop, she whispered. Please. I was already turning.
+0:00:15,93 --> 0:00:16,81
+Nobody knows.
 
 11
-0:00:50,79 --> 0:00:55,47
-I said it the third time. Bloody Mary. Then I turned. Once.
+0:00:16,81 --> 0:00:18,42
+That is the oldest part.
 
 12
-0:00:55,72 --> 0:00:59,52
-My reflection did not turn with me. It stayed, facing the glass.
+0:00:18,42 --> 0:00:19,57
+And I ignored it.
 
 13
-0:01:00,50 --> 0:01:04,66
-Behind it, a woman stood. Long hair. Wet dress. Waiting.
+0:00:20,50 --> 0:00:22,43
+The flame was the only light.
 
 14
-0:01:05,50 --> 0:01:09,34
-The candle died. Something scratched the glass. From inside.
+0:00:22,43 --> 0:00:23,82
+My face looked older.
 
 15
-0:01:10,50 --> 0:01:13,86
-Three scratches. One for every time I said her name.
+0:00:23,82 --> 0:00:24,22
+Wrong.
 
 16
-0:01:15,50 --> 0:01:19,66
-In the morning, the fog was back. My reflection blinked... late.
+0:00:25,50 --> 0:00:26,54
+I said it once.
+
+17
+0:00:26,54 --> 0:00:27,38
+Bloody Mary.
+
+18
+0:00:27,38 --> 0:00:27,94
+Nothing.
+
+19
+0:00:27,94 --> 0:00:29,54
+Only the tap, dripping.
+
+20
+0:00:30,50 --> 0:00:31,80
+I said it twice.
+
+21
+0:00:31,80 --> 0:00:32,78
+Bloody Mary.
+
+22
+0:00:32,78 --> 0:00:34,08
+The candle bent.
+
+23
+0:00:34,08 --> 0:00:35,54
+The air was still.
+
+24
+0:00:35,79 --> 0:00:37,26
+Then the mirror fogged.
+
+25
+0:00:37,26 --> 0:00:38,28
+From the inside.
+
+26
+0:00:38,28 --> 0:00:39,87
+Like something breathing.
+
+27
+0:00:40,50 --> 0:00:41,70
+Words in the fog.
+
+28
+0:00:41,70 --> 0:00:42,91
+I believe in you.
+
+29
+0:00:42,91 --> 0:00:44,54
+I had not written them.
+
+30
+0:00:45,50 --> 0:00:46,85
+My friend knocked.
+
+31
+0:00:46,85 --> 0:00:48,36
+Stop, she whispered.
+
+32
+0:00:48,36 --> 0:00:48,89
+Please.
+
+33
+0:00:48,89 --> 0:00:50,54
+I was already turning.
+
+34
+0:00:50,79 --> 0:00:52,88
+I said it the third time.
+
+35
+0:00:52,88 --> 0:00:53,88
+Bloody Mary.
+
+36
+0:00:53,88 --> 0:00:55,05
+Then I turned.
+
+37
+0:00:55,05 --> 0:00:55,47
+Once.
+
+38
+0:00:55,72 --> 0:00:57,83
+My reflection did not turn with me.
+
+39
+0:00:57,83 --> 0:00:59,52
+It stayed, facing the glass.
+
+40
+0:01:00,50 --> 0:01:02,46
+Behind it, a woman stood.
+
+41
+0:01:02,46 --> 0:01:03,25
+Long hair.
+
+42
+0:01:03,25 --> 0:01:04,03
+Wet dress.
+
+43
+0:01:04,03 --> 0:01:04,66
+Waiting.
+
+44
+0:01:05,50 --> 0:01:06,56
+The candle died.
+
+45
+0:01:06,56 --> 0:01:08,55
+Something scratched the glass.
+
+46
+0:01:08,55 --> 0:01:09,34
+From inside.
+
+47
+0:01:10,50 --> 0:01:11,55
+Three scratches.
+
+48
+0:01:11,55 --> 0:01:13,86
+One for every time I said her name.
+
+49
+0:01:15,50 --> 0:01:17,71
+In the morning, the fog was back.
+
+50
+0:01:17,71 --> 0:01:19,32
+My reflection blinked...
+
+51
+0:01:19,32 --> 0:01:19,66
+late.

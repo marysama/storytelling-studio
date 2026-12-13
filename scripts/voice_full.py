@@ -193,7 +193,38 @@ _bed[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
 sfx += _bed
 print("ambience bed RMS", round(float(np.sqrt(np.mean(_bed ** 2))), 4), flush=True)
 F = lambda f: f / FPS
-if _cfg.get("sfx") in ("bloody", "bloody2"):
+if _cfg.get("sfx") == "bloody3":
+    # Ep2: ambience/SFX REKAMAN CC0 asli (assets/sfx/MANIFEST.md),
+    # cue persis kata dari line-timings, ducking di mix akhir.
+    def load_cc0(name):
+        raw = subprocess.run(["ffmpeg","-v","error","-i",os.path.join(ROOT,"assets","sfx",name),
+                              "-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
+        return np.frombuffer(raw,dtype=np.float32).copy()
+    amb = load_cc0("bathroom-ambience.mp3")
+    amb = amb / (np.sqrt(np.mean(amb**2))+1e-9) * 0.012
+    place(sfx, amb[:N], 0)
+    drip_s = load_cc0("water-drip.mp3"); heart_s = load_cc0("heartbeat.mp3"); scratch_s = load_cc0("glass-scratch.mp3")
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    # tetes keran: jarang di awal, 13x persis baris "thirteen times" (l06)
+    for tt in [3.1, 12.7, 21.4]:
+        place(sfx, drip_s, tt, 0.5)
+    t0 = T.get("l06", 25.5)
+    for i in range(13):
+        place(sfx, drip_s, t0 + 0.4 + i*0.34, 0.55)
+    # heartbeat naik sebelum pengakuan June (l08) dan klimaks (l14-l15)
+    for base, dur in [(T.get("l08",35.5)-2.5, 2.5), (T.get("l14",65.5)-1.0, 6.0)]:
+        tt = base
+        while tt < base + dur:
+            place(sfx, heart_s, tt, 0.8); tt += 0.85
+    # korek api/lilin mati persis l11, garukan persis kata scratched l15,
+    # garukan lembut penutup l16 ONE MORE
+    for i in range(3):
+        place(sfx, tick(), T.get("l11",50.5)+0.8+i*1.3, 0.9)
+    place(sfx, scratch_s[:int(2.2*SR)], T.get("l15",70.5)+0.5, 0.85)
+    place(sfx, scratch_s[:int(1.4*SR)], T.get("l16",75.5)+2.2, 0.5)
+    print("bloody3 CC0 cue ok", flush=True)
+elif _cfg.get("sfx") in ("bloody", "bloody2"):
+
     # Bloody Mary revisi pola referensi: SFX persis pada kata, music bed
     # drone rendah ducking di bawah narasi (duck diterapkan di mix akhir).
     def drip():

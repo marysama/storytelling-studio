@@ -3,13 +3,24 @@
 Subtitle ramping tanpa kotak, aman zona Shorts."""
 import json, sys, pathlib
 ep = sys.argv[1] if len(sys.argv) > 1 else 'ep01-dont-answer-the-well'
-# 1) hasil timing di build/ (fresh run) atau 2) yang sudah di-commit di episodes/
 work = pathlib.Path('build') / ep / 'work'
-if not (work / 'phrases.json').exists():
-    work = pathlib.Path('episodes') / ep / 'work'
-data = json.loads((work / 'phrases.json').read_text())
-# timing.py menulis dict {"phrases": [...], ...}; terima juga list polos.
-phrases = data["phrases"] if isinstance(data, dict) else data
+if False and (work / 'phrases.json').exists():
+    data = json.loads((work / 'phrases.json').read_text())
+    phrases = data["phrases"] if isinstance(data, dict) else data
+else:
+    # Dari line-timings.json (voice-full): pecah baris jadi frasa per
+    # kalimat, waktu proporsional. Caption kuning per frasa (pola FB).
+    import re
+    timings = json.loads((pathlib.Path('episodes') / ep / 'line-timings.json').read_text())
+    phrases = []
+    for tm in timings:
+        parts = [x.strip() for x in re.split(r'(?<=[.!?])\s+', tm['text']) if x.strip()]
+        total = sum(len(x) for x in parts) or 1
+        t = tm['start_s']
+        for part in parts:
+            dur = (tm['end_s'] - tm['start_s']) * len(part) / total
+            phrases.append({'s': round(t, 2), 'e': round(t + dur, 2), 'text': part})
+            t += dur
 def ts(t, ass=False):
     h, r = divmod(t, 3600); m, s = divmod(r, 60)
     return (f"{int(h)}:{int(m):02d}:{s:05.2f}".replace('.', ',') if not ass
@@ -34,7 +45,7 @@ ass_lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 720", "PlayResY: 
              "ScaledBorderAndShadow: yes", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-             "Style: Default,DejaVu Sans,30,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,1,0,0,100,100,0,0,1,2,0,2,40,40,170,1", "",
+             "Style: Default,DejaVu Sans,36,&H0000FFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3,0,2,40,40,170,1", "",
              "[Events]",
              "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 for p in phrases:
