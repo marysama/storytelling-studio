@@ -227,8 +227,9 @@ fenceRun(-8.6, 4.4, -2.4, 4.4); fenceRun(3.6, 4.4, 8.6, 4.4); // front fence wit
       lf.scale.set(2.35, 0.28, 0.72); lf.rotation.y = r() * 3; lf.rotation.z = (r() - 0.5) * 0.5; } };
   for (let i = 0; i < 40; i++) stalk(-16 + r() * 32, -11.5 - r() * 7, 7 + r() * 4.5);
   for (let i = 0; i < 11; i++) { stalk(-10.5 - r() * 4, -9 + r() * 13, 6.5 + r() * 4); stalk(10.5 + r() * 4, -9 + r() * 13, 6.5 + r() * 4); }
+  window.__origHills = [];
   for (let i = 0; i < 7; i++) { const a = r() * Math.PI * 2, d = 95 + r() * 70;
-    const h = add(new THREE.SphereGeometry(34 + r() * 26, 18, 10), i % 2 ? WM.hill : WM.mount, Math.cos(a) * d, -9, Math.sin(a) * d - 20, world, { cast: false }); h.scale.y = 0.48; }
+    const h = add(new THREE.SphereGeometry(34 + r() * 26, 18, 10), i % 2 ? WM.hill : WM.mount, Math.cos(a) * d, -9, Math.sin(a) * d - 20, world, { cast: false }); h.scale.y = 0.48; window.__origHills.push(h); }
 }
 // clouds: painted billboards far away (no fog, no ink)
 const clouds = [];
@@ -600,7 +601,8 @@ function worldState(S, f) {
   lampGlow.visible = lampOn; lampBulb.material = lampOn ? WM.paneWarm : WM.iron;
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
-  yoroFest.visible = !!S.festival;                    // wet footprints (shot 13)
+  yoroFest.visible = !!S.festival;
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro;                    // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
