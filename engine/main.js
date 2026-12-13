@@ -366,6 +366,120 @@ B(0.95, 0.8, 0.1, WM.woodDark, -2.35, 3.15, -2.44, bath, { cast: false });
 B(0.8, 0.65, 0.05, WM.paneNight, -2.35, 3.15, -2.38, bath, { cast: false });
 
 
+
+// ---------- Yoro stage (x=90): Honduras science set, BUKAN horor/sumur ----------
+// Lembah pegunungan pinus, jalan tanah lumpur + genangan, rumah adobe warna
+// cerah atap genteng merah, gereja putih plaza, pisang, saluran air ke sungai
+// Machigua, bunting festival. Cahaya pagi sesudah badai / siang festival.
+const YX = 90;
+const yoro = new THREE.Group(); yoro.position.set(YX, 0, 0); world.add(yoro);
+const YM = {
+  grass: toon({ color: '#5d9a44' }), dirtWet: toon({ color: '#7a5a3d' }), mud: toon({ color: '#5f4630' }),
+  puddle: new THREE.MeshBasicMaterial({ color: '#bfe0f2', transparent: true, opacity: 0.85, fog: true }),
+  tile: toon({ color: '#b84a32' }), tile2: toon({ color: '#a03e2a' }), white: toon({ color: '#f7f2e6' }),
+  wood: toon({ color: '#7a5434' }), door: toon({ color: '#5a3a24' }), winDark: toon({ color: '#2e4250' }),
+  pine: toon({ color: '#2e6b3e' }), pine2: toon({ color: '#3d8148' }), mount: toon({ color: '#4a7d52' }),
+  mountFar: toon({ color: '#6d9a72' }), banana: toon({ color: '#4da33e' }), trunk: toon({ color: '#6a4a32' }),
+  river: new THREE.MeshBasicMaterial({ color: '#4a9ec4', fog: true }),
+  riverFoam: new THREE.MeshBasicMaterial({ color: '#e8f6fc', transparent: true, opacity: 0.8, fog: true }),
+  stone: toon({ color: '#9a948a' }),
+};
+const YB = (w,h,d,mat,x,y,z,parent=yoro,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const YCY = (r0,r1,h,mat,x,y,z,parent=yoro,seg=12,opts={}) => add(new THREE.CylinderGeometry(r0,r1,h,seg), mat, x,y,z,parent,opts);
+// tanah hijau + jalan tanah basah memanjang ke kamera
+{ const g = add(new THREE.CircleGeometry(70,36), YM.grass, 0,-0.03,-8, yoro,{cast:false}); g.rotation.x=-Math.PI/2;
+  const road = YB(7.5,0.06,30, YM.dirtWet, 0,0.0,-2, yoro,{cast:false}); road.receiveShadow=true;
+  const r = P.rng(71);
+  for (let i=0;i<26;i++){ const x=(r()-0.5)*6.6, z=6-r()*17;
+    const p=noNd(add(new THREE.CircleGeometry(0.35+r()*0.75,20), YM.puddle, x,0.045,z,yoro,{cast:false}));
+    p.rotation.x=-Math.PI/2; p.scale.y=0.6; p.renderOrder=1; }
+  for (let i=0;i<30;i++){ const x=(r()-0.5)*7, z=6-r()*17; // bekas roda / lumpur
+    const m=YB(0.5+r()*0.8,0.03,0.16, YM.mud, x,0.04,z,yoro,{cast:false}); m.rotation.y=r()*3; }
+}
+// pegunungan pinus berlapis + hutan pinus
+{ const r=P.rng(73);
+  for (let i=0;i<9;i++){ const x=-34+i*8.5+(r()-0.5)*4, h=13+r()*9;
+    const m=add(new THREE.ConeGeometry(11+r()*6,h,7), i%2?YM.mount:YM.mountFar, x,h/2-1,-30-r()*10,yoro,{cast:false}); }
+  for (let i=0;i<46;i++){ const x=-20+r()*40, z=-13-r()*9, h=2.6+r()*2.6;
+    if (Math.abs(x)<6 && z>-15) continue;
+    YCY(0.09,0.13,h*0.35,YM.trunk,x,h*0.17,z,yoro,6,{cast:false});
+    add(new THREE.ConeGeometry(0.75+r()*0.5,h*0.75,8), i%2?YM.pine:YM.pine2, x,h*0.62,z,yoro,{cast:false}); }
+}
+// rumah adobe warna cerah atap genteng merah (baris belakang + samping)
+const yoroHouse=(x,z,w,col,rotY=0)=>{
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rotY; yoro.add(g);
+  YB(w,2.5,3.4, toon({color:col}), 0,1.25,0,g);
+  const sh=new THREE.Shape(); sh.moveTo(-2.05,0); sh.lineTo(2.05,0); sh.lineTo(0,1.25); sh.closePath();
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:w+0.7,bevelEnabled:false}); geo.translate(0,0,-(w+0.7)/2);
+  const roof=add(geo,[toon({color:col}),YM.tile],0,2.5,0,g); roof.rotation.y=Math.PI/2;
+  YB(w+0.8,0.14,0.3,YM.tile2,0,3.78,0,g); // bubungan genteng
+  YB(0.85,1.75,0.1,YM.door,-w*0.22,0.88,1.73,g,{cast:false});
+  YB(0.8,0.85,0.08,YM.winDark,w*0.24,1.55,1.73,g,{cast:false});
+  YB(0.92,0.1,0.12,YM.white,w*0.24,2.02,1.73,g,{cast:false});
+  YB(w*0.9,0.14,1.0,YM.wood,0,0.07,2.15,g); // teras
+  for (const px of [-w*0.42,w*0.42]) YCY(0.06,0.06,2.0,YM.wood,px,1.0,2.55,g,6);
+  const pr=YB(w,0.1,1.25,YM.tile,0,2.08,2.2,g); pr.rotation.x=0.24;
+  return g;
+};
+yoroHouse(-5.6,-7.6,4.4,'#17a2a8'); yoroHouse(-0.6,-8.2,4.6,'#f2c230');
+yoroHouse(4.6,-7.6,4.4,'#f28c28'); yoroHouse(8.8,-6.4,4.0,'#e86a92',-0.35);
+yoroHouse(-9.6,-5.6,4.0,'#f7f2e6',0.4);
+// gereja putih kolonial + menara lonceng (kiri belakang)
+{ const ch=new THREE.Group(); ch.position.set(-8.2,0,-10.5); ch.rotation.y=0.22; yoro.add(ch);
+  YB(3.6,3.4,5,YM.white,0,1.7,0,ch);
+  const sh=new THREE.Shape(); sh.moveTo(-2.1,0); sh.lineTo(2.1,0); sh.lineTo(0,1.3); sh.closePath();
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:5.6,bevelEnabled:false}); geo.translate(0,0,-2.8);
+  const roof=add(geo,[YM.white,YM.tile],0,3.4,0,ch); roof.rotation.y=Math.PI/2;
+  YB(1.5,6.2,1.5,YM.white,0,3.1,2.9,ch); // menara
+  YB(0.8,1.3,0.1,YM.winDark,0,5.2,3.68,ch,{cast:false}); // bukaan lonceng
+  const bell=add(new THREE.ConeGeometry(0.32,0.5,10), toon({color:'#c9a13a'}),0,5.15,3.72,ch,{cast:false});
+  const cap=add(new THREE.ConeGeometry(1.25,1.1,4), YM.tile,0,6.75,2.9,ch); cap.rotation.y=Math.PI/4;
+  YB(0.09,0.85,0.09,YM.wood,0,7.65,2.9,ch,{cast:false}); YB(0.55,0.09,0.09,YM.wood,0,7.78,2.9,ch,{cast:false});
+  YB(1.1,2.2,0.1,YM.door,0,1.1,2.53,ch,{cast:false});
+  YB(0.7,1.1,0.08,YM.winDark,-1.1,2.1,2.53,ch,{cast:false}); YB(0.7,1.1,0.08,YM.winDark,1.1,2.1,2.53,ch,{cast:false});
+}
+// pohon pisang pekarangan
+const banana=(x,z,s=1)=>{ const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); yoro.add(g);
+  YCY(0.09,0.14,1.9,toon({color:'#7aa64c'}),0,0.95,0,g,7);
+  for (let i=0;i<7;i++){ const a=i/7*Math.PI*2;
+    const leaf=add(new THREE.SphereGeometry(1,8,6), YM.banana, Math.cos(a)*0.85,2.15+((i*37)%3)*0.14,Math.sin(a)*0.85,g,{cast:false});
+    leaf.scale.set(1.5,0.09,0.34); leaf.rotation.y=-a; leaf.rotation.z=0.5; }
+  add(new THREE.SphereGeometry(0.22,8,6), toon({color:'#f2d230'}),0.3,1.55,0.25,g,{cast:false}).scale.y=1.5;
+};
+banana(-4.4,-4.6,1.15); banana(6.4,-4.8,1.05); banana(-7.6,-2.6,0.95); banana(8.6,-1.8,1.2); banana(3.4,-5.4,0.85);
+// saluran air tepi jalan -> sungai Machigua (kanan)
+{ const drain=YB(0.55,0.05,24, YM.river, 4.15,0.05,-1, yoro,{cast:false});
+  for (let i=0;i<12;i++){ const f=YB(0.3,0.02,0.7,YM.riverFoam,4.15,0.09,6-i*1.9,yoro,{cast:false}); }
+  const river=YB(4.6,0.05,30, YM.river, 9.6,0.02,-3, yoro,{cast:false});
+  const r=P.rng(79);
+  for (let i=0;i<16;i++) YB(0.5+r()*1.4,0.02,0.22,YM.riverFoam,8+r()*3.2,0.07,5-r()*20,yoro,{cast:false});
+  for (let i=0;i<14;i++){ const st=add(new THREE.SphereGeometry(0.22+r()*0.3,8,6),YM.stone,7.1+(r()-0.5)*0.7,0.1,6-r()*20,yoro); st.scale.y=0.6; }
+}
+// plaza festival: bunting warna-warni, payung, marimba, gerobak hias ikan
+{ const cols=['#e84a3a','#f2c230','#17a2a8','#e86a92','#3d8148','#f28c28'];
+  for (const z of [-3.4,-0.6,2.2]){
+    const line=YCY(0.015,0.015,13,YM.wood,0,4.15,z,yoro,5,{cast:false}); line.rotation.z=Math.PI/2;
+    for (let i=0;i<13;i++){ const x=-6+i, sag=Math.sin(i/12*Math.PI)*-0.55;
+      const flag=YB(0.42,0.55,0.03,toon({color:cols[i%6]}),x,3.85+sag,z,yoro,{cast:false}); flag.rotation.z=(i%2?0.12:-0.12); }
+  }
+  for (const [x,z,c] of [[-3.6,1.6,'#e84a3a'],[3.2,2.6,'#17a2a8'],[-5.8,-1.4,'#f2c230']]){
+    YCY(0.04,0.04,2.3,YM.wood,x,1.15,z,yoro,6);
+    add(new THREE.ConeGeometry(1.35,0.55,10),toon({color:c}),x,2.5,z,yoro); }
+  // marimba: meja + bilah kayu
+  const mb=new THREE.Group(); mb.position.set(-2.9,0,-2.2); mb.rotation.y=0.3; yoro.add(mb);
+  YB(2.2,0.12,0.8,YM.wood,0,0.85,0,mb);
+  for (let i=0;i<10;i++) YB(0.16,0.06,0.62-i*0.03,toon({color:i%2?'#c98a4e':'#a86a34'}),-0.95+i*0.21,0.95,0,mb,{cast:false});
+  for (const [lx,lz] of [[-1,-0.3],[1,-0.3],[-1,0.3],[1,0.3]]) YB(0.09,0.85,0.09,YM.wood,lx,0.42,lz,mb);
+  // gerobak parade bermotif ikan
+  const cart=new THREE.Group(); cart.position.set(2.6,0,-3.6); cart.rotation.y=-0.25; yoro.add(cart);
+  YB(2.6,0.9,1.3,toon({color:'#17a2a8'}),0,0.95,0,cart);
+  YB(2.7,0.16,1.4,toon({color:'#f2c230'}),0,1.48,0,cart);
+  for (const s of [-1,1]){ const w=YCY(0.42,0.42,0.12,YM.wood,s*0.9,0.42,0.72,cart,14); w.rotation.x=Math.PI/2; }
+  const fishBody=add(new THREE.SphereGeometry(0.55,12,8),toon({color:'#cfe0ea'}),0,2.05,0,cart); fishBody.scale.set(1.7,0.62,0.4);
+  const tail=add(new THREE.ConeGeometry(0.42,0.7,4),toon({color:'#9fc0d4'}),1.15,2.05,0,cart); tail.rotation.z=-Math.PI/2; tail.scale.z=0.35;
+  add(new THREE.SphereGeometry(0.09,8,8),toon({color:'#22303e'}),-0.62,2.18,0.24,cart,{cast:false});
+}
+
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
 {

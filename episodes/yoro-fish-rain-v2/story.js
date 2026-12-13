@@ -1,0 +1,131 @@
+// Yoro Fish Rain v2 — storyboard disetujui user 13 Des 2026.
+// Science Honduras, takjub cahaya pagi sesudah badai. BUKAN horor/sumur.
+// Stage Yoro x=90 di engine/main.js. 8 shot, 80 dtk, satu narator.
+import { idle, blinkAt, camFromKeys, q } from './motion.js';
+export const FPS = 30, TOTAL = 2400, DECK = 0;
+export const SHOTS = [
+  { id: 'hook', a: 0, b: 472, light: 'morning' },
+  { id: 'season', a: 473, b: 665, light: 'morning' },
+  { id: 'collect', a: 666, b: 893, light: 'morning' },
+  { id: 'legend', a: 894, b: 1161, light: 'legend' },
+  { id: 'map', a: 1162, b: 1394, light: 'morning' },
+  { id: 'river', a: 1395, b: 1710, light: 'morning' },
+  { id: 'festival', a: 1711, b: 1903, light: 'festival' },
+  { id: 'close', a: 1904, b: 2399, light: 'morning' },
+];
+export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const LIGHTS = {
+  morning: { az: 70, el: 34, sky: '#cfe6f2', ground: '#7a6a4a', hemi: 1.08, sun: '#ffe0b0', sunI: 2.1, fog: '#d8ecf4', fogNear: 30, fogFar: 260, skyTop: '#6fa8d8', skyHor: '#f6e3bb', sunDisc: '#fff3d0', sunSize: 0.004, sat: 1.06, gain: '#fff6e8', waterDeep: '#3d7a9e', waterShal: '#a8d4e8', glint: '#fff0c8', vig: 0.14, shadowExt: 18 },
+  festival: { az: 95, el: 52, sky: '#d8f0fa', ground: '#8a7a52', hemi: 1.18, sun: '#fff0d0', sunI: 2.3, fog: '#e2f2f8', fogNear: 34, fogFar: 280, skyTop: '#4a9ed8', skyHor: '#cfeef8', sunDisc: '#fff8e0', sunSize: 0.004, sat: 1.12, gain: '#ffffff', waterDeep: '#3d7a9e', waterShal: '#a8d4e8', glint: '#ffffff', vig: 0.1, shadowExt: 18 },
+  legend: { az: 250, el: 22, sky: '#e8d8b8', ground: '#6a5a44', hemi: 0.92, sun: '#ffb870', sunI: 1.9, fog: '#e8d4ae', fogNear: 24, fogFar: 220, skyTop: '#8a7ab0', skyHor: '#f4c48c', sunDisc: '#ffe8b8', sunSize: 0.005, sat: 1.02, gain: '#fdf0dd', waterDeep: '#3d5a86', waterShal: '#d99a6e', glint: '#ffe2a8', vig: 0.2, shadowExt: 18 },
+};
+export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
+const CAM = (id, a, b, fov) => { const sh = SHOTS.find(s=>s.id===id);
+  return [{ f: sh.a, pos: a[0], look: a[1], fov }, { f: sh.b, pos: b[0], look: b[1], fov: fov - 3 }]; };
+const CAMS = {
+  hook: CAM('hook', [[88.2,1.7,5.6],[90.6,0.9,-2.2]], [[88.7,1.55,4.6],[90.8,0.8,-2.4]], 50),
+  season: CAM('season', [[92.6,1.9,5.2],[90.2,1.2,-1.6]], [[92.1,1.8,4.4],[90.1,1.1,-1.8]], 48),
+  collect: CAM('collect', [[86.8,2.0,6.0],[90.4,0.9,-1.4]], [[87.4,1.9,5.0],[90.5,0.85,-1.6]], 52),
+  legend: CAM('legend', [[86.4,2.1,4.8],[88.6,1.5,-4.6]], [[86.9,2.0,3.9],[88.5,1.45,-4.8]], 48),
+  map: CAM('map', [[90,2.4,7.6],[90,1.5,-2.0]], [[90,2.3,6.6],[90,1.45,-2.2]], 50),
+  river: CAM('river', [[87.2,2.6,6.4],[92.6,0.5,-2.6]], [[87.8,2.2,5.2],[93.0,0.4,-3.0]], 52),
+  festival: CAM('festival', [[85.8,2.6,7.8],[90.6,1.2,-2.2]], [[86.6,2.4,6.6],[90.6,1.1,-2.4]], 54),
+  close: CAM('close', [[88.4,1.6,4.8],[90.5,0.95,-1.2]], [[88.8,1.5,3.9],[90.6,0.9,-1.4]], 46),
+};
+export const camAt = (f) => { const S = shotAt(f); const c = camFromKeys(CAMS[S.id], f, {});
+  c.flash = 0; c.shadowAt = c.look; return c; };
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+export const dofAt=(f)=>{const C=camAt(f);return{focus:dist(C.pos,[90.4,1,-1]),cinf:6,near:0.8};};
+export const worldAt=(f)=>({helmet:null,lid:0,hair:false,lamp:false,windows:false,pane:'day',prints:false,door:0,beam:null,candle:0,mirrorFog:0,bathLight:0});
+const SC={yoroGirl:0.82,yoroMother:1.08,yoroFather:1.12,yoroGrandma:1.02,padre:1.12,villagerA:1.08,villagerB:1.06,villagerC:1.1};
+const SEED={yoroGirl:41,yoroMother:43,yoroFather:47,yoroGrandma:53,padre:59,villagerA:61,villagerB:67,villagerC:71};
+export const actorsAt=(f,T)=>{
+  const S=shotAt(f),out=[],tint='#fff2e0';
+  const C=(who,o,pos,extra={})=>{const id=idle(f,SEED[who]);
+    const oo={seed:SEED[who],expr:'smile',blink:blinkAt(f,SEED[who]),bob:q(id.bob*0.5,3),tilt:q(id.tilt*0.5,1),headTilt:q(id.headTilt*0.5,1),...o};
+    out.push({key:who+JSON.stringify(oo),draw:(p)=>T.romanFront(p,who,oo),x:pos[0],y:pos[1],z:pos[2],s:SC[who],tint,ground:pos[1],...extra});};
+  switch(S.id){
+    case 'hook': C('yoroGirl',{expr:'shock',L:'cheek',R:'cheek',blink:0,look:0.3},[90.5,0,0.2]);
+      C('yoroMother',{expr:'smile',L:'belly',R:'belly'},[88.2,0,-3.2],{s:0.95}); break;
+    case 'season': C('yoroGirl',{expr:'neutral',look:0.55,blink:0},[90.3,0,0.0]);
+      C('yoroMother',{expr:'grin',R:'point'},[88.9,0,-2.2]); C('yoroFather',{expr:'smile',L:'hip',R:'hip'},[92.2,0,-2.6]); break;
+    case 'collect': C('yoroFather',{expr:'grin',L:'hang',R:'point'},[89.0,0,-0.6]);
+      C('yoroMother',{expr:'grin',L:'belly',R:'belly'},[91.4,0,-1.2]);
+      C('yoroGirl',{expr:'grin',L:'up',R:'up'},[90.4,0,0.9]);
+      C('villagerA',{expr:'smile'},[87.6,0,-3.4],{s:0.92}); C('villagerB',{expr:'smile'},[93.4,0,-3.8],{s:0.92}); break;
+    case 'legend': C('yoroGrandma',{expr:'talk',L:'belly',R:'point'},[88.3,0,-1.6]);
+      C('yoroGirl',{expr:'neutral',L:'belly',R:'belly',look:-0.4},[89.7,0,-0.7]);
+      C('padre',{expr:'neutral',L:'belly',R:'belly',look:-0.5},[85.9,0,-5.6],{s:0.9,alpha:0.92}); break;
+    case 'map': C('yoroGirl',{expr:'neutral',look:0.5,blink:0},[88.6,0,0.4]);
+      C('yoroFather',{expr:'neutral',L:'cross',R:'cross',look:0.4},[92.0,0,-0.4]); break;
+    case 'river': C('yoroFather',{expr:'grin',L:'hang',R:'point'},[90.2,0,-0.8]);
+      C('yoroGirl',{expr:'shock',L:'cheek',R:'cheek',blink:0,look:0.35},[91.6,0,0.5]);
+      C('yoroMother',{expr:'smile'},[88.7,0,-2.4],{s:0.95}); break;
+    case 'festival': C('yoroGirl',{expr:'grin',L:'up',R:'up'},[90.3,0,0.8]);
+      C('yoroMother',{expr:'grin',L:'wave',R:'belly',wv:f*0.3},[89.0,0,-0.8]);
+      C('yoroFather',{expr:'grin',L:'up',R:'point'},[91.8,0,-1.0]);
+      C('yoroGrandma',{expr:'grin'},[87.9,0,-2.6],{s:0.92});
+      C('villagerA',{expr:'grin',L:'up',R:'up'},[93.2,0,-2.8],{s:0.94});
+      C('villagerB',{expr:'grin',L:'wave',R:'wave',wv:f*0.35},[86.9,0,-0.4],{s:0.94});
+      C('villagerC',{expr:'grin',L:'up',R:'hang'},[94.2,0,-0.9],{s:0.94}); break;
+    case 'close': C('yoroGirl',{expr:'smile',L:'belly',R:'belly',look:0.5,blink:0},[90.5,0,0.1]);
+      C('yoroFather',{expr:'smile',L:'hang',R:'point'},[89.0,0,-1.4]);
+      C('yoroMother',{expr:'smile'},[92.1,0,-1.8],{s:0.96}); break;
+  }
+  return out;
+};
+const FX=(key,draw,pos,s,extra={})=>({key,draw,x:pos[0],y:pos[1],z:pos[2],s,blob:false,shadow:false,order:5,...extra});
+const drawFishBucket=(seed,flap,full)=>(p)=>{const g=p.g;g.save();g.translate(300,860);
+  for(let i=0;i<12;i++){const x=((i*173+seed*91)%480)-240,y=((i*67)%120)-30,a=((i*37)%50-25)*Math.PI/180+flap*(i%2?0.14:-0.14);
+    g.save();g.translate(x,y);g.rotate(a);g.fillStyle=i%3?'#e8f2f8':'#b8d4e4';g.strokeStyle='#2a4a5a';g.lineWidth=4;
+    g.beginPath();g.ellipse(0,0,50,16,0,0,7);g.fill();g.stroke();
+    g.beginPath();g.moveTo(46,0);g.lineTo(80,-19);g.lineTo(80,19);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#2a4a5a';g.beginPath();g.arc(-30,-4,4,0,7);g.fill();g.restore();}
+  // ember jangkar: kosong di awal, penuh ikan di festival/penutup
+  g.fillStyle='#d8402e';g.strokeStyle='#4a1a12';g.lineWidth=7;
+  g.beginPath();g.moveTo(140,80);g.lineTo(262,80);g.lineTo(244,196);g.lineTo(158,196);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.arc(201,78,62,Math.PI,0);g.stroke();
+  if(full){for(let i=0;i<5;i++){g.save();g.translate(168+i*17,66-(i%2)*12);g.rotate(-0.5+i*0.25);
+    g.fillStyle='#e8f2f8';g.strokeStyle='#2a4a5a';g.lineWidth=3;
+    g.beginPath();g.ellipse(0,0,34,11,0,0,7);g.fill();g.stroke();
+    g.beginPath();g.moveTo(30,0);g.lineTo(52,-13);g.lineTo(52,13);g.closePath();g.fill();g.stroke();g.restore();}}
+  g.restore();};
+const drawMap=(phase)=>(p)=>{const g=p.g;g.save();g.translate(300,470);
+  g.fillStyle='#f4e8c8';g.strokeStyle='#6a5434';g.lineWidth=8;
+  g.beginPath();g.roundRect(-270,-300,540,600,26);g.fill();g.stroke();
+  g.fillStyle='#7fc4e8';g.beginPath();g.roundRect(120,-300,150,600,[0,26,26,0]);g.fill();
+  g.fillStyle='#2a6a9e';g.font='900 34px Arial';g.fillText('ATLANTIC',128,-240);g.fillText('OCEAN',150,-198);
+  g.fillStyle='#5d9a44';
+  for(const [x,y,s] of [[-180,-160,90],[-90,-60,110],[-200,60,100],[-60,170,90],[30,-190,70]]){
+    g.beginPath();g.moveTo(x-s,y+s*0.7);g.lineTo(x,y-s);g.lineTo(x+s,y+s*0.7);g.closePath();g.fill();
+    g.fillStyle='#3d7a34';g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s*0.4,y);g.lineTo(x-s*0.4,y);g.closePath();g.fill();g.fillStyle='#5d9a44';}
+  g.strokeStyle='#c23a2a';g.lineWidth=6;g.setLineDash([14,12]);
+  g.beginPath();g.moveTo(-120,20);g.quadraticCurveTo(20,-40,150,10);g.stroke();g.setLineDash([]);
+  g.fillStyle='#c23a2a';g.beginPath();g.arc(-120,20,15,0,7);g.fill();
+  g.font='900 44px Arial';g.fillText('YORO',-185,86);
+  g.fillStyle='#4a3820';g.font='900 40px Arial';g.fillText('72 km',-30,120);
+  // waterspout buyar di pegunungan
+  g.strokeStyle='rgba(90,140,180,'+(0.85-phase*0.5)+')';g.lineWidth=9;g.lineCap='round';
+  for(let i=0;i<5;i++){g.beginPath();g.arc(96,-120+i*34,54-i*8,phase*3+i,phase*3+i+4.2);g.stroke();}
+  g.restore();};
+const drawLegendTag=(p)=>{const g=p.g;g.save();g.translate(300,300);
+  g.fillStyle='rgba(58,42,24,0.88)';g.beginPath();g.roundRect(-170,-52,340,104,20);g.fill();
+  g.fillStyle='#ffe9b8';g.font='italic 900 52px Georgia,serif';g.textAlign='center';
+  g.fillText('the legend',0,18);g.restore();};
+const drawRainWarm=(phase,seed)=>(p)=>{const g=p.g;g.save();g.strokeStyle='rgba(220,235,250,0.8)';g.lineWidth=3;g.lineCap='round';
+  for(let i=0;i<70;i++){const x=((i*97+seed*131)%620)-10,y=((i*173+seed*57+phase*460)%1040)-20,l=36+(i%5)*9;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x-l*0.2,y+l);g.stroke();}g.restore();};
+export const fxAt=(f,T)=>{const S=shotAt(f),out=[],phase=q((f%16)/16,2),flap=q(Math.sin(f*0.4),2);
+  const fish=(pos,s,full=false)=>out.push(FX('fish'+flap+full,drawFishBucket(3,flap,full),pos,s,{alpha:0.98,order:6}));
+  switch(S.id){
+    case 'hook': fish([91.3,0,1.0],1.1); break;
+    case 'season': fish([90.9,0,0.9],0.95); break;
+    case 'collect': fish([90.6,0,1.2],1.15); break;
+    case 'legend': out.push(FX('tag',drawLegendTag,[88.4,2.2,-3.4],0.85,{alpha:0.96,order:6}));
+      out.push(FX('rainL'+phase,drawRainWarm(phase,2),[86.2,0,-4.4],2.0,{alpha:0.4,order:6})); break;
+    case 'map': out.push(FX('map'+phase,drawMap(phase),[90.2,0.7,-1.8],1.55,{alpha:0.98,order:6})); break;
+    case 'river': fish([92.4,0,0.9],1.15); break;
+    case 'festival': fish([90.9,0,1.3],1.05,true); break;
+    case 'close': fish([91.2,0,0.9],1.15,true); break;
+  }
+  return out;};

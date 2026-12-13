@@ -1,0 +1,114 @@
+[
+ {
+  "id": "l01",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 12,
+  "text": "For more than a hundred years, in the town of Yoro, Honduras, a strange event has returned with the rain.",
+  "who": "narrator"
+ },
+ {
+  "id": "l02",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 263,
+  "text": "After a great storm, the streets are full of fish.",
+  "who": "narrator"
+ },
+ {
+  "id": "l03",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 397,
+  "text": "But nobody saw them fall.",
+  "who": "narrator"
+ },
+ {
+  "id": "l04",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 473,
+  "text": "It happens when the May and June rains begin, and the fish always come back.",
+  "who": "narrator"
+ },
+ {
+  "id": "l05",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 666,
+  "text": "Families collect them in buckets and sacks, the way their grandparents did, for more than a hundred years.",
+  "who": "narrator"
+ },
+ {
+  "id": "l06",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 894,
+  "text": "Legend says a priest prayed three days and three nights, asking heaven to feed the poor.",
+  "who": "narrator"
+ },
+ {
+  "id": "l07",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1099,
+  "text": "And the fish came.",
+  "who": "narrator"
+ },
+ {
+  "id": "l08",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1162,
+  "text": "Could a waterspout carry them from the ocean, seventy-two kilometres away?",
+  "who": "narrator"
+ },
+ {
+  "id": "l09",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1308,
+  "text": "Every year? To the same town?",
+  "who": "narrator"
+ },
+ {
+  "id": "l10",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1395,
+  "text": "Look down instead. These are river fish.",
+  "who": "narrator"
+ },
+ {
+  "id": "l11",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1494,
+  "text": "When the storm floods the streams, the water carries them into the streets, then leaves them behind.",
+  "who": "narrator"
+ },
+ {
+  "id": "l12",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1711,
+  "text": "Yoro even built a festival for it, with parades, music, and fried fish for everyone.",
+  "who": "narrator"
+ },
+ {
+  "id": "l13",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1904,
+  "text": "So the fish probably never fell.",
+  "who": "narrator"
+ },
+ {
+  "id": "l14",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1991,
+  "text": "They rose with the flood, from the river, into the streets of Yoro.",
+  "who": "narrator"
+ },
+ {
+  "id": "l15",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 2160,
+  "text": "Next storm, the town will look up again.",
+  "who": "narrator"
+ },
+ {
+  "id": "l16",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 2271,
+  "text": "Should they be looking down?",
+  "who": "narrator"
+ }
+]

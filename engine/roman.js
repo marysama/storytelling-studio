@@ -27,6 +27,15 @@ export const OUTFITS = {
   // ---- Bloody Mary cast: desain default kit, beda rambut/kostum saja ----
   lena: { big: 154, tunic: "#11161f", skin: "#232b38", hair: "#05070a", dress: "#0b0f16", longHair: "#05070a", shoes: "#05070a" },
   june: { big: 150, tunic: "#10141c", skin: "#1e2632", hair: "#05070a", pants: "#0a0e14", shirt: true, shoes: "#05070a" },
+  // ---- Yoro Honduras cast (science, bukan horor): warga kota kecil Honduras ----
+  yoroGirl: { big: 158, tunic: "#f2b705", skin: "#c98a5e", hair: "#241610", dress: "#f2b705", twintails: "#241610", shoes: "#7a4a2a" },
+  yoroMother: { big: 148, tunic: "#17a2a8", skin: "#c98a5e", hair: "#2b1a12", dress: "#e86a92", longHair: "#2b1a12", apron: "#fff4e0", shoes: "#5a3b2a" },
+  yoroFather: { big: 150, tunic: "#3f7a4a", skin: "#b97a4e", hair: "#1d120c", cap: "#d9b96a", pants: "#3a4a5a", shirt: true, shoes: "#2e2a26" },
+  yoroGrandma: { big: 146, tunic: "#8a4a7a", skin: "#c99067", hair: "#d8d2c8", dress: "#5a3a6b", bun: "#cfc8bc", glasses: true, sash: "#e0a81e", shoes: "#3a2e3a" },
+  padre: { big: 150, tunic: "#6b4a2f", skin: "#d9a878", hair: "#3a2a1e", beard: "#4a3828", dress: "#5a3d26", shoes: "#3a2a1a" },
+  villagerA: { big: 148, tunic: "#e84a3a", skin: "#b97a4e", hair: "#1d120c", cap: "#2456a8", pants: "#2e3a4a", shirt: true, shoes: "#33302c" },
+  villagerB: { big: 148, tunic: "#f28c28", skin: "#c98a5e", hair: "#241610", dress: "#2a9d8f", longHair: "#241610", shoes: "#5a3b2a" },
+  villagerC: { big: 148, tunic: "#ffffff", skin: "#a86a42", hair: "#160e08", cap: "#e8e3d8", pants: "#6b4a2f", shirt: true, shoes: "#33302c" },
   mary: { big: 168, tunic: "#39424e", skin: "#9aa5b1", dress: "#2c343f", longHair: "#04060a", hair: "#04060a", shoes: "#2c343f" },
 };
 

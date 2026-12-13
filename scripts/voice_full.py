@@ -193,7 +193,69 @@ _bed[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
 sfx += _bed
 print("ambience bed RMS", round(float(np.sqrt(np.mean(_bed ** 2))), 4), flush=True)
 F = lambda f: f / FPS
-if _cfg.get("sfx") == "fishrain":
+if _cfg.get("sfx") == "yoro2":
+    # Yoro v2 storyboard disetujui: pagi sesudah badai, takjub bukan horor.
+    # Ambience alami: burung pagi + tetes atap; hujan CC0 hanya legenda;
+    # air sungai persis "floods"; marimba festival; lonceng gereja sekali.
+    def load_cc0(name):
+        raw = subprocess.run(["ffmpeg","-v","error","-i",os.path.join(ROOT,"assets","sfx",name),
+                              "-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
+        return np.frombuffer(raw,dtype=np.float32).copy()
+    rain = load_cc0("rain-tent.mp3"); drip_s = load_cc0("water-drip.mp3")
+    rain = rain / (np.sqrt(np.mean(rain**2))+1e-9) * 0.02
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    def bird(t0, f0=2600):
+        d=0.28; n=int(d*SR); t=np.arange(n)/SR
+        chirp=np.sin(2*np.pi*(f0+700*np.sin(2*np.pi*9*t))*t)*np.exp(-t*9)*0.06
+        place(sfx, chirp.astype(np.float32), t0)
+    for tt in [1.2,4.8,9.5,15.0,21.5,44.0,52.0,64.0,73.0,77.5]:
+        bird(tt, 2300+ (int(tt*10)%5)*180)
+    # tetes atap + ikan menggelepar persis kata fish (l02), ember (l05)
+    for i in range(4):
+        place(sfx, drip_s, T.get("l02",8.8)+2.2+i*0.5, 0.7)
+    def flop(t0):
+        d=0.22; n=int(d*SR); t=np.arange(n)/SR
+        sig=(lp_fast(noise(d),900)*np.exp(-t*16)*0.7+np.sin(2*np.pi*180*t)*np.exp(-t*22)*0.25)
+        place(sfx, sig.astype(np.float32), t0)
+    for lid,off in [("l02",2.6),("l03",0.4),("l05",1.4),("l05",3.2),("l07",0.5),("l11",5.2),("l13",1.2)]:
+        flop(T.get(lid,0)+off)
+    def clank(t0):
+        d=0.4; n=int(d*SR); t=np.arange(n)/SR
+        sig=(np.sin(2*np.pi*620*t)+0.6*np.sin(2*np.pi*930*t))*np.exp(-t*14)*0.16
+        place(sfx, sig.astype(np.float32), t0)
+    clank(T.get("l05",22.2)+0.9); clank(T.get("l12",57.0)+2.0); clank(T.get("l16",75.7)+0.3)
+    # legenda: hujan CC0 naik + lonceng gereja jauh sekali
+    ls, le = T.get("l06",29.8), T.get("l08",38.8)
+    seg = rain[:int(max(1.0,le-ls)*SR)].copy()
+    seg *= np.linspace(0.25,1.0,len(seg)).astype(np.float32)
+    place(sfx, seg, ls)
+    def bell(t0):
+        d=2.4; n=int(d*SR); t=np.arange(n)/SR
+        sig=(np.sin(2*np.pi*523*t)+0.5*np.sin(2*np.pi*784*t)+0.25*np.sin(2*np.pi*1046*t))*np.exp(-t*1.6)*0.12
+        place(sfx, sig.astype(np.float32), t0)
+    bell(T.get("l06",29.8)+1.0)
+    # waterspout: angin melemah persis teori langit (l08-l09)
+    wd = max(2.0, T.get("l10",46.5)-T.get("l08",38.8))
+    wn = int(wd*SR); wt = np.arange(wn)/SR
+    wind = lp_fast(noise(wd),700) * np.linspace(0.5,0.03,wn) * 0.5
+    place(sfx, wind.astype(np.float32), T.get("l08",38.8))
+    # sungai banjir persis kata floods (l11): air deras lalu surut
+    fd = 7.0; fn=int(fd*SR)
+    flood = lp_fast(noise(fd),1100) * (np.linspace(0.15,1.0,fn//2).tolist()+np.linspace(1.0,0.2,fn-fn//2).tolist()) * 0.55
+    place(sfx, flood.astype(np.float32), T.get("l11",49.8)+1.6)
+    # festival: marimba jauh (bilah kayu pentatonik) + keramaian pelan
+    def marimba(t0, freq):
+        d=0.7; n=int(d*SR); t=np.arange(n)/SR
+        sig=(np.sin(2*np.pi*freq*t)+0.35*np.sin(2*np.pi*freq*3.9*t))*np.exp(-t*7)*0.14
+        place(sfx, sig.astype(np.float32), t0)
+    notes=[523,587,659,784,880,784,659,587,523,659,784,880]
+    fs0=T.get("l12",57.0)
+    for i,fq in enumerate(notes):
+        marimba(fs0+0.4+i*0.42, fq)
+    crowd = lp_fast(noise(6.0),500)*0.10
+    place(sfx, crowd.astype(np.float32), fs0)
+    print("yoro2 cue ok", flush=True)
+elif _cfg.get("sfx") == "fishrain":
     # Yoro: ambience hujan+guntur rekaman CC0, cue persis kata, ducking akhir.
     def load_cc0(name):
         raw = subprocess.run(["ffmpeg","-v","error","-i",os.path.join(ROOT,"assets","sfx",name),
