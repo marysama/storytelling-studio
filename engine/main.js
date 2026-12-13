@@ -374,7 +374,7 @@ B(0.8, 0.65, 0.05, WM.paneNight, -2.35, 3.15, -2.38, bath, { cast: false });
 const YX = 90;
 const yoro = new THREE.Group(); yoro.position.set(YX, 0, 0); world.add(yoro);
 const YM = {
-  grass: toon({ color: '#5d9a44' }), dirtWet: toon({ color: '#7a5a3d' }), mud: toon({ color: '#5f4630' }),
+  grass: new THREE.MeshBasicMaterial({ color: '#69a84e', fog: true }), dirtWet: new THREE.MeshBasicMaterial({ color: '#8a6844', fog: true }), mud: new THREE.MeshBasicMaterial({ color: '#6b4e33', fog: true }),
   puddle: new THREE.MeshBasicMaterial({ color: '#bfe0f2', transparent: true, opacity: 0.85, fog: true }),
   tile: toon({ color: '#b84a32' }), tile2: toon({ color: '#a03e2a' }), white: toon({ color: '#f7f2e6' }),
   wood: toon({ color: '#7a5434' }), door: toon({ color: '#5a3a24' }), winDark: toon({ color: '#2e4250' }),
@@ -425,7 +425,7 @@ yoroHouse(-5.4,-6.6,4.4,'#17a2a8'); yoroHouse(-0.4,-7.0,4.6,'#f2c230');
 yoroHouse(4.8,-6.6,4.4,'#f28c28'); yoroHouse(9.0,-5.4,4.0,'#e86a92',-0.35);
 yoroHouse(-9.8,-4.8,4.0,'#f7f2e6',0.4);
 // gereja putih kolonial + menara lonceng (kiri belakang)
-{ const ch=new THREE.Group(); ch.position.set(-8.6,0,-9.2); ch.rotation.y=0.22; yoro.add(ch);
+{ const ch=new THREE.Group(); ch.position.set(8.4,0,-9.0); ch.rotation.y=-0.18; yoro.add(ch);
   YB(3.6,3.4,5,YM.white,0,1.7,0,ch);
   const sh=new THREE.Shape(); sh.moveTo(-2.1,0); sh.lineTo(2.1,0); sh.lineTo(0,1.3); sh.closePath();
   const geo=new THREE.ExtrudeGeometry(sh,{depth:5.6,bevelEnabled:false}); geo.translate(0,0,-2.8);

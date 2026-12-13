@@ -46,7 +46,7 @@ export const actorsAt=(f,T)=>{
     out.push({key:who+JSON.stringify(oo),draw:(p)=>T.romanFront(p,who,oo),x:pos[0],y:pos[1],z:pos[2],s:SC[who],tint,ground:pos[1],...extra});};
   switch(S.id){
     case 'hook': C('yoroGirl',{expr:'shock',L:'cheek',R:'cheek',blink:0,look:0.3},[90.5,0,0.2]);
-      C('yoroMother',{expr:'smile',L:'belly',R:'belly'},[88.2,0,-3.2],{s:0.95}); break;
+      C('yoroMother',{expr:'smile',L:'belly',R:'belly'},[88.8,0,-2.6],{s:0.95}); break;
     case 'season': C('yoroGirl',{expr:'neutral',look:0.55,blink:0},[90.3,0,0.0]);
       C('yoroMother',{expr:'grin',R:'point'},[88.9,0,-2.2]); C('yoroFather',{expr:'smile',L:'hip',R:'hip'},[92.2,0,-2.6]); break;
     case 'collect': C('yoroFather',{expr:'grin',L:'hang',R:'point'},[89.0,0,-0.6]);
@@ -55,7 +55,7 @@ export const actorsAt=(f,T)=>{
       C('villagerA',{expr:'smile'},[87.6,0,-3.4],{s:0.92}); C('villagerB',{expr:'smile'},[93.4,0,-3.8],{s:0.92}); break;
     case 'legend': C('yoroGrandma',{expr:'talk',L:'belly',R:'point'},[88.3,0,-1.6]);
       C('yoroGirl',{expr:'neutral',L:'belly',R:'belly',look:-0.4},[89.7,0,-0.7]);
-      C('padre',{expr:'neutral',L:'belly',R:'belly',look:-0.5},[85.9,0,-5.6],{s:0.9,alpha:0.92}); break;
+      C('padre',{expr:'neutral',L:'belly',R:'belly',look:-0.5},[86.9,0,-4.0],{s:0.9,alpha:0.92}); break;
     case 'map': C('yoroGirl',{expr:'neutral',look:0.5,blink:0},[88.6,0,0.4]);
       C('yoroFather',{expr:'neutral',L:'cross',R:'cross',look:0.4},[92.0,0,-0.4]); break;
     case 'river': C('yoroFather',{expr:'grin',L:'hang',R:'point'},[90.2,0,-0.8]);
@@ -63,7 +63,7 @@ export const actorsAt=(f,T)=>{
       C('yoroMother',{expr:'smile'},[88.7,0,-2.4],{s:0.95}); break;
     case 'festival': C('yoroGirl',{expr:'grin',L:'up',R:'up'},[90.3,0,0.8]);
       C('yoroMother',{expr:'grin',L:'wave',R:'belly',wv:f*0.3},[89.0,0,-0.8]);
-      C('yoroFather',{expr:'grin',L:'up',R:'point'},[92.9,0,-0.6]);
+      C('yoroFather',{expr:'grin',L:'up',R:'point'},[92.3,0,-0.1]);
       C('yoroGrandma',{expr:'grin'},[87.9,0,-2.6],{s:0.92});
       C('villagerA',{expr:'grin',L:'up',R:'up'},[93.2,0,-2.8],{s:0.94});
       C('villagerB',{expr:'grin',L:'wave',R:'wave',wv:f*0.35},[86.9,0,-0.4],{s:0.94});
