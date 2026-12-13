@@ -14,7 +14,7 @@ else:
     timings = json.loads((pathlib.Path('episodes') / ep / 'line-timings.json').read_text())
     phrases = []
     for tm in timings:
-        parts = [x.strip() for x in re.split(r'(?<=[.!?])\s+', tm['text']) if x.strip()]
+        parts = [x.strip() for x in re.findall(r'[^.!?,]+[.!?,]?', tm['text']) if x.strip()]  # per frasa koma/kalimat
         total = sum(len(x) for x in parts) or 1
         t = tm['start_s']
         for part in parts:
