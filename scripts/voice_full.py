@@ -206,21 +206,19 @@ if _cfg.get("sfx") in ("bloody", "bloody2"):
     def sting():
         d = 1.6; n = int(d * SR); t = np.arange(n) / SR
         return ((np.sin(2 * np.pi * 98 * t) + np.sin(2 * np.pi * 104 * t)) * np.exp(-t * 2.5) * 0.45).astype(np.float32)
-    # music bed: drone dua nada rendah + napas pelan, seluruh episode
-    _dr = (np.sin(2*np.pi*55*t_all) + 0.6*np.sin(2*np.pi*82.4*t_all) + 0.35*np.sin(2*np.pi*110*t_all))
-    _dr = _dr * (0.75 + 0.25*np.sin(2*np.pi*0.05*t_all))
-    _dr[:int(SR)] *= np.linspace(0,1,int(SR)); _dr[-int(SR):] *= np.linspace(1,0,int(SR))
-    sfx += (_dr * 0.045).astype(np.float32)
-    # tetes keran disebut di baris 6 (~25-30 dtk), pelan sepanjang
-    tt = 2.0
-    while tt < DUR - 2:
-        place(sfx, drip(), tt, 0.4); tt += 3.1
+    # TANPA music bed nada (revisi 13 Des, pola referensi FB Lorong 11):
+    # drone note-note sintetis terdengar seperti game bounce, monoton,
+    # tidak seram — dihapus total. Yang tinggal ambience natural kamar
+    # mandi malam: room tone bed di atas + tetes keran JARANG dan tak
+    # beraturan, heartbeat hanya sebelum wajah muncul, SFX persis kata.
+    for tt in [4.7, 13.9, 27.8, 38.4, 57.1, 71.6]:
+        place(sfx, drip(), tt, 0.32)
     place(sfx, knock(0.65, 120), 7.5)            # "locked door"
     place(sfx, tick(), 12.0, 0.7)                # kunci berputar
-    tt = 32.0
-    while tt < 72:                               # heartbeat naik sebelum wajah
-        g = 0.35 + 0.5 * (tt - 32) / 40
-        place(sfx, thump(), tt, g); place(sfx, thump(), tt + 0.17, g * 0.6); tt += 1.0
+    tt = 54.0
+    while tt < 64.5:                             # heartbeat HANYA sebelum wajah muncul (~60,5)
+        g = 0.3 + 0.45 * (tt - 54) / 10.5
+        place(sfx, thump(), tt, g); place(sfx, thump(), tt + 0.17, g * 0.6); tt += 0.95
     place(sfx, knock(0.8, 100), 45.5)            # "my friend knocked"
     place(sfx, knock(0.6, 100), 46.3)
     place(sfx, sting(), 53.0)                    # nama ketiga + berputar
