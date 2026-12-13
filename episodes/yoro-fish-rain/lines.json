@@ -1,0 +1,114 @@
+[
+ {
+  "id": "l01",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 15,
+  "text": "In Yoro, Honduras, it rains fish. Not once. Every year.",
+  "who": "narrator"
+ },
+ {
+  "id": "l02",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 165,
+  "text": "When the first big storm hits, in May or June, nobody goes outside.",
+  "who": "narrator"
+ },
+ {
+  "id": "l03",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 315,
+  "text": "Thunder. Lightning. Rain so heavy, the streets turn into rivers.",
+  "who": "narrator"
+ },
+ {
+  "id": "l04",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 465,
+  "text": "Then the storm stops. And the ground is moving.",
+  "who": "narrator"
+ },
+ {
+  "id": "l05",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 615,
+  "text": "Hundreds of small silver fish. Flapping on the wet streets.",
+  "who": "narrator"
+ },
+ {
+  "id": "l06",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 765,
+  "text": "Families run out with buckets. Dinner fell from the sky. Or did it?",
+  "who": "narrator"
+ },
+ {
+  "id": "l07",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 915,
+  "text": "Locals tell of Father Subirana. Eighteen fifty-five. Three days of prayer.",
+  "who": "narrator"
+ },
+ {
+  "id": "l08",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1065,
+  "text": "Three nights. For the poor. Then a dark cloud came.",
+  "who": "narrator"
+ },
+ {
+  "id": "l09",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1215,
+  "text": "Since nineteen ninety-eight, Yoro celebrates it. A festival. A parade.",
+  "who": "narrator"
+ },
+ {
+  "id": "l10",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1365,
+  "text": "But scientists found something strange. The fish are blind.",
+  "who": "narrator"
+ },
+ {
+  "id": "l11",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1515,
+  "text": "Blind fish do not live in sunny rivers. They live in darkness.",
+  "who": "narrator"
+ },
+ {
+  "id": "l12",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1665,
+  "text": "The ocean is seventy-two kilometers away. Too far for a waterspout.",
+  "who": "narrator"
+ },
+ {
+  "id": "l13",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1815,
+  "text": "So maybe they never fell. Maybe they rose.",
+  "who": "narrator"
+ },
+ {
+  "id": "l14",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 1965,
+  "text": "Under Yoro, hidden water. Caves. Flooded by the storm.",
+  "who": "narrator"
+ },
+ {
+  "id": "l15",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 2115,
+  "text": "The flood pushes them up. The water leaves. The fish stay.",
+  "who": "narrator"
+ },
+ {
+  "id": "l16",
+  "ref": "voice-ab/refs/ref-grandma.wav",
+  "start_frame": 2265,
+  "text": "So tell me. Did it rain fish? Or did the earth give them back?",
+  "who": "narrator"
+ }
+]

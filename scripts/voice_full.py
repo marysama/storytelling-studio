@@ -193,7 +193,27 @@ _bed[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
 sfx += _bed
 print("ambience bed RMS", round(float(np.sqrt(np.mean(_bed ** 2))), 4), flush=True)
 F = lambda f: f / FPS
-if _cfg.get("sfx") == "bloody3":
+if _cfg.get("sfx") == "fishrain":
+    # Yoro: ambience hujan+guntur rekaman CC0, cue persis kata, ducking akhir.
+    def load_cc0(name):
+        raw = subprocess.run(["ffmpeg","-v","error","-i",os.path.join(ROOT,"assets","sfx",name),
+                              "-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
+        return np.frombuffer(raw,dtype=np.float32).copy()
+    rain = load_cc0("rain-tent.mp3"); thunder = load_cc0("rain-thunder.mp3"); drip_s = load_cc0("water-drip.mp3")
+    rain = rain / (np.sqrt(np.mean(rain**2))+1e-9) * 0.016
+    # loop hujan sepanjang episode dengan crossfade kasar per segmen
+    pos = 0
+    while pos < N:
+        seg = rain[:min(len(rain), N-pos)]; sfx[pos:pos+len(seg)] += seg; pos += len(seg)
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    # guntur persis kata Thunder (l03), hujan mengeras badai, tetes ikan/ember
+    place(sfx, thunder[int(20*SR):int(26*SR)], T.get("l03",10.5), 0.35)
+    place(sfx, thunder[int(60*SR):int(65*SR)], T.get("l14",65.5), 0.25)
+    for lid, off in [("l05",1.2),("l06",0.8),("l10",2.0),("l15",1.0),("l16",2.4)]:
+        for i in range(3):
+            place(sfx, drip_s, T.get(lid,0)+off+i*0.45, 0.6)
+    print("fishrain CC0 cue ok", flush=True)
+elif _cfg.get("sfx") == "bloody3":
     # Ep2: ambience/SFX REKAMAN CC0 asli (assets/sfx/MANIFEST.md),
     # cue persis kata dari line-timings, ducking di mix akhir.
     def load_cc0(name):

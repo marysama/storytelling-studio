@@ -9,3 +9,6 @@ Sumber via Openverse API filter license=cc0, file preview Freesound.
 - glass-scratch.mp3 — "razor scratch on glass" oleh y.t., CC0,
   https://freesound.org/people/y.t./sounds/266432
 Dipakai mulai Bloody Mary Ep2 menggantikan SFX sintetis.
+- rain-tent.mp3 — "Rain on tent" oleh Breviceps, CC0, https://freesound.org/people/Breviceps/sounds/484723/
+- rain-thunder.mp3 — "Rain, Lightning, Thunderstorm" oleh RyanKingArt, CC0, https://freesound.org/people/RyanKingArt/sounds/714582/
+Dipakai Yoro Fish Rain.
