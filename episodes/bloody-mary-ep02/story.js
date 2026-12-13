@@ -19,7 +19,7 @@ export const SHOTS = [
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 export const LIGHTS = {
-  'bath-dark': { az: 105, el: 30, sky: '#26334a', ground: '#0c1119', hemi: 0.22, sun: '#7d94b8', sunI: 0.25, fog: '#0a1019', fogNear: 5, fogFar: 55,
+  'bath-dark': { az: 105, el: 30, sky: '#26334a', ground: '#0c1119', hemi: 0.38, sun: '#7d94b8', sunI: 0.42, fog: '#0a1019', fogNear: 5, fogFar: 55,
     skyTop: '#02050a', skyHor: '#0d1624', sat: 0.72, gain: '#aebfd8', lift: '#010205', waterDeep: '#0d1a2a', waterShal: '#1b2f47', glint: '#9db8d8', vig: 0.72, shadowExt: 12 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
@@ -28,18 +28,18 @@ const CAM = (id, a, b, fov) => { const sh = SHOTS[IDS.indexOf(id)];
   return [{ f: sh.a, pos: a[0], look: a[1], fov }, { f: sh.b, pos: b[0], look: b[1], fov: fov - 3 }]; };
 const CAMS = {
   // CLOSE-UP hook: wajah Lena besar, Mary di cermin belakangnya
-  hook: CAM('hook', [[BX - 0.55, 1.58, -0.25], [BX + 0.02, 1.45, -2.2]], [[BX - 0.42, 1.55, -0.6], [BX + 0.03, 1.44, -2.25]], 34),
+  hook: CAM('hook', [[BX + 0.35, 1.62, 0.75], [BX + 0.05, 1.5, -2.3]], [[BX + 0.12, 1.58, 0.25], [BX + 0.03, 1.48, -2.3]], 38),
   // LEBAR: dua sahabat + kamar mandi utuh, parallax pintu
   wide1: CAM('wide1', [[BX + 2.3, 1.7, 2.2], [BX - 0.2, 1.2, -1.8]], [[BX + 1.7, 1.64, 1.4], [BX - 0.1, 1.24, -1.9]], 50),
   // CLOSE-UP June mengaku, wajah memenuhi frame
-  close1: CAM('close1', [[BX + 1.15, 1.56, 0.45], [BX + 1.5, 1.42, -0.6]], [[BX + 1.28, 1.54, 0.1], [BX + 1.5, 1.41, -0.62]], 34),
+  close1: CAM('close1', [[BX + 0.75, 1.6, 0.85], [BX + 1.35, 1.4, -0.5]], [[BX + 0.95, 1.57, 0.45], [BX + 1.4, 1.4, -0.55]], 38),
   wide2: CAM('wide2', [[BX - 2.2, 1.68, 2.0], [BX + 0.2, 1.22, -1.8]], [[BX - 1.6, 1.62, 1.3], [BX + 0.1, 1.26, -1.9]], 50),
   // CLOSE-UP Lena shock, lilin mati
-  close2: CAM('close2', [[BX - 0.6, 1.58, -0.2], [BX - 0.45, 1.45, -1.6]], [[BX - 0.52, 1.56, -0.55], [BX - 0.45, 1.44, -1.65]], 34),
+  close2: CAM('close2', [[BX - 1.15, 1.6, 0.6], [BX - 0.2, 1.42, -1.9]], [[BX - 0.9, 1.57, 0.15], [BX - 0.25, 1.41, -1.95]], 38),
   wide3: CAM('wide3', [[BX + 2.0, 1.66, 1.9], [BX - 0.1, 1.24, -1.85]], [[BX + 1.45, 1.6, 1.15], [BX - 0.05, 1.27, -1.9]], 48),
   // CLOSE-UP cermin tertutup handuk + Mary samar di baliknya
-  close3: CAM('close3', [[BX + 0.3, 1.58, -0.5], [BX + 0.05, 1.45, -2.3]], [[BX + 0.18, 1.55, -0.85], [BX + 0.04, 1.44, -2.32]], 34),
-  cliff: CAM('cliff', [[BX - 0.25, 1.56, -0.35], [BX + 0.05, 1.45, -2.3]], [[BX - 0.12, 1.54, -0.7], [BX + 0.04, 1.44, -2.32]], 36),
+  close3: CAM('close3', [[BX + 0.45, 1.6, 0.55], [BX + 0.05, 1.46, -2.3]], [[BX + 0.25, 1.57, 0.1], [BX + 0.04, 1.45, -2.32]], 38),
+  cliff: CAM('cliff', [[BX - 0.3, 1.58, 0.7], [BX + 0.05, 1.46, -2.3]], [[BX - 0.15, 1.55, 0.25], [BX + 0.04, 1.45, -2.32]], 38),
 };
 export const camAt = (f) => { const S = shotAt(f); const c = camFromKeys(CAMS[S.id], f, {});
   c.flash = 0; c.shadowAt = c.look; return c; };
