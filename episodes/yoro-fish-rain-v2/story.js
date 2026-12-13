@@ -23,20 +23,20 @@ export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 const CAM = (id, a, b, fov) => { const sh = SHOTS.find(s=>s.id===id);
   return [{ f: sh.a, pos: a[0], look: a[1], fov }, { f: sh.b, pos: b[0], look: b[1], fov: fov - 3 }]; };
 const CAMS = {
-  hook: CAM('hook', [[88.2,1.7,5.6],[90.6,0.9,-2.2]], [[88.7,1.55,4.6],[90.8,0.8,-2.4]], 50),
-  season: CAM('season', [[92.6,1.9,5.2],[90.2,1.2,-1.6]], [[92.1,1.8,4.4],[90.1,1.1,-1.8]], 48),
-  collect: CAM('collect', [[86.8,2.0,6.0],[90.4,0.9,-1.4]], [[87.4,1.9,5.0],[90.5,0.85,-1.6]], 52),
-  legend: CAM('legend', [[86.4,2.1,4.8],[88.6,1.5,-4.6]], [[86.9,2.0,3.9],[88.5,1.45,-4.8]], 48),
+  hook: CAM('hook', [[87.6,2.3,7.8],[90.6,1.25,-2.6]], [[88.1,2.15,6.8],[90.7,1.15,-2.8]], 52),
+  season: CAM('season', [[93.0,2.4,7.4],[90.0,1.3,-2.2]], [[92.5,2.3,6.4],[90.0,1.2,-2.4]], 52),
+  collect: CAM('collect', [[86.2,2.5,8.2],[90.5,1.15,-2.0]], [[86.8,2.35,7.2],[90.6,1.05,-2.2]], 54),
+  legend: CAM('legend', [[91.8,2.4,6.8],[87.8,1.5,-4.2]], [[91.3,2.3,5.8],[87.9,1.45,-4.4]], 52),
   map: CAM('map', [[90,2.4,7.6],[90,1.5,-2.0]], [[90,2.3,6.6],[90,1.45,-2.2]], 50),
-  river: CAM('river', [[87.2,2.6,6.4],[92.6,0.5,-2.6]], [[87.8,2.2,5.2],[93.0,0.4,-3.0]], 52),
-  festival: CAM('festival', [[85.8,2.6,7.8],[90.6,1.2,-2.2]], [[86.6,2.4,6.6],[90.6,1.1,-2.4]], 54),
-  close: CAM('close', [[88.4,1.6,4.8],[90.5,0.95,-1.2]], [[88.8,1.5,3.9],[90.6,0.9,-1.4]], 46),
+  river: CAM('river', [[86.6,2.9,8.0],[92.4,0.8,-2.8]], [[87.2,2.6,6.9],[92.8,0.7,-3.0]], 54),
+  festival: CAM('festival', [[85.4,2.9,9.2],[90.7,1.35,-2.6]], [[86.1,2.7,8.0],[90.7,1.25,-2.8]], 56),
+  close: CAM('close', [[87.9,2.1,6.8],[90.6,1.15,-1.8]], [[88.3,2.0,5.9],[90.7,1.05,-2.0]], 50),
 };
 export const camAt = (f) => { const S = shotAt(f); const c = camFromKeys(CAMS[S.id], f, {});
   c.flash = 0; c.shadowAt = c.look; return c; };
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 export const dofAt=(f)=>{const C=camAt(f);return{focus:dist(C.pos,[90.4,1,-1]),cinf:6,near:0.8};};
-export const worldAt=(f)=>({helmet:null,lid:0,hair:false,lamp:false,windows:false,pane:'day',prints:false,door:0,beam:null,candle:0,mirrorFog:0,bathLight:0});
+export const worldAt=(f)=>({helmet:null,lid:0,hair:false,lamp:false,windows:false,pane:'day',prints:false,door:0,beam:null,candle:0,mirrorFog:0,bathLight:0,festival:shotAt(f).id==='festival'});
 const SC={yoroGirl:0.82,yoroMother:1.08,yoroFather:1.12,yoroGrandma:1.02,padre:1.12,villagerA:1.08,villagerB:1.06,villagerC:1.1};
 const SEED={yoroGirl:41,yoroMother:43,yoroFather:47,yoroGrandma:53,padre:59,villagerA:61,villagerB:67,villagerC:71};
 export const actorsAt=(f,T)=>{
@@ -63,7 +63,7 @@ export const actorsAt=(f,T)=>{
       C('yoroMother',{expr:'smile'},[88.7,0,-2.4],{s:0.95}); break;
     case 'festival': C('yoroGirl',{expr:'grin',L:'up',R:'up'},[90.3,0,0.8]);
       C('yoroMother',{expr:'grin',L:'wave',R:'belly',wv:f*0.3},[89.0,0,-0.8]);
-      C('yoroFather',{expr:'grin',L:'up',R:'point'},[91.8,0,-1.0]);
+      C('yoroFather',{expr:'grin',L:'up',R:'point'},[92.9,0,-0.6]);
       C('yoroGrandma',{expr:'grin'},[87.9,0,-2.6],{s:0.92});
       C('villagerA',{expr:'grin',L:'up',R:'up'},[93.2,0,-2.8],{s:0.94});
       C('villagerB',{expr:'grin',L:'wave',R:'wave',wv:f*0.35},[86.9,0,-0.4],{s:0.94});
@@ -75,7 +75,7 @@ export const actorsAt=(f,T)=>{
   return out;
 };
 const FX=(key,draw,pos,s,extra={})=>({key,draw,x:pos[0],y:pos[1],z:pos[2],s,blob:false,shadow:false,order:5,...extra});
-const drawFishBucket=(seed,flap,full)=>(p)=>{const g=p.g;g.save();g.translate(300,860);
+const drawFishBucket=(seed,flap,full)=>(p)=>{const g=p.g;g.save();g.translate(300,720);
   for(let i=0;i<12;i++){const x=((i*173+seed*91)%480)-240,y=((i*67)%120)-30,a=((i*37)%50-25)*Math.PI/180+flap*(i%2?0.14:-0.14);
     g.save();g.translate(x,y);g.rotate(a);g.fillStyle=i%3?'#e8f2f8':'#b8d4e4';g.strokeStyle='#2a4a5a';g.lineWidth=4;
     g.beginPath();g.ellipse(0,0,50,16,0,0,7);g.fill();g.stroke();

@@ -378,8 +378,8 @@ const YM = {
   puddle: new THREE.MeshBasicMaterial({ color: '#bfe0f2', transparent: true, opacity: 0.85, fog: true }),
   tile: toon({ color: '#b84a32' }), tile2: toon({ color: '#a03e2a' }), white: toon({ color: '#f7f2e6' }),
   wood: toon({ color: '#7a5434' }), door: toon({ color: '#5a3a24' }), winDark: toon({ color: '#2e4250' }),
-  pine: toon({ color: '#2e6b3e' }), pine2: toon({ color: '#3d8148' }), mount: toon({ color: '#4a7d52' }),
-  mountFar: toon({ color: '#6d9a72' }), banana: toon({ color: '#4da33e' }), trunk: toon({ color: '#6a4a32' }),
+  pine: new THREE.MeshBasicMaterial({ color: '#2e6b3e', fog: true }), pine2: new THREE.MeshBasicMaterial({ color: '#3d8148', fog: true }), mount: new THREE.MeshBasicMaterial({ color: '#4f8f5c', fog: true }),
+  mountFar: new THREE.MeshBasicMaterial({ color: '#79ac7e', fog: true }), banana: toon({ color: '#4da33e' }), trunk: toon({ color: '#6a4a32' }),
   river: new THREE.MeshBasicMaterial({ color: '#4a9ec4', fog: true }),
   riverFoam: new THREE.MeshBasicMaterial({ color: '#e8f6fc', transparent: true, opacity: 0.8, fog: true }),
   stone: toon({ color: '#9a948a' }),
@@ -398,9 +398,9 @@ const YCY = (r0,r1,h,mat,x,y,z,parent=yoro,seg=12,opts={}) => add(new THREE.Cyli
 }
 // pegunungan pinus berlapis + hutan pinus
 { const r=P.rng(73);
-  for (let i=0;i<9;i++){ const x=-34+i*8.5+(r()-0.5)*4, h=13+r()*9;
-    const m=add(new THREE.ConeGeometry(11+r()*6,h,7), i%2?YM.mount:YM.mountFar, x,h/2-1,-30-r()*10,yoro,{cast:false}); }
-  for (let i=0;i<46;i++){ const x=-20+r()*40, z=-13-r()*9, h=2.6+r()*2.6;
+  for (let i=0;i<9;i++){ const x=-52+i*13+(r()-0.5)*5, h=15+r()*10;
+    const m=add(new THREE.ConeGeometry(13+r()*7,h,7), i%2?YM.mount:YM.mountFar, x,h/2-1,-52-r()*14,yoro,{cast:false}); }
+  for (let i=0;i<46;i++){ const x=-24+r()*48, z=-15-r()*8, h=3.2+r()*3;
     if (Math.abs(x)<6 && z>-15) continue;
     YCY(0.09,0.13,h*0.35,YM.trunk,x,h*0.17,z,yoro,6,{cast:false});
     add(new THREE.ConeGeometry(0.75+r()*0.5,h*0.75,8), i%2?YM.pine:YM.pine2, x,h*0.62,z,yoro,{cast:false}); }
@@ -421,11 +421,11 @@ const yoroHouse=(x,z,w,col,rotY=0)=>{
   const pr=YB(w,0.1,1.25,YM.tile,0,2.08,2.2,g); pr.rotation.x=0.24;
   return g;
 };
-yoroHouse(-5.6,-7.6,4.4,'#17a2a8'); yoroHouse(-0.6,-8.2,4.6,'#f2c230');
-yoroHouse(4.6,-7.6,4.4,'#f28c28'); yoroHouse(8.8,-6.4,4.0,'#e86a92',-0.35);
-yoroHouse(-9.6,-5.6,4.0,'#f7f2e6',0.4);
+yoroHouse(-5.4,-6.6,4.4,'#17a2a8'); yoroHouse(-0.4,-7.0,4.6,'#f2c230');
+yoroHouse(4.8,-6.6,4.4,'#f28c28'); yoroHouse(9.0,-5.4,4.0,'#e86a92',-0.35);
+yoroHouse(-9.8,-4.8,4.0,'#f7f2e6',0.4);
 // gereja putih kolonial + menara lonceng (kiri belakang)
-{ const ch=new THREE.Group(); ch.position.set(-8.2,0,-10.5); ch.rotation.y=0.22; yoro.add(ch);
+{ const ch=new THREE.Group(); ch.position.set(-8.6,0,-9.2); ch.rotation.y=0.22; yoro.add(ch);
   YB(3.6,3.4,5,YM.white,0,1.7,0,ch);
   const sh=new THREE.Shape(); sh.moveTo(-2.1,0); sh.lineTo(2.1,0); sh.lineTo(0,1.3); sh.closePath();
   const geo=new THREE.ExtrudeGeometry(sh,{depth:5.6,bevelEnabled:false}); geo.translate(0,0,-2.8);
@@ -456,22 +456,23 @@ banana(-4.4,-4.6,1.15); banana(6.4,-4.8,1.05); banana(-7.6,-2.6,0.95); banana(8.
   for (let i=0;i<14;i++){ const st=add(new THREE.SphereGeometry(0.22+r()*0.3,8,6),YM.stone,7.1+(r()-0.5)*0.7,0.1,6-r()*20,yoro); st.scale.y=0.6; }
 }
 // plaza festival: bunting warna-warni, payung, marimba, gerobak hias ikan
+const yoroFest = new THREE.Group(); yoro.add(yoroFest);
 { const cols=['#e84a3a','#f2c230','#17a2a8','#e86a92','#3d8148','#f28c28'];
-  for (const z of [-3.4,-0.6,2.2]){
-    const line=YCY(0.015,0.015,13,YM.wood,0,4.15,z,yoro,5,{cast:false}); line.rotation.z=Math.PI/2;
+  for (const z of [-4.2,-1.8,0.6]){
+    const line=YCY(0.015,0.015,13,YM.wood,0,4.3,z,yoroFest,5,{cast:false}); line.rotation.z=Math.PI/2;
     for (let i=0;i<13;i++){ const x=-6+i, sag=Math.sin(i/12*Math.PI)*-0.55;
-      const flag=YB(0.42,0.55,0.03,toon({color:cols[i%6]}),x,3.85+sag,z,yoro,{cast:false}); flag.rotation.z=(i%2?0.12:-0.12); }
+      const flag=YB(0.34,0.44,0.03,toon({color:cols[i%6]}),x,4.0+sag,z,yoroFest,{cast:false}); flag.rotation.z=(i%2?0.12:-0.12); }
   }
   for (const [x,z,c] of [[-3.6,1.6,'#e84a3a'],[3.2,2.6,'#17a2a8'],[-5.8,-1.4,'#f2c230']]){
-    YCY(0.04,0.04,2.3,YM.wood,x,1.15,z,yoro,6);
-    add(new THREE.ConeGeometry(1.35,0.55,10),toon({color:c}),x,2.5,z,yoro); }
+    YCY(0.04,0.04,2.3,YM.wood,x,1.15,z,yoroFest,6);
+    add(new THREE.ConeGeometry(1.05,0.45,10),toon({color:c}),x,2.5,z,yoroFest); }
   // marimba: meja + bilah kayu
-  const mb=new THREE.Group(); mb.position.set(-2.9,0,-2.2); mb.rotation.y=0.3; yoro.add(mb);
+  const mb=new THREE.Group(); mb.position.set(-3.4,0,-3.0); mb.rotation.y=0.3; yoroFest.add(mb);
   YB(2.2,0.12,0.8,YM.wood,0,0.85,0,mb);
   for (let i=0;i<10;i++) YB(0.16,0.06,0.62-i*0.03,toon({color:i%2?'#c98a4e':'#a86a34'}),-0.95+i*0.21,0.95,0,mb,{cast:false});
   for (const [lx,lz] of [[-1,-0.3],[1,-0.3],[-1,0.3],[1,0.3]]) YB(0.09,0.85,0.09,YM.wood,lx,0.42,lz,mb);
   // gerobak parade bermotif ikan
-  const cart=new THREE.Group(); cart.position.set(2.6,0,-3.6); cart.rotation.y=-0.25; yoro.add(cart);
+  const cart=new THREE.Group(); cart.position.set(3.4,0,-4.4); cart.rotation.y=-0.25; yoroFest.add(cart);
   YB(2.6,0.9,1.3,toon({color:'#17a2a8'}),0,0.95,0,cart);
   YB(2.7,0.16,1.4,toon({color:'#f2c230'}),0,1.48,0,cart);
   for (const s of [-1,1]){ const w=YCY(0.42,0.42,0.12,YM.wood,s*0.9,0.42,0.72,cart,14); w.rotation.x=Math.PI/2; }
@@ -598,7 +599,8 @@ function worldState(S, f) {
   const lampOn = S.lamp !== false;
   lampGlow.visible = lampOn; lampBulb.material = lampOn ? WM.paneWarm : WM.iron;
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
-  printsG.visible = !!S.prints;                    // wet footprints (shot 13)
+  printsG.visible = !!S.prints;
+  yoroFest.visible = !!S.festival;                    // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
