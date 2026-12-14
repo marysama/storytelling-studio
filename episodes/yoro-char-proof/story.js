@@ -3,7 +3,11 @@
 // Cast Honduras sama: anak kuning, ibu celemek, ayah topi lebar.
 import { camFromKeys } from './motion.js';
 export const FPS=30, TOTAL=90, DECK=0;
-export const SHOTS=[{id:'A',a:0,b:29,light:'morning'},{id:'B',a:30,b:59,light:'morning'},{id:'C',a:60,b:89,light:'morning'}];
+export const SHOTS=[
+  {id:'A',a:0,b:29,light:'morning'},
+  {id:'B',a:30,b:59,light:'morning'},
+  {id:'C',a:60,b:89,light:'morning'},
+];
 export const shotAt=(f)=>SHOTS.find(s=>f>=s.a&&f<=s.b)||SHOTS[2];
 export const LIGHTS={morning:{az:70,el:34,sky:'#cfe6f2',ground:'#7a6a4a',hemi:1.08,sun:'#ffe0b0',sunI:2.1,fog:'#d8ecf4',fogNear:30,fogFar:260,skyTop:'#6fa8d8',skyHor:'#f6e3bb',sunDisc:'#fff3d0',sunSize:0.004,sat:1.06,gain:'#fff6e8',waterDeep:'#3d7a9e',waterShal:'#a8d4e8',glint:'#fff0c8',vig:0.14,shadowExt:18}};
 export const lightFor=(S)=>({...LIGHTS[S.light]});
