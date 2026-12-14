@@ -56,7 +56,7 @@ export const camAt = (f) => {
       { f: S.a, pos, look, fov },
       { f: S.b, pos: [pos[0] + (pos[0] < 150 ? 0.55 : -0.55), pos[1] - 0.12, pos[2] - 0.7], look, fov: fov - 3 },
     ], ff, {});
-  }, { glide: 8, rollAmp: 0.9 });
+  }, { glide: 16, rollAmp: 0.9 });
   c.flash = 0; c.shadowAt = [150, 1.5, 0]; return c;
 };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
