@@ -75,12 +75,13 @@ export const actorsAt=(f,T)=>{
   return out;
 };
 const FX=(key,draw,pos,s,extra={})=>({key,draw,x:pos[0],y:pos[1],z:pos[2],s,blob:false,shadow:false,order:5,...extra});
-const drawFishBucket=(seed,flap,full)=>(p)=>{const g=p.g;g.save();g.translate(300,720);
-  for(let i=0;i<12;i++){const x=((i*173+seed*91)%480)-240,y=((i*67)%120)-30,a=((i*37)%50-25)*Math.PI/180+flap*(i%2?0.14:-0.14);
+const drawFishBucket=(seed,flap,full,bucket=false)=>(p)=>{const g=p.g;g.save();g.translate(300,720);
+  for(let i=0;i<4;i++){const x=((i*173+seed*91)%520)-260,y=((i*67+seed*31)%90)-10,a=((i*37)%50-25)*Math.PI/180+flap*(i%2?0.14:-0.14);
     g.save();g.translate(x,y);g.rotate(a);g.fillStyle=i%3?'#e8f2f8':'#b8d4e4';g.strokeStyle='#2a4a5a';g.lineWidth=4;
     g.beginPath();g.ellipse(0,0,50,16,0,0,7);g.fill();g.stroke();
     g.beginPath();g.moveTo(46,0);g.lineTo(80,-19);g.lineTo(80,19);g.closePath();g.fill();g.stroke();
     g.fillStyle='#2a4a5a';g.beginPath();g.arc(-30,-4,4,0,7);g.fill();g.restore();}
+  if(!bucket){g.restore();return;}
   // ember jangkar: kosong di awal, penuh ikan di festival/penutup
   g.fillStyle='#d8402e';g.strokeStyle='#4a1a12';g.lineWidth=7;
   g.beginPath();g.moveTo(140,80);g.lineTo(262,80);g.lineTo(244,196);g.lineTo(158,196);g.closePath();g.fill();g.stroke();
@@ -113,19 +114,29 @@ const drawLegendTag=(p)=>{const g=p.g;g.save();g.translate(300,300);
   g.fillStyle='#ffe9b8';g.font='italic 900 52px Georgia,serif';g.textAlign='center';
   g.fillText('the legend',0,18);g.restore();};
 const drawRainWarm=(phase,seed)=>(p)=>{const g=p.g;g.save();g.strokeStyle='rgba(220,235,250,0.8)';g.lineWidth=3;g.lineCap='round';
-  for(let i=0;i<70;i++){const x=((i*97+seed*131)%620)-10,y=((i*173+seed*57+phase*460)%1040)-20,l=36+(i%5)*9;
+  for(let i=0;i<160;i++){const x=((i*97+seed*131)%620)-10,y=((i*173+seed*57+phase*460)%1040)-20,l=36+(i%5)*9;
     g.beginPath();g.moveTo(x,y);g.lineTo(x-l*0.2,y+l);g.stroke();}g.restore();};
 export const fxAt=(f,T)=>{const S=shotAt(f),out=[],phase=q((f%16)/16,2),flap=q(Math.sin(f*0.4),2);
-  const fish=(pos,s,full=false)=>out.push(FX('fish'+flap+full,drawFishBucket(3,flap,full),pos,s,{alpha:0.98,order:6}));
+  // ikan tersebar merata mengikuti jalan tanah + genangan, bukan satu tumpukan;
+  // ember jangkar terpisah di dekat anak
+  const fishSpread=(bucketPos,full=false)=>{
+    const spots=[[87.6,1.8],[88.7,0.4],[89.8,2.2],[90.9,0.2],[92.0,1.9],[93.1,0.5],
+      [88.2,-1.6],[89.5,-2.8],[90.8,-1.9],[92.2,-3.1],[93.4,-1.7],[89.0,-4.4],[91.4,-4.6]];
+    spots.forEach(([x,z],i)=>out.push(FX('fishS'+i+flap,drawFishBucket(i+1,flap,false),[x,0,z],0.62+(i%3)*0.1,{alpha:0.98,order:6})));
+    out.push(FX('bucket'+flap+full,drawFishBucket(99,flap,full,true),bucketPos,0.95,{alpha:0.98,order:7}));
+  };
+  // hujan menutupi seluruh frame + environment: lapis kartu hujan selebar set
+  const rainFull=()=>{ for(let i=0;i<7;i++)
+    out.push(FX('rainF'+i+phase,drawRainWarm(phase,i+2),[85.5+i*1.6,0,-5.5+(i%3)*2.6],2.3,{alpha:0.5,order:6})); };
   switch(S.id){
-    case 'hook': fish([91.3,0,1.0],1.1); break;
-    case 'season': fish([90.9,0,0.9],0.95); break;
-    case 'collect': fish([90.6,0,1.2],1.15); break;
-    case 'legend': out.push(FX('tag',drawLegendTag,[88.4,2.2,-3.4],0.85,{alpha:0.96,order:6}));
-      out.push(FX('rainL'+phase,drawRainWarm(phase,2),[86.2,0,-4.4],2.0,{alpha:0.4,order:6})); break;
+    case 'hook': fishSpread([91.3,0,1.0]); break;
+    case 'season': fishSpread([90.9,0,0.9]); break;
+    case 'collect': fishSpread([90.6,0,1.2]); break;
+    case 'legend': out.push(FX('tag',drawLegendTag,[88.4,2.2,-3.4],0.85,{alpha:0.96,order:7}));
+      rainFull(); break;
     case 'map': out.push(FX('map'+phase,drawMap(phase),[90.2,0.7,-1.8],1.55,{alpha:0.98,order:6})); break;
-    case 'river': fish([92.4,0,0.9],1.15); break;
-    case 'festival': fish([90.9,0,1.3],1.05,true); break;
-    case 'close': fish([91.2,0,0.9],1.15,true); break;
+    case 'river': fishSpread([92.4,0,0.9]); break;
+    case 'festival': fishSpread([90.9,0,1.3],true); break;
+    case 'close': fishSpread([91.2,0,0.9],true); break;
   }
   return out;};

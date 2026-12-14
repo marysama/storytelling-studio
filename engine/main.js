@@ -459,10 +459,13 @@ banana(-4.4,-4.6,1.15); banana(6.4,-4.8,1.05); banana(-7.6,-2.6,0.95); banana(8.
 // plaza festival: bunting warna-warni, payung, marimba, gerobak hias ikan
 const yoroFest = new THREE.Group(); yoro.add(yoroFest);
 { const cols=['#e84a3a','#f2c230','#17a2a8','#e86a92','#3d8148','#f28c28'];
+  // pennant segitiga festival di plaza saja (bukan jemuran kotak), tiang di ujung
   for (const z of [-4.2,-1.8,0.6]){
-    const line=YCY(0.015,0.015,13,YM.wood,0,4.3,z,yoroFest,5,{cast:false}); line.rotation.z=Math.PI/2;
-    for (let i=0;i<13;i++){ const x=-6+i, sag=Math.sin(i/12*Math.PI)*-0.55;
-      const flag=YB(0.34,0.44,0.03,toon({color:cols[i%6]}),x,4.0+sag,z,yoroFest,{cast:false}); flag.rotation.z=(i%2?0.12:-0.12); }
+    for (const px of [-6.5,6.5]) YCY(0.05,0.06,4.4,YM.wood,px,2.2,z,yoroFest,7);
+    const line=YCY(0.015,0.015,13,YM.wood,0,4.35,z,yoroFest,5,{cast:false}); line.rotation.z=Math.PI/2;
+    for (let i=0;i<17;i++){ const x=-6+i*0.75, sag=Math.sin(i/16*Math.PI)*-0.5;
+      const flag=add(new THREE.ConeGeometry(0.24,0.55,3),toon({color:cols[i%6]}),x,4.05+sag,z,yoroFest,{cast:false});
+      flag.rotation.z=Math.PI; flag.scale.z=0.18; }
   }
   for (const [x,z,c] of [[-3.6,1.6,'#e84a3a'],[3.2,2.6,'#17a2a8'],[-5.8,-1.4,'#f2c230']]){
     YCY(0.04,0.04,2.3,YM.wood,x,1.15,z,yoroFest,6);
