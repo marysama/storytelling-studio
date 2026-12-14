@@ -29,17 +29,17 @@ export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 // kamera terbang kontinu; sub-komposisi berubah tiap shot (<=4,5 dtk),
 // sudut/jarak berganti wide -> medium -> close -> sisi, bola selalu terbaca.
 const CAMS = {
-  hook:   [[150, 2.6, 8.4], [150, 1.9, -0.6], 50],
-  mark:   [[149.2, 2.5, 7.4], [150.1, 2.0, -0.4], 48],
-  match:  [[150.8, 2.7, 7.6], [150, 1.95, -0.4], 49],
-  slow:   [[148.9, 2.9, 8.2], [150.2, 1.9, -0.5], 52],
-  fast:   [[151.1, 2.8, 8.0], [149.9, 1.95, -0.5], 52],
-  guess:  [[150, 2.4, 7.2], [150, 1.8, -0.3], 47],
-  lock:   [[149.4, 2.3, 6.8], [150.1, 1.85, -0.3], 46],
-  reveal: [[150.6, 2.5, 7.0], [150.2, 1.9, -0.3], 47],
-  why:    [[148.8, 2.6, 7.8], [150.1, 1.9, -0.5], 50],
-  odds:   [[151.2, 2.6, 7.8], [149.9, 1.9, -0.5], 50],
-  next:   [[150, 2.7, 8.6], [150, 1.9, -0.6], 51],
+  hook: [[150, 2.6, 11.8], [150, 1.9, -0.6], 52],
+  mark: [[149.2, 2.5, 10.8], [150.1, 2.0, -0.4], 50],
+  match: [[150.8, 2.7, 11.0], [150, 1.95, -0.4], 51],
+  slow: [[148.9, 2.9, 11.6], [150.2, 1.9, -0.5], 54],
+  fast: [[151.1, 2.8, 11.4], [149.9, 1.95, -0.5], 54],
+  guess: [[150, 2.4, 10.6], [150, 1.8, -0.3], 49],
+  lock: [[149.4, 2.3, 10.2], [150.1, 1.85, -0.3], 48],
+  reveal: [[150.6, 2.5, 10.4], [150.2, 1.9, -0.3], 49],
+  why: [[148.8, 2.6, 11.2], [150.1, 1.9, -0.5], 52],
+  odds: [[151.2, 2.6, 11.2], [149.9, 1.9, -0.5], 52],
+  next: [[150, 2.7, 12.0], [150, 1.9, -0.6], 53],
 };
 export const camAt = (f) => {
   const c = flightCam(f, SHOTS, (S, ff) => {
@@ -123,7 +123,7 @@ export const actorsAt = (f, T) => {
   }[S.grp];
   const oo = { seed: 41, blink: blinkAt(f, 41), bob: q(id.bob * 0.5, 3), tilt: q(id.tilt * 0.5, 1), headTilt: q(id.headTilt * 0.5, 1), ...pose };
   return [{ key: 'host' + JSON.stringify(oo), draw: (p) => T.charL(p, 'yoroGirl', oo),
-    x: 148.55, y: 0, z: 2.9, s: 0.78, tint: '#fff2e0', ground: 0 }];
+    x: 148.8, y: 0, z: 3.4, s: 0.72, tint: '#fff2e0', ground: 0 }];
 };
 
 // ---------- fx: nomor, ring penanda, countdown, confetti ----------
