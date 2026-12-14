@@ -27,11 +27,23 @@ export const LIGHTS = {
   studioWarm: { az: 70, el: 48, sky: '#ffe0b8', ground: '#4a3220', hemi: 1.12, sun: '#ffd9a0', sunI: 2.4, fog: '#2a3a3a', fogNear: 26, fogFar: 120, skyTop: '#14303a', skyHor: '#3a5a5e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.18, gain: '#fff2dd', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.2, shadowExt: 14 },
   studioCool: { az: 110, el: 60, sky: '#b8d8f2', ground: '#2c3440', hemi: 0.98, sun: '#d8ecff', sunI: 2.0, fog: '#102e44', fogNear: 26, fogFar: 120, skyTop: '#0a2438', skyHor: '#16425e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.02, gain: '#e8f2ff', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.22, shadowExt: 14 },
 };
+// grade berubah halus 18 frame antar segmen (bukan hard cut), tapi cukup
+// untuk event komposisi QA motion. Segmen: awal tiap shot + switch tengah.
+const GRADE_SEG = [[0,'studioWarm'],[130,'studio'],[235,'studioCool'],[320,'studioWarm'],
+  [455,'studioCool'],[532,'studioWarm'],[610,'studio'],[715,'studioCool'],[820,'studioWarm'],
+  [925,'studio'],[1035,'studioCool'],[1145,'studioWarm'],[1180,'studioCool'],[1255,'studio']];
+const _hex = (h) => [1,3,5].map((i) => parseInt(h.slice(i, i+2), 16));
+const _mixHex = (a, b, t) => '#' + _hex(a).map((v, i) =>
+  Math.round(v + (_hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 export const lightFor = (S, f) => {
-  // pergantian grade tengah shot panjang: event komposisi nyata (QA motion)
-  if (f >= 532 && f < 610) return { ...LIGHTS.studioWarm };
-  if (f >= 1180 && f < 1255) return { ...LIGHTS.studioCool };
-  return { ...LIGHTS[S.light] };
+  let i = GRADE_SEG.length - 1;
+  while (i > 0 && f < GRADE_SEG[i][0]) i--;
+  const cur = LIGHTS[GRADE_SEG[i][1]];
+  if (i === 0 || f - GRADE_SEG[i][0] >= 18) return { ...cur };
+  const prev = LIGHTS[GRADE_SEG[i-1][1]], t = (f - GRADE_SEG[i][0]) / 18, out = { ...cur };
+  for (const k of ['hemi','sunI','sat','vig','az','el']) out[k] = prev[k] + (cur[k] - prev[k]) * t;
+  for (const k of ['sky','ground','sun','fog','skyTop','skyHor','gain']) out[k] = _mixHex(prev[k], cur[k], t);
+  return out;
 };
 // kamera terbang kontinu; sub-komposisi berubah tiap shot (<=4,5 dtk),
 // sudut/jarak berganti wide -> medium -> close -> sisi, bola selalu terbaca.
