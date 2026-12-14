@@ -255,6 +255,40 @@ if _cfg.get("sfx") == "yoro2":
     crowd = lp_fast(noise(6.0),500)*0.10
     place(sfx, crowd.astype(np.float32), fs0)
     print("yoro2 cue ok", flush=True)
+elif _cfg.get("sfx") == "quiz5":
+    # Kuis 5 bola 15 Des: SFX persis kata/aksi, tanpa bed musik melodis.
+    # Whoosh mengikuti jadwal swap story.js (frame/30), pop persis warna
+    # berubah + reveal, ticking countdown, confetti + sorak sintetis pelan.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    def pop(t0, f0=520, gain=0.5):
+        d=0.16; n=int(d*SR); t=np.arange(n)/SR
+        sig=np.sin(2*np.pi*(f0+900*np.exp(-t*30))*t)*np.exp(-t*26)*gain
+        place(sfx, sig.astype(np.float32), t0)
+    def whoosh(t0, gain=0.32):
+        d=0.42; n=int(d*SR); t=np.arange(n)/SR
+        sig=lp_fast(noise(d),1800)*np.sin(np.pi*t/d)**2*gain
+        place(sfx, sig.astype(np.float32), t0)
+    def ding(t0, freq=1180, gain=0.16):
+        d=0.8; n=int(d*SR); t=np.arange(n)/SR
+        sig=(np.sin(2*np.pi*freq*t)+0.4*np.sin(2*np.pi*freq*2*t))*np.exp(-t*6)*gain
+        place(sfx, sig.astype(np.float32), t0)
+    pop(T.get("l01",0.2)+0.15, 640, 0.35)                 # hook: bola muncul
+    ding(T.get("l02",4.3)+0.2)                            # ring penanda merah
+    pop(268/30, 520, 0.55)                                # semua jadi biru (f268)
+    for sf in [330,378,424]: whoosh(sf/30, 0.30)          # swap lambat
+    for sf in [462,492,522,552,582]: whoosh(sf/30, 0.38)  # swap cepat
+    ding(T.get("l06",20.3)+0.1, 980, 0.18)                # "Stop." nomor muncul
+    tt=715/30                                             # countdown ticking
+    while tt < 852/30:
+        place(sfx, tick(), tt, 0.55); tt += 0.45
+    pop(852/30, 760, 0.65)                                # reveal nomor 4
+    ding(852/30+0.05, 1320, 0.20)
+    # confetti + sorak: noise pita lebar membengkak lalu surut, bukan musik
+    cd=1.6; cn=int(cd*SR); ct=np.arange(cn)/SR
+    cheer=lp_fast(noise(cd),2400)*np.sin(np.pi*np.minimum(1,ct/cd))**1.5*0.20
+    place(sfx, cheer.astype(np.float32), 852/30)
+    place(sfx, rumble(1.8, 0.35), T.get("l12",41.8)+0.6) # janji danau besok
+    print("quiz5 cue ok", flush=True)
 elif _cfg.get("sfx") == "fishrain":
     # Yoro: ambience hujan+guntur rekaman CC0, cue persis kata, ducking akhir.
     def load_cc0(name):

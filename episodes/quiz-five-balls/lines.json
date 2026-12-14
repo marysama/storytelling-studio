@@ -1,0 +1,14 @@
+[
+ {"id":"l01","ref":"voice-ab/refs/ref-grandma.wav","start_frame":6,"text":"Tonight, in this room: five balls, one different.","who":"narrator"},
+ {"id":"l02","ref":"voice-ab/refs/ref-grandma.wav","start_frame":130,"text":"Red starts at number three. Remember it.","who":"narrator"},
+ {"id":"l03","ref":"voice-ab/refs/ref-grandma.wav","start_frame":235,"text":"Now, all blue.","who":"narrator"},
+ {"id":"l04","ref":"voice-ab/refs/ref-grandma.wav","start_frame":320,"text":"Shuffle. Keep your eyes on it.","who":"narrator"},
+ {"id":"l05","ref":"voice-ab/refs/ref-grandma.wav","start_frame":455,"text":"Faster. Do not blink.","who":"narrator"},
+ {"id":"l06","ref":"voice-ab/refs/ref-grandma.wav","start_frame":610,"text":"Stop. One, two, three, four, or five?","who":"narrator"},
+ {"id":"l07","ref":"voice-ab/refs/ref-grandma.wav","start_frame":715,"text":"Lock it in. Comment your number.","who":"narrator"},
+ {"id":"l08","ref":"voice-ab/refs/ref-grandma.wav","start_frame":820,"text":"Number four. Did you catch it?","who":"narrator"},
+ {"id":"l09","ref":"voice-ab/refs/ref-grandma.wav","start_frame":925,"text":"Identical balls leave your brain only motion to follow.","who":"narrator"},
+ {"id":"l10","ref":"voice-ab/refs/ref-grandma.wav","start_frame":1035,"text":"Fast, close passes swap it for a look-alike.","who":"narrator"},
+ {"id":"l11","ref":"voice-ab/refs/ref-grandma.wav","start_frame":1145,"text":"Lose it, and guessing is one in five. Twenty percent.","who":"narrator"},
+ {"id":"l12","ref":"voice-ab/refs/ref-grandma.wav","start_frame":1255,"text":"Tomorrow: a lake that exploded without fire.","who":"narrator"}
+]

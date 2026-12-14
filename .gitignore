@@ -10,3 +10,4 @@ __pycache__/
 *.wav
 !episodes/**/mix.wav
 .DS_Store
+*.zip
