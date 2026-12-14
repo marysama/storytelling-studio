@@ -8,22 +8,24 @@
 import { idle, blinkAt, camFromKeys, q, flightCam, M } from './motion.js';
 export const FPS = 30, TOTAL = 1350, DECK = 0;
 export const SHOTS = [
-  { id: 'hook1', grp: 'hook', a: 0, b: 129, light: 'studio' },
+  { id: 'hook1', grp: 'hook', a: 0, b: 129, light: 'studioWarm' },
   { id: 'mark1', grp: 'mark', a: 130, b: 234, light: 'studio' },
-  { id: 'match1', grp: 'match', a: 235, b: 319, light: 'studio' },
-  { id: 'slow1', grp: 'slow', a: 320, b: 454, light: 'studio' },
-  { id: 'fast1', grp: 'fast', a: 455, b: 609, light: 'studio' },
+  { id: 'match1', grp: 'match', a: 235, b: 319, light: 'studioCool' },
+  { id: 'slow1', grp: 'slow', a: 320, b: 454, light: 'studioWarm' },
+  { id: 'fast1', grp: 'fast', a: 455, b: 609, light: 'studioCool' },
   { id: 'guess1', grp: 'guess', a: 610, b: 714, light: 'studio' },
-  { id: 'lock1', grp: 'lock', a: 715, b: 819, light: 'studio' },
-  { id: 'reveal1', grp: 'reveal', a: 820, b: 924, light: 'studio' },
+  { id: 'lock1', grp: 'lock', a: 715, b: 819, light: 'studioCool' },
+  { id: 'reveal1', grp: 'reveal', a: 820, b: 924, light: 'studioWarm' },
   { id: 'why1', grp: 'why', a: 925, b: 1034, light: 'studio' },
-  { id: 'why2', grp: 'why', a: 1035, b: 1144, light: 'studio' },
-  { id: 'odds1', grp: 'odds', a: 1145, b: 1254, light: 'studio' },
+  { id: 'why2', grp: 'why', a: 1035, b: 1144, light: 'studioCool' },
+  { id: 'odds1', grp: 'odds', a: 1145, b: 1254, light: 'studioWarm' },
   { id: 'next1', grp: 'next', a: 1255, b: 1349, light: 'studio' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 export const LIGHTS = {
   studio: { az: 90, el: 55, sky: '#bfe0ea', ground: '#3a2c20', hemi: 1.05, sun: '#fff0d0', sunI: 2.2, fog: '#14424e', fogNear: 26, fogFar: 120, skyTop: '#0e2e3a', skyHor: '#1a5464', sunDisc: '#fff3d0', sunSize: 0, sat: 1.08, gain: '#ffffff', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.16, shadowExt: 14 },
+  studioWarm: { az: 70, el: 48, sky: '#ffe0b8', ground: '#4a3220', hemi: 1.12, sun: '#ffd9a0', sunI: 2.4, fog: '#2a3a3a', fogNear: 26, fogFar: 120, skyTop: '#14303a', skyHor: '#3a5a5e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.18, gain: '#fff2dd', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.2, shadowExt: 14 },
+  studioCool: { az: 110, el: 60, sky: '#b8d8f2', ground: '#2c3440', hemi: 0.98, sun: '#d8ecff', sunI: 2.0, fog: '#102e44', fogNear: 26, fogFar: 120, skyTop: '#0a2438', skyHor: '#16425e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.02, gain: '#e8f2ff', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.22, shadowExt: 14 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 // kamera terbang kontinu; sub-komposisi berubah tiap shot (<=4,5 dtk),
@@ -49,7 +51,7 @@ export const camAt = (f) => {
       { f: S.a, pos, look, fov },
       { f: S.b, pos: [pos[0] + (pos[0] < 150 ? 0.55 : -0.55), pos[1] - 0.12, pos[2] - 0.7], look, fov: fov - 3 },
     ], ff, {});
-  });
+  }, { glide: 8, rollAmp: 0.9 });
   c.flash = 0; c.shadowAt = [150, 1.5, 0]; return c;
 };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
