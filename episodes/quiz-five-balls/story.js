@@ -154,6 +154,11 @@ const drawConfetti = (phase, seed) => (p) => { const g = p.g; g.save();
     g.fillStyle = cols[i % 5]; g.fillRect(-13, -6, 26, 12); g.restore();
   }
   g.restore(); };
+const drawPercent = (p) => { const g = p.g; g.save(); g.translate(300, 500);
+  g.fillStyle = 'rgba(20,66,78,0.92)'; g.strokeStyle = '#ffd76a'; g.lineWidth = 9;
+  g.beginPath(); g.roundRect(-235, -125, 470, 250, 34); g.fill(); g.stroke();
+  g.fillStyle = '#ffd76a'; g.font = '900 150px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('20%', 0, 6); g.restore(); };
 const drawQuestion = (p) => { const g = p.g; g.save(); g.translate(300, 500);
   g.fillStyle = '#ffd76a'; g.strokeStyle = '#7a5410'; g.lineWidth = 8;
   g.font = '900 340px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -189,6 +194,8 @@ export const fxAt = (f, T) => {
     const frac = Math.max(0, 1 - (f - 715) / (REVEAL_F - 715));
     out.push(FX('cd' + q(frac, 2), drawCountdown(frac), [150, 3.5, -0.6], 0.72, { alpha: 0.98, order: 7 }));
   }
+  // kartu 20% besar muncul tengah shot odds (event komposisi + nilai simpan)
+  if (f >= 1180 && f < 1255) out.push(FX('pct', drawPercent, [151.25, 3.35, -0.6], 0.85, { alpha: 0.98, order: 7 }));
   // confetti tersebar selebar panggung saat reveal
   if (f >= REVEAL_F && f < REVEAL_F + 110) {
     const phase = (f - REVEAL_F) / 110;
