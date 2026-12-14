@@ -101,6 +101,6 @@ const label=(t)=>(p)=>{const g=p.g;g.save();g.fillStyle='rgba(36,26,18,.88)';
  g.beginPath();g.roundRect(90,60,420,110,24);g.fill();g.fillStyle='#ffe9b8';
  g.font='900 58px Arial';g.textAlign='center';g.fillText(t,300,135);g.restore();};
 export const fxAt=(f)=>{const S=shotAt(f),out=[];
- CAST.forEach((c,i)=>out.push({key:S.id+i,draw:DRAW[S.id](c),x:c.x,y:0,z:-0.6,s:0.98,blob:false,shadow:false,order:6,alpha:1}));
+ CAST.forEach((c,i)=>out.push({key:S.id+i,draw:DRAW[S.id](c),x:c.x,y:0,z:1.1,s:1.3,blob:false,shadow:false,order:6,alpha:1}));
  out.push({key:'lab'+S.id,draw:label({A:'A STICKMAN',B:'B ORIGAMI',C:'C KAYU UKIR'}[S.id]),x:90,y:2.55,z:-1.2,s:0.9,blob:false,shadow:false,order:7,alpha:1});
  return out;};
