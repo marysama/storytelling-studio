@@ -38,7 +38,7 @@ const CAM = (id, a, b, fov) => { const sh = SHOTS.find(s=>s.grp===id);
 // sub-komposisi: tiap sub-shot kamera geser sudut/jarak (wide->medium->close)
 // supaya komposisi berubah <=4 dtk (QA motion), tetap kamera terbang kontinu.
 const SUBCAM = (S) => { const base = CAMS[S.grp], i = parseInt(S.id.slice(S.grp.length)) - 1;
-  const v = [[0,0,0,0],[1.5,0.25,-1.1,-4],[-1.6,0.15,-1.4,-6],[0.7,-0.2,-2.0,-9],[-0.9,0.35,-0.7,-3]][i % 5];
+  const v = [[0,0,0,0],[2.6,0.5,-1.8,-7],[-2.8,0.3,-2.2,-10],[1.2,-0.35,-3.2,-14],[-1.6,0.6,-1.2,-5]][i % 5];
   return base.map(k => ({ f: S.a + (k.f - base[0].f), pos: [k.pos[0]+v[0], k.pos[1]+v[1], k.pos[2]+v[2]],
     look: k.look, fov: k.fov + v[3] })); };
 const CAMS = {
@@ -60,7 +60,8 @@ const SC={yoroGirl:0.82,yoroMother:1.08,yoroFather:1.12,yoroGrandma:1.02,padre:1
 const SEED={yoroGirl:41,yoroMother:43,yoroFather:47,yoroGrandma:53,padre:59,villagerA:61,villagerB:67,villagerC:71};
 export const actorsAt=(f,T)=>{
   const S=shotAt(f),out=[],tint='#fff2e0';
-  const C=(who,o,pos,extra={})=>{const id=idle(f,SEED[who]);
+  const sub=parseInt(S.id.slice(S.grp.length))-1, dx=[0,0.9,-1.0,0.5,-0.6][sub%5], dz=[0,0.7,0.9,-0.5,0.4][sub%5];
+  const C=(who,o,pos0,extra={})=>{const pos=[pos0[0]+dx,pos0[1],pos0[2]+dz];const id=idle(f,SEED[who]);
     const oo={seed:SEED[who],expr:'smile',blink:blinkAt(f,SEED[who]),bob:q(id.bob*0.5,3),tilt:q(id.tilt*0.5,1),headTilt:q(id.headTilt*0.5,1),...o};
     out.push({key:who+JSON.stringify(oo),draw:(p)=>T.charL(p,who,oo),x:pos[0],y:pos[1],z:pos[2],s:SC[who],tint,ground:pos[1],...extra});};
   switch(S.grp){
