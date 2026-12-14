@@ -1,7 +1,7 @@
 // Yoro Fish Rain v2 — storyboard disetujui user 13 Des 2026.
 // Science Honduras, takjub cahaya pagi sesudah badai. BUKAN horor/sumur.
 // Stage Yoro x=90 di engine/main.js. 8 shot, 80 dtk, satu narator.
-import { idle, blinkAt, camFromKeys, q } from './motion.js';
+import { idle, blinkAt, camFromKeys, q, flightCam } from './motion.js';
 export const FPS = 30, TOTAL = 2400, DECK = 0;
 export const SHOTS = [
   { id: 'hook', a: 0, b: 472, light: 'morning' },
@@ -32,7 +32,7 @@ const CAMS = {
   festival: CAM('festival', [[85.4,2.9,9.2],[90.7,1.35,-2.6]], [[86.1,2.7,8.0],[90.7,1.25,-2.8]], 56),
   close: CAM('close', [[87.9,2.1,6.8],[90.6,1.15,-1.8]], [[88.3,2.0,5.9],[90.7,1.05,-2.0]], 50),
 };
-export const camAt = (f) => { const S = shotAt(f); const c = camFromKeys(CAMS[S.id], f, {});
+export const camAt = (f) => { const c = flightCam(f, SHOTS, (S, ff) => camFromKeys(CAMS[S.id], ff, {}));
   c.flash = 0; c.shadowAt = c.look; return c; };
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 export const dofAt=(f)=>{const C=camAt(f);return{focus:dist(C.pos,[90.4,1,-1]),cinf:2.0,near:0.8};};

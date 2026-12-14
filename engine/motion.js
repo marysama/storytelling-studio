@@ -47,3 +47,24 @@ export const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f
 export const walk = (f, f0, speed = 1.1, stride = 0.8) => { const t = Math.max(0, f - f0) / 30; return { dist: t * speed, phase: (t * speed / (2 * stride)) % 1 }; };
 /** Round values used in card keys so canvas redraws happen only when the pose visibly changes. */
 export const q = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
+
+/** Kamera terbang kontinu antar-shot (adopsi konsep StyleRicksClipskit,
+ * MIT — lihat THIRD_PARTY_NOTICES.md): alih-alih hard cut di batas shot,
+ * kamera meluncur (glide) dari akhir shot ini ke awal shot berikutnya
+ * selama `glide` frame terakhir, dengan roll drift kecil. Pakai di
+ * story.js: camAt = (f) => flightCam(f, SHOTS, (S, f) => camFromKeys(CAMS[S.id], f, {}))
+ * Komposisi tetap berubah tiap shot, tapi sebagai gerakan kamera. */
+export const flightCam = (f, shots, camForShot, { glide = 18, rollAmp = 0.6 } = {}) => {
+  const i = Math.max(0, shots.findIndex((s) => f >= s.a && f <= s.b));
+  const S = shots[i] || shots[shots.length - 1];
+  let c = camForShot(S, f);
+  const next = shots[i + 1];
+  if (next && f > S.b - glide) {
+    const t = M.smooth((f - (S.b - glide)) / glide);
+    const n = camForShot(next, next.a);
+    c = { pos: lerp3(c.pos, n.pos, t), look: lerp3(c.look, n.look, t),
+          fov: lerp(c.fov, n.fov, t), roll: lerp(c.roll || 0, n.roll || 0, t) };
+  }
+  c.roll = (c.roll || 0) + rollAmp * Math.sin(f * 0.011); // roll drift pelan
+  return c;
+};
