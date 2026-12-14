@@ -492,27 +492,27 @@ const yoroFest = new THREE.Group(); yoro.add(yoroFest);
 const QX = 150;
 const quiz = new THREE.Group(); quiz.position.set(QX, 0, 0); world.add(quiz);
 const QM = {
-  wall: new THREE.MeshBasicMaterial({ color: '#14424e', fog: true }),
-  wallPanel: new THREE.MeshBasicMaterial({ color: '#1a5464', fog: true }),
+  wall: new THREE.MeshBasicMaterial({ color: '#0f3540', fog: true }),
+  wallPanel: new THREE.MeshBasicMaterial({ color: '#1d5f70', fog: true }),
   gold: toon({ color: '#e8b13a' }), goldBright: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
   curtain: toon({ color: '#a8232e' }), curtainDark: toon({ color: '#7e1822' }),
   floor: texM(P.planks(41), 6, 6), stageEdge: toon({ color: '#5a3a24' }),
   pedestal: toon({ color: '#f2e6cc' }), pedestalTop: toon({ color: '#e8b13a' }),
   bulb: new THREE.MeshBasicMaterial({ color: '#ffe9a8', fog: true }),
   star: new THREE.MeshBasicMaterial({ color: '#bfe8f2', fog: true, transparent: true, opacity: 0.8 }),
-  cone: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0.13, depthWrite: false, fog: false, side: THREE.DoubleSide }),
+  cone: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0.05, depthWrite: false, fog: false, side: THREE.DoubleSide }),
 };
 const QB = (w,h,d,mat,x,y,z,parent=quiz,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
 { // lantai panggung + dinding belakang panel + trim emas
   const fl = QB(16, 0.12, 14, QM.floor, 0, -0.06, 1.5, quiz, { cast: false }); fl.receiveShadow = true;
   QB(16, 0.5, 0.4, QM.stageEdge, 0, 0.05, 5.2, quiz, { cast: false });
   QB(16, 9, 0.4, QM.wall, 0, 4.5, -3.6, quiz, { cast: false });
-  for (let i = -3; i <= 3; i++) QB(1.7, 7.6, 0.12, QM.wallPanel, i * 2.15, 4.1, -3.35, quiz, { cast: false });
+  for (let i = -4; i <= 4; i++) QB(1.25, 7.6, 0.12, QM.wallPanel, i * 1.55, 4.1, -3.35, quiz, { cast: false });
   QB(16, 0.22, 0.16, QM.gold, 0, 7.55, -3.3, quiz, { cast: false });
   QB(16, 0.22, 0.16, QM.gold, 0, 0.55, -3.3, quiz, { cast: false });
   // ring neon di belakang bola
-  const ring = add(new THREE.TorusGeometry(2.55, 0.07, 10, 64), QM.goldBright, 0, 2.75, -3.15, quiz, { cast: false });
-  const ring2 = add(new THREE.TorusGeometry(2.85, 0.035, 8, 64), QM.star, 0, 2.75, -3.18, quiz, { cast: false });
+  const ring = add(new THREE.TorusGeometry(2.2, 0.07, 10, 64), QM.goldBright, 0, 2.6, -3.15, quiz, { cast: false });
+  const ring2 = add(new THREE.TorusGeometry(2.48, 0.035, 8, 64), QM.star, 0, 2.6, -3.18, quiz, { cast: false });
   // bintang/dots tersebar di dinding (mapping merata, bukan satu gumpalan)
   const r = P.rng(97);
   for (let i = 0; i < 70; i++) {
