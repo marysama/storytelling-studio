@@ -29,17 +29,17 @@ export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 // kamera terbang kontinu; sub-komposisi berubah tiap shot (<=4,5 dtk),
 // sudut/jarak berganti wide -> medium -> close -> sisi, bola selalu terbaca.
 const CAMS = {
-  hook: [[150, 2.6, 10.4], [150, 1.78, -0.6], 52],
-  mark: [[149.2, 2.5, 9.4], [150.1, 1.88, -0.4], 50],
-  match: [[150.8, 2.7, 9.6], [150, 1.83, -0.4], 51],
-  slow: [[148.9, 2.9, 10.2], [150.2, 1.78, -0.5], 54],
-  fast: [[151.1, 2.8, 10.0], [149.9, 1.83, -0.5], 54],
-  guess: [[150, 2.4, 9.2], [150, 1.68, -0.3], 49],
-  lock: [[149.4, 2.3, 8.8], [150.1, 1.73, -0.3], 48],
-  reveal: [[150.6, 2.5, 9.0], [150.2, 1.78, -0.3], 49],
-  why: [[148.8, 2.6, 9.8], [150.1, 1.78, -0.5], 52],
-  odds: [[151.2, 2.6, 9.8], [149.9, 1.78, -0.5], 52],
-  next: [[150, 2.7, 10.6], [150, 1.78, -0.6], 53],
+  hook:   [[150, 2.6, 10.4], [150, 1.78, -0.6], 52],
+  mark:   [[148.6, 2.4, 9.6], [150.2, 1.9, -0.4], 50],
+  match:  [[151.4, 2.8, 9.8], [149.8, 1.85, -0.4], 51],
+  slow:   [[148.4, 3.1, 10.8], [150.3, 1.8, -0.5], 54],
+  fast:   [[151.6, 3.0, 10.6], [149.7, 1.85, -0.5], 54],
+  guess:  [[150, 2.3, 9.4], [150, 1.7, -0.3], 49],
+  lock:   [[148.9, 2.2, 9.2], [150.2, 1.75, -0.3], 48],
+  reveal: [[151.1, 2.5, 9.4], [150, 1.8, -0.3], 49],
+  why:    [[148.5, 2.7, 10.2], [150.2, 1.8, -0.5], 52],
+  odds:   [[151.5, 2.7, 10.2], [149.8, 1.8, -0.5], 52],
+  next:   [[150, 2.8, 11.0], [150, 1.78, -0.6], 53],
 };
 export const camAt = (f) => {
   const c = flightCam(f, SHOTS, (S, ff) => {
@@ -123,7 +123,7 @@ export const actorsAt = (f, T) => {
   }[S.grp];
   const oo = { seed: 41, blink: blinkAt(f, 41), bob: q(id.bob * 0.5, 3), tilt: q(id.tilt * 0.5, 1), headTilt: q(id.headTilt * 0.5, 1), ...pose };
   return [{ key: 'host' + JSON.stringify(oo), draw: (p) => T.charL(p, 'yoroGirl', oo),
-    x: 148.8, y: 0, z: 3.4, s: 0.72, tint: '#fff2e0', ground: 0 }];
+    x: 149.0, y: 0, z: 3.4, s: 0.72, tint: '#fff2e0', ground: 0 }];
 };
 
 // ---------- fx: nomor, ring penanda, countdown, confetti ----------
@@ -156,8 +156,22 @@ const drawQuestion = (p) => { const g = p.g; g.save(); g.translate(300, 500);
   g.fillStyle = '#ffd76a'; g.strokeStyle = '#7a5410'; g.lineWidth = 8;
   g.font = '900 340px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.strokeText('?', 0, 0); g.fillText('?', 0, 0); g.restore(); };
+const drawSparkles = (phase) => (p) => { const g = p.g; g.save();
+  for (let i = 0; i < 36; i++) {
+    const x = ((i * 173 + phase * 260) % 600);
+    const y = 120 + ((i * 211 + Math.sin(phase * 6 + i) * 40) % 720);
+    const r = 4 + (i % 4) * 3;
+    g.fillStyle = i % 3 ? 'rgba(255,233,168,0.85)' : 'rgba(191,232,242,0.85)';
+    g.beginPath(); g.moveTo(x, y - r * 2); g.lineTo(x + r * 0.5, y - r * 0.5);
+    g.lineTo(x + r * 2, y); g.lineTo(x + r * 0.5, y + r * 0.5); g.lineTo(x, y + r * 2);
+    g.lineTo(x - r * 0.5, y + r * 0.5); g.lineTo(x - r * 2, y); g.lineTo(x - r * 0.5, y - r * 0.5);
+    g.closePath(); g.fill();
+  }
+  g.restore(); };
 export const fxAt = (f, T) => {
   const out = [], balls = ballsAt(f);
+  // sparkles studio melayang terus (layer lingkungan hidup, QA motion)
+  out.push(FX('spark' + q((f % 90) / 90, 2), drawSparkles((f % 90) / 90), [150, 0.9, 1.9], 2.1, { alpha: 0.55, order: 5 }));
   // ring emas mengelilingi bola merah saat penanda + reveal
   if ((f >= 130 && f < MATCH_F) || f >= REVEAL_F) {
     const b = balls[RED];
