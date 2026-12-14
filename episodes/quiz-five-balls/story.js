@@ -27,7 +27,12 @@ export const LIGHTS = {
   studioWarm: { az: 70, el: 48, sky: '#ffe0b8', ground: '#4a3220', hemi: 1.12, sun: '#ffd9a0', sunI: 2.4, fog: '#2a3a3a', fogNear: 26, fogFar: 120, skyTop: '#14303a', skyHor: '#3a5a5e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.18, gain: '#fff2dd', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.2, shadowExt: 14 },
   studioCool: { az: 110, el: 60, sky: '#b8d8f2', ground: '#2c3440', hemi: 0.98, sun: '#d8ecff', sunI: 2.0, fog: '#102e44', fogNear: 26, fogFar: 120, skyTop: '#0a2438', skyHor: '#16425e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.02, gain: '#e8f2ff', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.22, shadowExt: 14 },
 };
-export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
+export const lightFor = (S, f) => {
+  // pergantian grade tengah shot panjang: event komposisi nyata (QA motion)
+  if (f >= 532 && f < 610) return { ...LIGHTS.studioWarm };
+  if (f >= 1180 && f < 1255) return { ...LIGHTS.studioCool };
+  return { ...LIGHTS[S.light] };
+};
 // kamera terbang kontinu; sub-komposisi berubah tiap shot (<=4,5 dtk),
 // sudut/jarak berganti wide -> medium -> close -> sisi, bola selalu terbaca.
 const CAMS = {
