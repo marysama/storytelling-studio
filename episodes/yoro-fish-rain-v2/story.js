@@ -4,24 +4,43 @@
 import { idle, blinkAt, camFromKeys, q, flightCam } from './motion.js';
 export const FPS = 30, TOTAL = 2400, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 472, light: 'morning' },
-  { id: 'season', a: 473, b: 665, light: 'morning' },
-  { id: 'collect', a: 666, b: 893, light: 'morning' },
-  { id: 'legend', a: 894, b: 1161, light: 'legend' },
-  { id: 'map', a: 1162, b: 1394, light: 'morning' },
-  { id: 'river', a: 1395, b: 1710, light: 'morning' },
-  { id: 'festival', a: 1711, b: 1903, light: 'festival' },
-  { id: 'close', a: 1904, b: 2399, light: 'morning' },
+  { id: 'hook1', grp: 'hook', a: 0, b: 117, light: 'morning' },
+  { id: 'hook2', grp: 'hook', a: 118, b: 235, light: 'morning' },
+  { id: 'hook3', grp: 'hook', a: 236, b: 354, light: 'morning' },
+  { id: 'hook4', grp: 'hook', a: 355, b: 472, light: 'morning' },
+  { id: 'season1', grp: 'season', a: 473, b: 569, light: 'morning' },
+  { id: 'season2', grp: 'season', a: 570, b: 665, light: 'morning' },
+  { id: 'collect1', grp: 'collect', a: 666, b: 779, light: 'morning' },
+  { id: 'collect2', grp: 'collect', a: 780, b: 893, light: 'morning' },
+  { id: 'legend1', grp: 'legend', a: 894, b: 1027, light: 'legend' },
+  { id: 'legend2', grp: 'legend', a: 1028, b: 1161, light: 'legend' },
+  { id: 'map1', grp: 'map', a: 1162, b: 1277, light: 'morning' },
+  { id: 'map2', grp: 'map', a: 1278, b: 1394, light: 'morning' },
+  { id: 'river1', grp: 'river', a: 1395, b: 1499, light: 'morning' },
+  { id: 'river2', grp: 'river', a: 1500, b: 1605, light: 'morning' },
+  { id: 'river3', grp: 'river', a: 1606, b: 1710, light: 'morning' },
+  { id: 'festival1', grp: 'festival', a: 1711, b: 1807, light: 'festival' },
+  { id: 'festival2', grp: 'festival', a: 1808, b: 1903, light: 'festival' },
+  { id: 'close1', grp: 'close', a: 1904, b: 2027, light: 'morning' },
+  { id: 'close2', grp: 'close', a: 2028, b: 2151, light: 'morning' },
+  { id: 'close3', grp: 'close', a: 2152, b: 2275, light: 'morning' },
+  { id: 'close4', grp: 'close', a: 2276, b: 2399, light: 'morning' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 export const LIGHTS = {
   morning: { az: 70, el: 34, sky: '#cfe6f2', ground: '#7a6a4a', hemi: 1.08, sun: '#ffe0b0', sunI: 2.1, fog: '#d8ecf4', fogNear: 30, fogFar: 260, skyTop: '#6fa8d8', skyHor: '#f6e3bb', sunDisc: '#fff3d0', sunSize: 0.004, sat: 1.06, gain: '#fff6e8', waterDeep: '#3d7a9e', waterShal: '#a8d4e8', glint: '#fff0c8', vig: 0.14, shadowExt: 18 },
   festival: { az: 95, el: 52, sky: '#d8f0fa', ground: '#8a7a52', hemi: 1.18, sun: '#fff0d0', sunI: 2.3, fog: '#e2f2f8', fogNear: 34, fogFar: 280, skyTop: '#4a9ed8', skyHor: '#cfeef8', sunDisc: '#fff8e0', sunSize: 0.004, sat: 1.12, gain: '#ffffff', waterDeep: '#3d7a9e', waterShal: '#a8d4e8', glint: '#ffffff', vig: 0.1, shadowExt: 18 },
-  legend: { az: 250, el: 22, sky: '#e8d8b8', ground: '#6a5a44', hemi: 0.92, sun: '#ffb870', sunI: 1.9, fog: '#e8d4ae', fogNear: 24, fogFar: 220, skyTop: '#8a7ab0', skyHor: '#f4c48c', sunDisc: '#ffe8b8', sunSize: 0.005, sat: 1.02, gain: '#fdf0dd', waterDeep: '#3d5a86', waterShal: '#d99a6e', glint: '#ffe2a8', vig: 0.2, shadowExt: 18 },
+  legend: { az: 250, el: 22, sky: '#5a6a7e', ground: '#4a4238', hemi: 0.72, sun: '#9ab0c8', sunI: 1.1, fog: '#5f7084', fogNear: 20, fogFar: 180, skyTop: '#33404f', skyHor: '#6d7f92', sunDisc: '#aebfd0', sunSize: 0.004, sat: 0.92, gain: '#e8eef4', waterDeep: '#2e4a66', waterShal: '#7fa4bc', glint: '#c8dcea', vig: 0.26, shadowExt: 18 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
-const CAM = (id, a, b, fov) => { const sh = SHOTS.find(s=>s.id===id);
+const CAM = (id, a, b, fov) => { const sh = SHOTS.find(s=>s.grp===id);
   return [{ f: sh.a, pos: a[0], look: a[1], fov }, { f: sh.b, pos: b[0], look: b[1], fov: fov - 3 }]; };
+// sub-komposisi: tiap sub-shot kamera geser sudut/jarak (wide->medium->close)
+// supaya komposisi berubah <=4 dtk (QA motion), tetap kamera terbang kontinu.
+const SUBCAM = (S) => { const base = CAMS[S.grp], i = parseInt(S.id.slice(S.grp.length)) - 1;
+  const v = [[0,0,0,0],[1.5,0.25,-1.1,-4],[-1.6,0.15,-1.4,-6],[0.7,-0.2,-2.0,-9],[-0.9,0.35,-0.7,-3]][i % 5];
+  return base.map(k => ({ f: S.a + (k.f - base[0].f), pos: [k.pos[0]+v[0], k.pos[1]+v[1], k.pos[2]+v[2]],
+    look: k.look, fov: k.fov + v[3] })); };
 const CAMS = {
   hook: CAM('hook', [[87.6,2.3,7.8],[90.6,1.25,-2.6]], [[88.1,2.15,6.8],[90.7,1.15,-2.8]], 52),
   season: CAM('season', [[93.0,2.4,7.4],[90.0,1.3,-2.2]], [[92.5,2.3,6.4],[90.0,1.2,-2.4]], 52),
@@ -32,19 +51,19 @@ const CAMS = {
   festival: CAM('festival', [[85.4,2.9,9.2],[90.7,1.35,-2.6]], [[86.1,2.7,8.0],[90.7,1.25,-2.8]], 56),
   close: CAM('close', [[87.9,2.1,6.8],[90.6,1.15,-1.8]], [[88.3,2.0,5.9],[90.7,1.05,-2.0]], 50),
 };
-export const camAt = (f) => { const c = flightCam(f, SHOTS, (S, ff) => camFromKeys(CAMS[S.id], ff, {}));
+export const camAt = (f) => { const c = flightCam(f, SHOTS, (S, ff) => camFromKeys(SUBCAM(S), ff, {}));
   c.flash = 0; c.shadowAt = c.look; return c; };
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 export const dofAt=(f)=>{const C=camAt(f);return{focus:dist(C.pos,[90.4,1,-1]),cinf:2.0,near:0.8};};
-export const worldAt=(f)=>({helmet:null,lid:0,hair:false,lamp:false,windows:false,pane:'day',prints:false,door:0,beam:null,candle:0,mirrorFog:0,bathLight:0,festival:shotAt(f).id==='festival',yoro:true});
+export const worldAt=(f)=>({helmet:null,lid:0,hair:false,lamp:false,windows:false,pane:'day',prints:false,door:0,beam:null,candle:0,mirrorFog:0,bathLight:0,festival:shotAt(f).grp==='festival',yoro:true});
 const SC={yoroGirl:0.82,yoroMother:1.08,yoroFather:1.12,yoroGrandma:1.02,padre:1.12,villagerA:1.08,villagerB:1.06,villagerC:1.1};
 const SEED={yoroGirl:41,yoroMother:43,yoroFather:47,yoroGrandma:53,padre:59,villagerA:61,villagerB:67,villagerC:71};
 export const actorsAt=(f,T)=>{
   const S=shotAt(f),out=[],tint='#fff2e0';
   const C=(who,o,pos,extra={})=>{const id=idle(f,SEED[who]);
     const oo={seed:SEED[who],expr:'smile',blink:blinkAt(f,SEED[who]),bob:q(id.bob*0.5,3),tilt:q(id.tilt*0.5,1),headTilt:q(id.headTilt*0.5,1),...o};
-    out.push({key:who+JSON.stringify(oo),draw:(p)=>T.romanFront(p,who,oo),x:pos[0],y:pos[1],z:pos[2],s:SC[who],tint,ground:pos[1],...extra});};
-  switch(S.id){
+    out.push({key:who+JSON.stringify(oo),draw:(p)=>T.charL(p,who,oo),x:pos[0],y:pos[1],z:pos[2],s:SC[who],tint,ground:pos[1],...extra});};
+  switch(S.grp){
     case 'hook': C('yoroGirl',{expr:'shock',L:'cheek',R:'cheek',blink:0,look:0.3},[90.5,0,0.2]);
       C('yoroMother',{expr:'smile',L:'belly',R:'belly'},[88.8,0,-2.6],{s:0.95}); break;
     case 'season': C('yoroGirl',{expr:'neutral',look:0.55,blink:0},[90.3,0,0.0]);
@@ -115,7 +134,13 @@ const drawLegendTag=(p)=>{const g=p.g;g.save();g.translate(300,300);
   g.fillText('the legend',0,18);g.restore();};
 const drawRainWarm=(phase,seed)=>(p)=>{const g=p.g;g.save();g.strokeStyle='rgba(220,235,250,0.8)';g.lineWidth=3;g.lineCap='round';
   for(let i=0;i<160;i++){const x=((i*97+seed*131)%620)-10,y=((i*173+seed*57+phase*460)%1040)-20,l=36+(i%5)*9;
-    g.beginPath();g.moveTo(x,y);g.lineTo(x-l*0.2,y+l);g.stroke();}g.restore();};
+    g.beginPath();g.moveTo(x,y);g.lineTo(x-l*0.2,y+l);g.stroke();}
+  // cipratan genangan: cincin + tetes memantul di permukaan tanah basah
+  g.strokeStyle='rgba(210,232,248,0.85)';g.lineWidth=2.5;
+  for(let i=0;i<46;i++){const x=((i*137+seed*89)%600),y=760+((i*61+seed*37)%220),ph=(phase+i*0.37)%1;
+    g.beginPath();g.ellipse(x,y,6+ph*22,(6+ph*22)*0.32,0,0,7);g.globalAlpha=0.9-ph*0.7;g.stroke();
+    g.globalAlpha=0.9;g.beginPath();g.moveTo(x,y-4-ph*16);g.lineTo(x-3,y-12-ph*22);g.moveTo(x,y-4-ph*16);g.lineTo(x+4,y-13-ph*20);g.stroke();}
+  g.restore();};
 export const fxAt=(f,T)=>{const S=shotAt(f),out=[],phase=q((f%16)/16,2),flap=q(Math.sin(f*0.4),2);
   // ikan tersebar merata mengikuti jalan tanah + genangan, bukan satu tumpukan;
   // ember jangkar terpisah di dekat anak
@@ -128,7 +153,7 @@ export const fxAt=(f,T)=>{const S=shotAt(f),out=[],phase=q((f%16)/16,2),flap=q(M
   // hujan menutupi seluruh frame + environment: lapis kartu hujan selebar set
   const rainFull=()=>{ for(let i=0;i<7;i++)
     out.push(FX('rainF'+i+phase,drawRainWarm(phase,i+2),[85.5+i*1.6,0,-5.5+(i%3)*2.6],2.3,{alpha:0.5,order:6})); };
-  switch(S.id){
+  switch(S.grp){
     case 'hook': fishSpread([91.3,0,1.0]); break;
     case 'season': fishSpread([90.9,0,0.9]); break;
     case 'collect': fishSpread([90.6,0,1.2]); break;

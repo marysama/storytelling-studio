@@ -83,3 +83,11 @@ stretch panjang tetap gagal).
   kualitas jatuh. Tiap set dapat detail pass penuh + bandingkan
   berdampingan dengan referensi.
 - "Gas" artinya jalankan checklist dulu, baru kirim.
+
+## Karakter terkunci: L (14 Des 2026)
+User memilih opsi L ronde 3: berbadan berisi 2.5D kepala besar.
+Implementasi `charL` di `engine/roman.js` (cast di `CHARL`).
+Fondasi karakter semua episode berikutnya; bukan bean-head.
+Pemetaan/penyebaran wajib logis: hujan menutupi seluruh frame +
+cipratan genangan, ikan tersebar mengikuti jalan/genangan,
+dekorasi hanya di tempatnya (bunting hanya plaza festival).
