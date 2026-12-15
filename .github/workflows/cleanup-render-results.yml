@@ -1,0 +1,51 @@
+name: Cleanup render results H+1/H+2
+# Pola user: video dibuat, upload, H+1 atau H+2 baru dihapus dari repo utama.
+# Hasil render cukup artifact Actions; folder hasil yang sempat ter-commit
+# dibersihkan otomatis setelah umurnya >= 1 hari (upload sudah terverifikasi).
+on:
+  schedule:
+    - cron: "30 12 * * *" # 19.30 WIB
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hapus folder hasil render berumur >= 1 hari
+        run: |
+          python3 - << 'PY'
+          import subprocess, time, pathlib
+          patterns = ["*-final", "*-final-*", "proof-*", "actions-proof*",
+                      "background-fix", "bloody-mary-proof", "yoro-ep1-charL",
+                      "voice-ab", "voice-casting"]
+          now = time.time()
+          removed = []
+          for pat in patterns:
+              for p in pathlib.Path(".").glob(pat):
+                  if not p.is_dir():
+                      continue
+                  out = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%ct", "--", str(p)],
+                      text=True).strip()
+                  if not out:
+                      continue
+                  age_days = (now - int(out)) / 86400
+                  if age_days >= 1:
+                      subprocess.check_call(["git", "rm", "-r", "-q", "--ignore-unmatch", str(p)])
+                      removed.append(f"{p} ({age_days:.1f} hari)")
+          print("Dihapus:", removed or "tidak ada")
+          PY
+      - name: Commit bila ada yang dihapus
+        run: |
+          if git diff --cached --quiet; then
+            echo "Tidak ada folder hasil render yang perlu dibersihkan."
+          else
+            git config user.name "storytelling-studio-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git commit -m "Cleanup hasil render H+1/H+2 setelah upload terverifikasi"
+            git push
+          fi
