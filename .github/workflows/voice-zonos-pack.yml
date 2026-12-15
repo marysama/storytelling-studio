@@ -1,0 +1,51 @@
+name: Voice Model D ZONOS3-Mini (9 emosi)
+# Uji 2026-12-15: kalimat sama Model A/B, clone ref yang sama,
+# steering emosi. Fokus angry nada tinggi + sad.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "voice-zonos-pack"
+concurrency:
+  group: voice-zonos-pack
+  cancel-in-progress: false
+jobs:
+  zonos3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain (cmake, rust, ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake build-essential ffmpeg curl
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Clone ZONOS3-Mini (submodules)
+        run: git clone --depth 1 --recurse-submodules https://github.com/Zyphra/ZONOS3-Mini.git ZONOS3-Mini
+      - name: Download GGUF weights (~1.2 GB)
+        run: |
+          mkdir -p ZONOS3-Mini/servers/ggml/gguf
+          cd ZONOS3-Mini/servers/ggml/gguf
+          for f in backbone-ptq.gguf zac-keep2.gguf spk-encoder.gguf steer.gguf; do
+            curl -sL --retry 3 -o "$f" "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/main/gguf/$f"
+          done
+          ls -la
+      - name: Build ggml CLI (CPU)
+        run: |
+          cd ZONOS3-Mini/servers/ggml
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j4
+          ls -la build/zonos3-cli
+      - name: Generate 9 emosi
+        env:
+          ZONOS_CLI: ${{ github.workspace }}/ZONOS3-Mini/servers/ggml/build/zonos3-cli
+          ZONOS_BACKBONE: ${{ github.workspace }}/ZONOS3-Mini/servers/ggml/gguf/backbone-ptq.gguf
+        run: python3 scripts/voice_zonos_pack.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-emotion-pack-zonos3
+          path: out/zonos3/
+          retention-days: 14
