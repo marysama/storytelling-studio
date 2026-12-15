@@ -351,16 +351,11 @@ const drawSoda = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 5
 // lapisan gas pucat: pita rendah kontinu di dasar kartu + elips pekat,
 // supaya terbaca lapisan mengalir di lantai lembah, bukan salju di atap.
 const drawGas = (phase, seed) => (p) => { const g = p.g; g.save();
-  const band = g.createLinearGradient(0, 780, 0, 990);
-  band.addColorStop(0, 'rgba(223,234,242,0)');
-  band.addColorStop(0.45, 'rgba(223,234,242,0.34)');
-  band.addColorStop(1, 'rgba(223,234,242,0.16)');
-  g.fillStyle = band; g.fillRect(0, 780, 600, 210);
   for (let i = 0; i < 26; i++) { const x = ((i * 149 + seed * 211 + phase * 140) % 680) - 40;
     const y = 745 + ((i * 97 + seed * 67) % 205);
     const rx = 130 + (i % 4) * 45, ry = 30 + (i % 3) * 12;
     const gr = g.createRadialGradient(x, y, 4, x, y, rx);
-    gr.addColorStop(0, 'rgba(230,240,248,0.52)'); gr.addColorStop(1, 'rgba(230,240,248,0)');
+    gr.addColorStop(0, 'rgba(230,240,248,0.36)'); gr.addColorStop(1, 'rgba(230,240,248,0)');
     g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y);
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, rx, 0, 7); g.fill(); g.restore(); }
   g.restore(); };
@@ -422,7 +417,7 @@ export const fxAt = (f, T) => {
       const a = Math.min(1, Math.max(0, prog * 1.3 - i * 0.07));
       if (a <= 0.02) return;
       out.push(FX('gas' + i + phase, drawGas(phase, i + 3),
-        [x, -0.1, z + prog * 1.6], 2.3, { alpha: 0.35 + 0.62 * a, order: 7 })); }); };
+        [x, -0.1, z + prog * 1.6], 2.3, { alpha: 0.22 + 0.45 * a, order: 7 })); }); };
   switch (g) {
     case 'lamp': { // frame 0 tengah aksi: lampu BESAR foreground kanan-bawah,
       // api goyah lalu padam menjelang akhir grp; lead di sebelahnya
