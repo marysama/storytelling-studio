@@ -355,7 +355,7 @@ const drawGas = (phase, seed) => (p) => { const g = p.g; g.save();
     const y = 745 + ((i * 97 + seed * 67) % 205);
     const rx = 130 + (i % 4) * 45, ry = 30 + (i % 3) * 12;
     const gr = g.createRadialGradient(x, y, 4, x, y, rx);
-    gr.addColorStop(0, 'rgba(230,240,248,0.36)'); gr.addColorStop(1, 'rgba(230,240,248,0)');
+    gr.addColorStop(0, 'rgba(230,240,248,0.30)'); gr.addColorStop(1, 'rgba(230,240,248,0)');
     g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y);
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, rx, 0, 7); g.fill(); g.restore(); }
   g.restore(); };
@@ -411,13 +411,13 @@ export const fxAt = (f, T) => {
   // kanan Cha/Subum): kartu rendah di lantai, maju ke kamera + muncul
   // berurutan mengikuti progres grp.
   const gasSpread = (prog) => {
-    const pts = [[120, -9.5], [120, -6.5], [116.8, -6], [123.2, -6],
-      [115, -3.8], [125, -3.8], [113.8, -1.2], [126.2, -1.2]];
+    const pts = [[120, -6], [116, -4], [124, -4], [114.5, -1],
+      [125.5, -1], [116, 2], [124, 2], [120, 4.5]];
     pts.forEach(([x, z], i) => {
       const a = Math.min(1, Math.max(0, prog * 1.3 - i * 0.07));
       if (a <= 0.02) return;
       out.push(FX('gas' + i + phase, drawGas(phase, i + 3),
-        [x, -0.1, z + prog * 1.6], 2.3, { alpha: 0.22 + 0.45 * a, order: 7 })); }); };
+        [x, -0.1, z + prog * 1.6], 2.3, { alpha: 0.10 + 0.20 * a, order: 7 })); }); };
   switch (g) {
     case 'lamp': { // frame 0 tengah aksi: lampu BESAR foreground kanan-bawah,
       // api goyah lalu padam menjelang akhir grp; lead di sebelahnya
