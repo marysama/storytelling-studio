@@ -1,0 +1,21 @@
+name: Voice emotion A/B labels
+# Label suara pendek untuk reel gabungan A/B emosi 2026-12-15.
+on:
+  workflow_dispatch:
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts
+      - run: python scripts/voice_emotion_labels.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-emotion-labels
+          path: out/labels/
+          retention-days: 14
