@@ -2,47 +2,50 @@
 // Fenomena: lampu minyak padam padahal minyak masih ada (jangkar objek).
 // Tone hormat, sedih tertahan: TANPA jenazah, TANPA horor, pemicu tidak
 // pernah dinyatakan fakta. Cast Kamerun BARU (nyosLead/Elder/Herder +
-// 2 warga), stage Nyos x=120 di engine/main.js. 18 line, 80 dtk, 1 narator.
+// 2 warga), stage Nyos x=120 di engine/main.js. 18 line, 86 dtk (retime CosyVoice x1.15), 1 narator.
 import { idle, blinkAt, camFromKeys, q, flightCam, M } from './motion.js';
-export const FPS = 30, TOTAL = 2400, DECK = 0;
+export const FPS = 30, TOTAL = 2580, DECK = 0;
 export const SHOTS = [
-  { id: 'lamp1', grp: 'lamp', a: 0, b: 59, light: 'night' },
-  { id: 'lamp2', grp: 'lamp', a: 60, b: 119, light: 'night' },
-  { id: 'oil1', grp: 'oil', a: 120, b: 209, light: 'night' },
-  { id: 'nothing1', grp: 'nothing', a: 210, b: 239, light: 'night' },
-  { id: 'nothing2', grp: 'nothing', a: 240, b: 269, light: 'night' },
-  { id: 'nothing3', grp: 'nothing', a: 270, b: 299, light: 'night' },
-  { id: 'dawn1', grp: 'dawn', a: 300, b: 374, light: 'dawn' },
-  { id: 'dawn2', grp: 'dawn', a: 375, b: 449, light: 'dawn' },
-  { id: 'names1', grp: 'names', a: 450, b: 509, light: 'night' },
-  { id: 'names2', grp: 'names', a: 510, b: 569, light: 'night' },
-  { id: 'guess1', grp: 'guess', a: 570, b: 629, light: 'night' },
-  { id: 'guess2', grp: 'guess', a: 630, b: 689, light: 'night' },
-  { id: 'deep1', grp: 'deep', a: 690, b: 779, light: 'deep' },
-  { id: 'magma1', grp: 'magma', a: 780, b: 854, light: 'deep' },
-  { id: 'magma2', grp: 'magma', a: 855, b: 929, light: 'deep' },
-  { id: 'soda1', grp: 'soda', a: 930, b: 1004, light: 'deep' },
-  { id: 'soda2', grp: 'soda', a: 1005, b: 1079, light: 'deep' },
-  { id: 'rise1', grp: 'rise', a: 1080, b: 1154, light: 'deep' },
-  { id: 'rise2', grp: 'rise', a: 1155, b: 1229, light: 'deep' },
-  { id: 'burst1', grp: 'burst', a: 1230, b: 1304, light: 'deep' },
-  { id: 'burst2', grp: 'burst', a: 1305, b: 1379, light: 'deep' },
-  { id: 'flow1', grp: 'flow', a: 1380, b: 1454, light: 'night' },
-  { id: 'flow2', grp: 'flow', a: 1455, b: 1529, light: 'night' },
-  { id: 'km1', grp: 'km', a: 1530, b: 1604, light: 'night' },
-  { id: 'km2', grp: 'km', a: 1605, b: 1679, light: 'night' },
-  { id: 'monoun1', grp: 'monoun', a: 1680, b: 1754, light: 'night' },
-  { id: 'monoun2', grp: 'monoun', a: 1755, b: 1829, light: 'night' },
-  { id: 'pipes1', grp: 'pipes', a: 1830, b: 1919, light: 'day' },
-  { id: 'pipes2', grp: 'pipes', a: 1920, b: 2009, light: 'day' },
-  { id: 'relight1', grp: 'relight', a: 2010, b: 2069, light: 'dusk' },
-  { id: 'relight2', grp: 'relight', a: 2070, b: 2129, light: 'dusk' },
-  { id: 'lakes1', grp: 'lakes', a: 2130, b: 2189, light: 'dusk' },
-  { id: 'lakes2', grp: 'lakes', a: 2190, b: 2249, light: 'dusk' },
-  { id: 'cups1', grp: 'cups', a: 2250, b: 2324, light: 'teaser' },
-  { id: 'cups2', grp: 'cups', a: 2325, b: 2399, light: 'teaser' },
+  { id: 'lamp1', grp: 'lamp', a: 0, b: 95, light: 'night' },
+  { id: 'lamp2', grp: 'lamp', a: 96, b: 192, light: 'night' },
+  { id: 'lamp3', grp: 'lamp', a: 193, b: 288, light: 'night' },
+  { id: 'oil1', grp: 'oil', a: 289, b: 353, light: 'night' },
+  { id: 'nothing1', grp: 'nothing', a: 354, b: 397, light: 'night' },
+  { id: 'nothing2', grp: 'nothing', a: 398, b: 441, light: 'night' },
+  { id: 'dawn1', grp: 'dawn', a: 442, b: 529, light: 'dawn' },
+  { id: 'dawn2', grp: 'dawn', a: 530, b: 618, light: 'dawn' },
+  { id: 'names1', grp: 'names', a: 619, b: 691, light: 'night' },
+  { id: 'names2', grp: 'names', a: 692, b: 764, light: 'night' },
+  { id: 'guess1', grp: 'guess', a: 765, b: 878, light: 'night' },
+  { id: 'guess2', grp: 'guess', a: 879, b: 992, light: 'night' },
+  { id: 'deep1', grp: 'deep', a: 993, b: 1058, light: 'deep' },
+  { id: 'magma1', grp: 'magma', a: 1059, b: 1134, light: 'deep' },
+  { id: 'magma2', grp: 'magma', a: 1135, b: 1209, light: 'deep' },
+  { id: 'soda1', grp: 'soda', a: 1210, b: 1307, light: 'deep' },
+  { id: 'rise1', grp: 'rise', a: 1308, b: 1367, light: 'deep' },
+  { id: 'rise2', grp: 'rise', a: 1368, b: 1428, light: 'deep' },
+  { id: 'burst1', grp: 'burst', a: 1429, b: 1502, light: 'deep' },
+  { id: 'burst2', grp: 'burst', a: 1503, b: 1577, light: 'deep' },
+  { id: 'flow1', grp: 'flow', a: 1578, b: 1645, light: 'night' },
+  { id: 'flow2', grp: 'flow', a: 1646, b: 1713, light: 'night' },
+  { id: 'km1', grp: 'km', a: 1714, b: 1779, light: 'night' },
+  { id: 'km2', grp: 'km', a: 1780, b: 1845, light: 'night' },
+  { id: 'monoun1', grp: 'monoun', a: 1846, b: 1926, light: 'night' },
+  { id: 'monoun2', grp: 'monoun', a: 1927, b: 2007, light: 'night' },
+  { id: 'pipes1', grp: 'pipes', a: 2008, b: 2107, light: 'day' },
+  { id: 'pipes2', grp: 'pipes', a: 2108, b: 2208, light: 'day' },
+  { id: 'relight1', grp: 'relight', a: 2209, b: 2308, light: 'dusk' },
+  { id: 'lakes1', grp: 'lakes', a: 2309, b: 2410, light: 'dusk' },
+  { id: 'cups1', grp: 'cups', a: 2411, b: 2494, light: 'teaser' },
+  { id: 'cups2', grp: 'cups', a: 2495, b: 2579, light: 'teaser' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// progres 0..1 per GRP (bukan sub-shot): semua timing fx/world relatif grp,
+// jadi retime cukup ubah SHOTS, tidak ada konstanta frame tersembunyi.
+const GRP = {}; for (const s of SHOTS) { const g = GRP[s.grp] || (GRP[s.grp] = { a: s.a, b: s.b });
+  g.a = Math.min(g.a, s.a); g.b = Math.max(g.b, s.b); }
+const grpProg = (f, g) => { const r = GRP[g];
+  return Math.min(1, Math.max(0, (f - r.a) / Math.max(1, r.b - r.a))); };
 export const LIGHTS = {
   night:  { az: 250, el: 38, sky: '#33465e', ground: '#1c2a22', hemi: 0.42, sun: '#9ab8d8', sunI: 0.75, fog: '#14202e', fogNear: 16, fogFar: 130, skyTop: '#0a1424', skyHor: '#24344a', sunDisc: '#e8eef4', sunSize: 0.003, sat: 0.92, gain: '#dfe8f2', waterDeep: '#0e2c4e', waterShal: '#2a5a84', glint: '#cfe2f2', vig: 0.3, shadowExt: 18 },
   dawn:   { az: 80, el: 14, sky: '#8a9ab0', ground: '#4a4238', hemi: 0.78, sun: '#ffb98a', sunI: 1.4, fog: '#9a8a7c', fogNear: 20, fogFar: 160, skyTop: '#3a5a7e', skyHor: '#e8b98a', sunDisc: '#ffd9a8', sunSize: 0.004, sat: 0.9, gain: '#f2e2d2', waterDeep: '#2e4a66', waterShal: '#7fa4bc', glint: '#ffd9a8', vig: 0.26, shadowExt: 18 },
@@ -67,34 +70,41 @@ export const lightFor = (S, f) => {
 // berubah <=4 dtk) tapi tetap flightCam kontinu. Hook frame 0: close lead
 // + lampu minyak foreground yang apinya goyah lalu padam.
 const CAMS = {
-  lamp:    [[117.0, 1.9, 6.6], [118.9, 1.3, 1.4], 50],
-  oil:     [[117.8, 1.8, 5.8], [118.8, 1.25, 1.8], 48],
-  nothing: [[120.0, 4.8, 13.5], [120.0, 1.5, -6.0], 56],
-  dawn:    [[116.2, 3.9, 12.5], [120.4, 1.1, -4.0], 55],
-  names:   [[120.0, 7.2, 14.5], [120.0, 0.7, -5.0], 57],
-  guess:   [[120.0, 2.1, 7.4], [120.0, 1.35, 1.6], 50],
-  deep:    [[120.0, 2.4, 6.5], [120.0, 0.7, -8.0], 52],
-  magma:   [[120.0, 2.6, 8.2], [120.0, 1.5, -2.0], 52],
-  soda:    [[118.6, 2.4, 8.0], [120.2, 1.5, -2.0], 52],
-  rise:    [[121.4, 2.6, 8.2], [120.0, 1.5, -2.0], 52],
-  burst:   [[120.0, 3.2, 9.5], [120.0, 1.6, -6.0], 54],
-  flow:    [[120.0, 6.8, 14.5], [120.0, 0.7, -4.5], 57],
-  km:      [[116.8, 6.2, 13.5], [120.6, 0.7, -4.0], 56],
-  monoun:  [[120.0, 5.4, 13.0], [120.0, 1.0, -6.0], 55],
-  pipes:   [[116.6, 3.1, 9.5], [120.2, 1.7, -8.0], 54],
-  relight: [[117.4, 1.9, 6.6], [118.9, 1.3, 1.5], 50],
-  lakes:   [[120.0, 8.2, 15.5], [120.0, 0.9, -11.0], 57],
-  cups:    [[120.0, 2.5, 8.6], [120.0, 1.05, 2.2], 52],
+  lamp:    [[118.7, 1.75, 7.6], [118.95, 1.25, 1.7], 52],
+  oil:     [[118.9, 1.75, 7.1], [119.05, 1.3, 2.2], 50],
+  nothing: [[120.0, 4.8, 14.0], [120.0, 1.3, -5.0], 57],
+  dawn:    [[117.4, 3.9, 13.0], [120.2, 1.1, -4.0], 55],
+  names:   [[120.0, 7.0, 14.8], [120.0, 0.9, -5.0], 57],
+  guess:   [[119.6, 1.9, 8.2], [119.9, 1.5, 1.2], 52],
+  deep:    [[120.0, 2.4, 6.8], [120.0, 0.9, -8.0], 52],
+  magma:   [[119.6, 2.6, 9.4], [120.2, 1.7, -2.0], 53],
+  soda:    [[120.4, 2.6, 9.4], [119.8, 1.7, -2.0], 53],
+  rise:    [[119.6, 2.6, 9.4], [120.2, 1.7, -2.0], 53],
+  burst:   [[119.5, 2.9, 9.9], [120.1, 1.7, -3.0], 54],
+  flow:    [[120.0, 6.4, 14.8], [120.0, 0.9, -4.5], 57],
+  km:      [[117.6, 5.6, 13.8], [120.2, 0.8, -4.0], 56],
+  monoun:  [[120.0, 5.2, 13.2], [120.0, 1.1, -6.0], 55],
+  pipes:   [[119.2, 3.4, 8.6], [120.2, 1.8, -12.0], 58],
+  relight: [[118.6, 1.85, 8.4], [119.2, 1.25, 1.6], 54],
+  lakes:   [[120.0, 7.6, 15.2], [120.0, 0.9, -11.0], 57],
+  cups:    [[120.0, 3.4, 12.7], [120.0, 0.85, 2.6], 56],
 };
-const SUBV = [[0, 0, 0, 0], [2.0, 0.45, -1.4, -5], [-2.1, 0.35, -1.6, -6], [1.0, -0.25, -2.2, -8], [-1.2, 0.6, -0.8, -4]];
+// nothing2: pan ke lereng ternak kanan (sapi x~127-130, di luar frame wide lembah)
+const CAM_ID = { nothing2: [[124.5, 3.2, 10.5], [128.4, 1.3, 1.4], 52] };
+const SUBV = [[0, 0, 0, 0], [0.18, 0.28, -0.35, -3], [-0.18, 0.2, -0.4, -4]];
 export const camAt = (f) => {
   const c = flightCam(f, SHOTS, (S, ff) => {
-    const [pos, look, fov] = CAMS[S.grp];
-    const i = parseInt(S.id.slice(S.grp.length)) - 1, v = SUBV[i % SUBV.length];
+    const [pos, look, fov] = CAM_ID[S.id] || CAMS[S.grp];
+    const i = parseInt(S.id.slice(S.grp.length)) - 1;
+    // cups/nothing2 komposisi pas-pasan: variasi sub-shot diperkecil
+    const vs = (S.grp === 'cups' || S.id === 'nothing2') ? 0.35
+      : ['magma', 'soda', 'rise', 'burst'].includes(S.grp) ? 0.5 : 1;
+    const v = SUBV[i % SUBV.length].map((x) => x * vs);
     const p0 = [pos[0] + v[0], pos[1] + v[1], pos[2] + v[2]];
+    const lk = [look[0] + v[0], look[1] + v[1] * 0.5, look[2]]; // look ikut: azimut stabil
     return camFromKeys([
-      { f: S.a, pos: p0, look, fov: fov + v[3] },
-      { f: S.b, pos: [p0[0] + (p0[0] < 120 ? 0.5 : -0.5), p0[1] - 0.14, p0[2] - 0.75], look, fov: fov + v[3] - 3 },
+      { f: S.a, pos: p0, look: lk, fov: fov + v[3] },
+      { f: S.b, pos: [p0[0] + (p0[0] < 120 ? 0.25 : -0.25), p0[1] - 0.1, p0[2] - 0.35], look: lk, fov: fov + v[3] - 2 },
     ], ff, {});
   }, { glide: 16, rollAmp: 0.5 });
   c.flash = 0; c.shadowAt = c.look; return c;
@@ -104,7 +114,7 @@ export const dofAt = (f) => { const C = camAt(f); return { focus: dist(C.pos, [1
 // kontrak worldState main.js: semua flag lama + nyos/nyosLamps/nyosRidge/
 // pipe/cups/cattle. Lampu lembah padam bertahap; punggungan bertahan.
 export const worldAt = (f) => {
-  const S = shotAt(f), g = S.grp, prog = (f - S.a) / Math.max(1, S.b - S.a);
+  const S = shotAt(f), g = S.grp, prog = grpProg(f, g);
   const base = { helmet: null, lid: 0, hair: false, lamp: false, windows: false, pane: 'day',
     prints: false, door: 0, beam: null, candle: 0, mirrorFog: 0, bathLight: 0,
     festival: false, yoro: false, quiz: false, nyos: true,
@@ -112,13 +122,13 @@ export const worldAt = (f) => {
   switch (g) {
     case 'lamp': return { ...base, cattle: true, nyosLamps: 1 - prog * 0.25, nyosRidge: 1 };
     case 'oil': return { ...base, cattle: true, nyosLamps: 0.55, nyosRidge: 1 };
-    case 'nothing': return { ...base, nyosLamps: 0.12, nyosRidge: 1 };
+    case 'nothing': return { ...base, cattle: true, nyosLamps: 0.12, nyosRidge: 1 };
     case 'dawn': return { ...base };
-    case 'names': { const p = (f - 450) / 120; return { ...base, nyosLamps: Math.max(0, 1 - p), nyosRidge: 1 }; }
+    case 'names': return { ...base, nyosLamps: Math.max(0, 1 - prog), nyosRidge: 1 };
     case 'guess': return { ...base, nyosRidge: 1 };
     case 'deep': case 'magma': case 'soda': case 'rise': case 'burst': return { ...base };
-    case 'flow': { const p = (f - 1380) / 150; return { ...base, nyosLamps: Math.max(0, 0.75 - p * 0.75), nyosRidge: 1 }; }
-    case 'km': { const p = (f - 1530) / 150; return { ...base, nyosLamps: Math.max(0, 0.5 - p * 0.5), nyosRidge: 1 }; }
+    case 'flow': return { ...base, nyosLamps: Math.max(0, 0.75 - prog * 0.75), nyosRidge: 1 };
+    case 'km': return { ...base, nyosLamps: Math.max(0, 0.5 - prog * 0.5), nyosRidge: 1 };
     case 'monoun': return { ...base, nyosLamps: 0.15, nyosRidge: 1 };
     case 'pipes': return { ...base, pipe: true, cattle: true };
     case 'relight': case 'lakes': return { ...base, pipe: true, cattle: true };
@@ -139,43 +149,45 @@ export const actorsAt = (f, T) => {
       x: pos[0], y: pos[1], z: pos[2], s: SC[who], tint, ground: pos[1], ...extra }); };
   const MOON = '#c8d2e4', LAMP = '#ffe0b8', DAWN = '#f2d8c0', DAY = '#fff2e0', DUSK = '#ffd9b8', DEEP = '#b8cfe0';
   switch (S.grp) {
-    case 'lamp': // lead menaruh lampu, api padam; warga + penggembala sore jauh
-      C('nyosLead', { expr: 'worried', L: 'belly', R: 'belly', look: 0.35, blink: 0 }, [118.5, 0, 1.9], LAMP);
-      C('nyosVillagerA', { expr: 'neutral', L: 'belly', R: 'hang' }, [115.2, 0, -1.6], MOON, { s: 0.95 });
-      C('nyosHerder', { expr: 'neutral', L: 'hang', R: 'point', look: -0.4 }, [125.4, 1.05, 0.6], MOON, { s: 0.9 });
+    case 'lamp': // close lead + lampu foreground; warga/penggembala di nothing
+      C('nyosLead', { expr: 'worried', L: 'belly', R: 'belly', look: 0.35, blink: 0 }, [118.4, 0, 1.9], LAMP);
       break;
     case 'oil': C('nyosLead', { expr: 'worried', L: 'cheek', R: 'belly', look: 0.4, blink: 0 }, [118.4, 0, 1.8], LAMP); break;
-    case 'nothing': // tiga beat: rim gelap, danau tenang, lembah kosong
-      C('nyosElder', { expr: 'sad', L: 'belly', R: 'belly', look: -0.3 }, [122.6, 0, -0.6], MOON, { s: 0.98 });
-      C('nyosVillagerB', { expr: 'worried', L: 'hang', R: 'hang' }, [116.4, 0, -2.2], MOON, { s: 0.92 });
+    case 'nothing': // nothing1 lembah kosong, nothing2 penggembala + ternak di lereng
+      if (S.id === 'nothing2')
+        C('nyosHerder', { expr: 'neutral', L: 'hang', R: 'point', look: -0.4 }, [127.6, 1.22, 1.9], MOON, { s: 1.15 });
+      else {
+        C('nyosElder', { expr: 'sad', L: 'belly', R: 'belly', look: -0.3 }, [122.4, 0, -0.4], MOON, { s: 1.0 });
+        C('nyosVillagerB', { expr: 'worried', L: 'hang', R: 'hang' }, [116.6, 0, -2.0], MOON, { s: 0.95 });
+      }
       break;
     case 'dawn': break; // halaman kosong: kehilangan lewat tempat kosong
     case 'names': // warga kecil jauh di kedua cabang, lampu padam berurutan
-      C('nyosVillagerA', { expr: 'sad', L: 'belly', R: 'belly' }, [114.6, 0, -2.4], MOON, { s: 0.85 });
-      C('nyosVillagerB', { expr: 'sad', L: 'hang', R: 'hang' }, [125.6, 0, -2.6], MOON, { s: 0.85 });
+      C('nyosVillagerA', { expr: 'sad', L: 'belly', R: 'belly' }, [115.4, 0, -2.2], MOON, { s: 0.9 });
+      C('nyosVillagerB', { expr: 'sad', L: 'hang', R: 'hang' }, [124.8, 0, -2.4], MOON, { s: 0.9 });
       break;
-    case 'guess': C('nyosLead', { expr: 'worried', L: 'belly', R: 'point', look: 0, blink: 0 }, [120.0, 0, 1.7], LAMP); break;
+    case 'guess': C('nyosLead', { expr: 'worried', L: 'belly', R: 'point', look: 0.3, blink: 0 }, [119.15, 0, 1.9], LAMP, { s: 1.0 }); break;
     case 'deep': break;
-    case 'magma': C('nyosElder', { expr: 'neutral', L: 'belly', R: 'point', look: 0.45 }, [116.9, 0, 1.6], DEEP, { s: 1.0 }); break;
-    case 'soda': C('nyosLead', { expr: 'neutral', L: 'belly', R: 'point', look: 0.45 }, [123.1, 0, 1.6], DEEP, { s: 1.0 }); break;
-    case 'rise': C('nyosElder', { expr: 'worried', L: 'cheek', R: 'belly', look: 0.4 }, [116.9, 0, 1.6], DEEP, { s: 1.0 }); break;
-    case 'burst': C('nyosLead', { expr: 'shock', L: 'cheek', R: 'cheek', look: -0.3, blink: 0 }, [117.2, 0, 2.2], DEEP, { s: 1.02 }); break;
+    case 'magma': C('nyosElder', { expr: 'neutral', L: 'belly', R: 'point', look: 0.45 }, [118.75, 0, 2.3], DEEP, { s: 0.98 }); break;
+    case 'soda': C('nyosLead', { expr: 'neutral', L: 'belly', R: 'point', look: -0.45 }, [121.25, 0, 2.3], DEEP, { s: 0.98 }); break;
+    case 'rise': C('nyosElder', { expr: 'worried', L: 'cheek', R: 'belly', look: 0.4 }, [118.75, 0, 2.3], DEEP, { s: 0.98 }); break;
+    case 'burst': C('nyosLead', { expr: 'shock', L: 'cheek', R: 'cheek', look: 0.3, blink: 0 }, [118.55, 0, 2.4], DEEP, { s: 1.0 }); break;
     case 'flow': case 'km': case 'monoun': break; // aerial: gas + lampu yang bicara
     case 'pipes': // masa kini: elder + lead di viewpoint rim
-      C('nyosElder', { expr: 'neutral', L: 'belly', R: 'point', look: -0.35 }, [121.7, 0, 2.3], DAY);
-      C('nyosLead', { expr: 'smile', L: 'belly', R: 'belly', look: -0.3 }, [118.6, 0, 2.5], DAY);
+      C('nyosElder', { expr: 'neutral', L: 'belly', R: 'point', look: -0.35 }, [120.4, 0, 2.6], DAY, { s: 1.0 });
+      C('nyosLead', { expr: 'smile', L: 'belly', R: 'belly', look: 0.3 }, [118.7, 0, 3.0], DAY, { s: 1.05 });
       break;
     case 'relight': // lead menyalakan lagi lampu jangkar, api stabil
       C('nyosLead', { expr: 'smile', L: 'belly', R: 'belly', look: 0.35, blink: 0 }, [118.5, 0, 1.9], LAMP);
-      C('nyosElder', { expr: 'smile', L: 'belly', R: 'belly', look: -0.35 }, [121.9, 0, 1.4], DUSK, { s: 1.02 });
+      C('nyosElder', { expr: 'smile', L: 'belly', R: 'belly', look: -0.35 }, [120.35, 0, 1.2], DUSK, { s: 1.02 });
       break;
     case 'lakes':
       C('nyosLead', { expr: 'neutral', L: 'belly', R: 'belly', look: -0.3 }, [118.2, 0, 3.2], DUSK, { s: 0.95 });
       C('nyosElder', { expr: 'neutral', L: 'belly', R: 'hang', look: -0.3 }, [121.8, 0, 3.0], DUSK, { s: 0.98 });
       break;
     case 'cups': // teaser besok: lead menunjuk cangkir, elder menonton
-      C('nyosLead', { expr: 'smile', L: 'hang', R: 'point', look: 0.3 }, [117.3, 0, 2.6], DAY, { s: 1.02 });
-      C('nyosElder', { expr: 'neutral', L: 'cross', R: 'cross', look: -0.3 }, [122.7, 0, 2.6], DAY, { s: 1.04 });
+      C('nyosLead', { expr: 'smile', L: 'hang', R: 'point', look: 0.3 }, [117.9, 0, 2.2], DAY, { s: 0.98 });
+      C('nyosElder', { expr: 'neutral', L: 'cross', R: 'cross', look: -0.3 }, [122.1, 0, 2.2], DAY, { s: 1.0 });
       break;
   }
   return out;
@@ -186,7 +198,7 @@ const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1]
 const pill = (g, text, x, y, font, fg = '#ffffff', bg = 'rgba(16,24,36,0.88)') => {
   g.font = font;
   const tw = g.measureText(text).width; // kecilkan font bila label kepanjangan kartu
-  if (tw > 500) g.font = font.replace(/(\d+)px/, (m, n) => Math.floor(n * 500 / tw) + 'px');
+  if (tw > 540) g.font = font.replace(/(\d+)px/, (m, n) => Math.floor(n * 540 / tw) + 'px');
   const w = g.measureText(text).width + 56;
   g.fillStyle = bg; g.beginPath(); g.roundRect(x - w / 2, y - 44, w, 88, 24); g.fill();
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + 4);
@@ -236,16 +248,20 @@ const drawStars = (phase, seed) => (p) => { const g = p.g; g.save();
     g.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(phase * 6.28 + i));
     g.fillStyle = '#ffd76a'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
   g.restore(); };
-const drawLabel = (text) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
-  pill(g, text, 0, 0, '900 62px Arial'); g.restore(); };
+const drawLabel = (text, font = '900 72px Arial') => (p) => { const g = p.g; g.save(); g.translate(300, 500);
+  pill(g, text, 0, 0, font); g.restore(); };
+// label dua baris: teks panjang tidak menyusut jadi tak terbaca (pill 1 baris)
+const drawLabel2 = (a, b) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
+  pill(g, a, 0, -54, '900 66px Arial', '#ffe9b8'); pill(g, b, 0, 54, '900 66px Arial');
+  g.restore(); };
 const drawChips = (hot) => (p) => { const g = p.g; g.save(); g.translate(300, 430);
-  ['FIRE', 'POISON', 'GAS'].forEach((t, i) => { const x = (i - 1) * 196;
+  ['FIRE', 'POISON', 'GAS'].forEach((t, i) => { const x = (i - 1) * 200;
     g.fillStyle = i === hot ? '#f2c230' : 'rgba(16,24,36,0.9)';
     g.strokeStyle = '#f2c230'; g.lineWidth = 6;
-    g.beginPath(); g.roundRect(x - 88, -52, 176, 104, 26); g.fill(); g.stroke();
-    g.fillStyle = i === hot ? '#2a2014' : '#ffffff'; g.font = '900 46px Arial';
+    g.beginPath(); g.roundRect(x - 95, -54, 190, 108, 26); g.fill(); g.stroke();
+    g.fillStyle = i === hot ? '#2a2014' : '#ffffff'; g.font = '900 44px Arial';
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, 4); });
-  pill(g, 'Guess one word', 0, 130, '900 48px Arial', '#ffe9b8');
+  pill(g, 'Guess one word', 0, 140, '900 50px Arial', '#ffe9b8');
   g.restore(); };
 // gelembung bawah air naik tersebar
 const drawBubbles = (phase, seed, dense = 1) => (p) => { const g = p.g; g.save();
@@ -294,16 +310,16 @@ const drawSection = (mode, phase, prog) => (p) => { const g = p.g; g.save(); g.t
   g.strokeStyle = 'rgba(200,232,248,0.9)'; g.lineWidth = 5; // garis permukaan
   g.beginPath(); g.moveTo(-212, -330); g.lineTo(212, -330); g.stroke();
   if (mode === 'magma') { pill(g, 'CO2 from magma', 0, 318, '900 50px Arial', '#ffd9a8');
-    pill(g, String(1900 + Math.floor(prog * 86)), 0, -452, '900 64px Arial', '#ffe9b8'); }
+    pill(g, String(1900 + Math.floor(prog * 86)), 0, -322, '900 64px Arial', '#ffe9b8'); }
   if (mode === 'rise') { // tiga hipotesis memudar, tidak ada yang dinyatakan sebab
     const a = Math.max(0.12, 1 - prog * 0.85); g.globalAlpha = a;
     const icons = [['ROCK', -170], ['RAIN', 0], ['TREMOR', 170]];
     for (const [t, x] of icons) { g.fillStyle = 'rgba(16,24,36,0.9)'; g.strokeStyle = '#b8cfe0'; g.lineWidth = 5;
-      g.beginPath(); g.roundRect(x - 78, -486, 156, 84, 20); g.fill(); g.stroke();
-      g.fillStyle = '#ffffff'; g.font = '900 38px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(t, x, -442); }
-    g.globalAlpha = 1; pill(g, 'Why? No one knows for sure', 0, 452, '900 46px Arial', '#ffe9b8'); }
-  if (mode === 'burst') pill(g, 'LIMNIC ERUPTION', 0, 452, '900 58px Arial', '#ffe9b8');
+      g.beginPath(); g.roundRect(x - 75, -356, 150, 74, 20); g.fill(); g.stroke();
+      g.fillStyle = '#ffffff'; g.font = '900 36px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(t, x, -317); }
+    g.globalAlpha = 1; pill(g, 'Why? No one knows for sure', 0, 430, '900 46px Arial', '#ffe9b8'); }
+  if (mode === 'burst') pill(g, 'LIMNIC ERUPTION', 0, 430, '900 58px Arial', '#ffe9b8');
   g.restore(); };
 // botol soda tersegel + panah tekanan 200 m air
 const drawSoda = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
@@ -329,21 +345,27 @@ const drawSoda = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 5
   for (let i = 0; i < 4; i++) { const y = -240 + i * 160;
     g.beginPath(); g.moveTo(226, y); g.lineTo(128, y); g.stroke();
     g.beginPath(); g.moveTo(128, y); g.lineTo(158, y - 24); g.moveTo(128, y); g.lineTo(158, y + 24); g.stroke(); }
-  pill(g, '200 m of water', 0, 452, '900 56px Arial', '#ffe9b8');
-  pill(g, 'sealed', -128, -452, '900 50px Arial');
+  pill(g, '200 m of water', 0, 430, '900 56px Arial', '#ffe9b8');
+  pill(g, 'sealed', -128, -430, '900 50px Arial');
   g.restore(); };
-// lapisan gas pucat tembus pandang: elips rendah menyebar selebar kartu
+// lapisan gas pucat: pita rendah kontinu di dasar kartu + elips pekat,
+// supaya terbaca lapisan mengalir di lantai lembah, bukan salju di atap.
 const drawGas = (phase, seed) => (p) => { const g = p.g; g.save();
-  for (let i = 0; i < 22; i++) { const x = ((i * 149 + seed * 211 + phase * 90) % 640) - 20;
-    const y = 700 + ((i * 97 + seed * 67) % 230);
-    const rx = 95 + (i % 4) * 42, ry = 26 + (i % 3) * 11;
+  const band = g.createLinearGradient(0, 780, 0, 990);
+  band.addColorStop(0, 'rgba(223,234,242,0)');
+  band.addColorStop(0.45, 'rgba(223,234,242,0.34)');
+  band.addColorStop(1, 'rgba(223,234,242,0.16)');
+  g.fillStyle = band; g.fillRect(0, 780, 600, 210);
+  for (let i = 0; i < 26; i++) { const x = ((i * 149 + seed * 211 + phase * 140) % 680) - 40;
+    const y = 745 + ((i * 97 + seed * 67) % 205);
+    const rx = 130 + (i % 4) * 45, ry = 30 + (i % 3) * 12;
     const gr = g.createRadialGradient(x, y, 4, x, y, rx);
-    gr.addColorStop(0, 'rgba(226,236,244,0.34)'); gr.addColorStop(1, 'rgba(226,236,244,0)');
+    gr.addColorStop(0, 'rgba(230,240,248,0.52)'); gr.addColorStop(1, 'rgba(230,240,248,0)');
     g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y);
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, rx, 0, 7); g.fill(); g.restore(); }
   g.restore(); };
 const drawCounter = (text) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
-  pill(g, text, 0, 0, '900 84px Arial', '#ffe9b8'); g.restore(); };
+  pill(g, text, 0, 0, '900 96px Arial', '#ffe9b8'); g.restore(); };
 // inset Monoun: danau kawah kedua + satu lampu padam
 const drawMonoun = (prog) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
   g.fillStyle = 'rgba(10,26,42,0.94)'; g.strokeStyle = '#7fc4e8'; g.lineWidth = 7;
@@ -361,91 +383,124 @@ const drawMonoun = (prog) => (p) => { const g = p.g; g.save(); g.translate(300, 
   pill(g, '1984 · 37 people', 0, 262, '900 54px Arial', '#ffe9b8');
   g.restore(); };
 const drawGlint = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
-  const r = 60 + Math.sin(phase * 6.28) * 22;
+  const r = 86 + Math.sin(phase * 6.28) * 26;
   g.fillStyle = '#ffd76a'; g.strokeStyle = '#8a6410'; g.lineWidth = 6;
-  g.beginPath(); g.ellipse(0, 60, 62, 20, 0, 0, 7); g.fill(); g.stroke(); // koin emas
+  g.beginPath(); g.ellipse(0, 60, 80, 27, 0, 0, 7); g.fill(); g.stroke(); // koin emas
   g.strokeStyle = '#fff3c8'; g.lineWidth = 10; g.lineCap = 'round';
   for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + phase * 1.6;
     g.beginPath(); g.moveTo(Math.cos(a) * r * 0.35, 40 + Math.sin(a) * r * 0.35);
     g.lineTo(Math.cos(a) * r, 40 + Math.sin(a) * r); g.stroke(); }
   g.restore(); };
+// semburan fountain pipa: tetesan parabola dua sisi + kolom jet + kabut dasar.
+// Dasar semburan di kanvas y=660, puncak y=180, jatuh x=300+-235.
+const drawSpray = (phase, seed) => (p) => { const g = p.g; g.save();
+  const jet = g.createLinearGradient(0, 220, 0, 660);
+  jet.addColorStop(0, 'rgba(232,244,250,0.12)'); jet.addColorStop(1, 'rgba(232,244,250,0.55)');
+  g.fillStyle = jet; g.fillRect(281, 220, 38, 440);
+  g.fillStyle = 'rgba(232,244,250,0.32)';
+  g.beginPath(); g.ellipse(300, 668, 165, 36, 0, 0, 7); g.fill();
+  for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1;
+    const t = (i * 0.371 + phase * 1.35 + seed * 0.23) % 1;
+    const x = 300 + side * 235 * t + Math.sin(i * 7.3) * 13;
+    const y = 660 - 1920 * t + 1920 * t * t + Math.cos(i * 5.1) * 11;
+    g.globalAlpha = 0.45 + 0.5 * (1 - t);
+    g.fillStyle = '#eef7fc'; g.beginPath();
+    g.arc(x, y, 4.5 + (i % 4) * 2.2, 0, 7); g.fill(); }
+  g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [], g = S.grp;
   const phase = q((f % 24) / 24, 2), slow = q((f % 72) / 72, 2);
-  const prog = (f - S.a) / Math.max(1, S.b - S.a);
   const stars = (alpha = 0.85) => { for (let i = 0; i < 3; i++)
     out.push(FX('stars' + i + slow, drawStars(slow, i + 2), [113.5 + i * 6.5, 3.4, -15], 2.7, { alpha, order: 4 })); };
-  const gasSpread = (zBase = -3.5) => { for (let i = 0; i < 5; i++)
-    out.push(FX('gas' + i + phase, drawGas(phase, i + 3), [113.8 + i * 3.1, 0, zBase + (i % 2) * 2.4 - (i === 2 ? 1.6 : 0)], 1.7, { alpha: 0.95, order: 7 })); };
+  // gas mengalir dari danau menuruni DUA cabang lembah (kiri Nyos/Kam,
+  // kanan Cha/Subum): kartu rendah di lantai, maju ke kamera + muncul
+  // berurutan mengikuti progres grp.
+  const gasSpread = (prog) => {
+    const pts = [[120, -9.5], [120, -6.5], [116.8, -6], [123.2, -6],
+      [115, -3.8], [125, -3.8], [113.8, -1.2], [126.2, -1.2]];
+    pts.forEach(([x, z], i) => {
+      const a = Math.min(1, Math.max(0, prog * 1.3 - i * 0.07));
+      if (a <= 0.02) return;
+      out.push(FX('gas' + i + phase, drawGas(phase, i + 3),
+        [x, -0.1, z + prog * 1.6], 2.3, { alpha: 0.35 + 0.62 * a, order: 7 })); }); };
   switch (g) {
-    case 'lamp': { // frame 0 tengah aksi: api goyah, padam di akhir grp
-      const p = (f - 0) / 120, flame = q(Math.max(0, 1 - p * 1.15) * (0.72 + 0.28 * Math.sin(f * 0.9)), 2);
-      out.push(FX('lampA' + flame, drawLamp(flame, 0.75), [119.9, 0.15, 3.3], 1.05, { alpha: 0.99, order: 8 }));
-      out.push(FX('staff', (p) => { const g = p.g; g.save(); g.strokeStyle = '#6a4a2c'; g.lineWidth = 17; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(330, 180); g.lineTo(268, 950); g.stroke();
-        g.strokeStyle = '#8a6238'; g.lineWidth = 7;
-        g.beginPath(); g.moveTo(324, 200); g.lineTo(272, 920); g.stroke(); g.restore(); },
-        [125.9, 1.0, 0.7], 0.92, { alpha: 0.98, order: 7 })); // tongkat penggembala
-      stars(0.7); break; }
+    case 'lamp': { // frame 0 tengah aksi: lampu BESAR foreground kanan-bawah,
+      // api goyah lalu padam menjelang akhir grp; lead di sebelahnya
+      const p = grpProg(f, g);
+      const flame = q(Math.max(0, 1 - p * 1.12) * (0.7 + 0.3 * Math.sin(f * 0.9)), 2);
+      out.push(FX('lampA' + flame, drawLamp(flame, 0.75), [119.15, 0.05, 3.15], 1.5, { alpha: 0.99, order: 8 }));
+      stars(0.6); break; }
     case 'oil': // makro reservoir: minyak jelas masih ada
-      out.push(FX('lampOil' + slow, drawLamp(0, 0.78), [120.1, 0.1, 3.2], 1.25, { alpha: 0.99, order: 8 }));
+      out.push(FX('lampOil', drawLamp(0, 0.78), [119.15, 0.05, 3.15], 1.5, { alpha: 0.99, order: 8 }));
       stars(0.6); break;
-    case 'nothing': stars(0.9); break;
+    case 'nothing': stars(0.9);
+      if (S.id === 'nothing2') // tongkat penggembala di lereng ternak
+        out.push(FX('staff', (p) => { const g = p.g; g.save(); g.strokeStyle = '#6a4a2c'; g.lineWidth = 17; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(330, 180); g.lineTo(268, 950); g.stroke();
+          g.strokeStyle = '#8a6238'; g.lineWidth = 7;
+          g.beginPath(); g.moveTo(324, 200); g.lineTo(272, 920); g.stroke(); g.restore(); },
+          [128.15, 1.15, 2.05], 1.05, { alpha: 0.98, order: 7 }));
+      break;
     case 'dawn': // lampu-lampu padam berderet di halaman kosong
       for (let i = 0; i < 4; i++)
-        out.push(FX('dawnLamp' + i, drawLamp(0, 0.75), [115.6 + i * 2.9, 0, 0.6 - (i % 2) * 1.8], 0.62, { alpha: 0.96, order: 7 }));
+        out.push(FX('dawnLamp' + i, drawLamp(0, 0.75), [116.8 + i * 2.0, 0, 0.4 - (i % 2) * 1.6], 0.82, { alpha: 0.96, order: 7 }));
       break;
     case 'names': { stars(0.8);
-      const names = [['Nyos', 114.8, -3.4], ['Kam', 117.2, -6.6], ['Cha', 122.8, -6.6], ['Subum', 125.4, -3.4]];
-      const p = (f - 450) / 120;
-      names.forEach(([t, x, z], i) => { if (p * 4.4 > i)
-        out.push(FX('name' + t, drawLabel(t), [x, 2.9, z], 0.95, { alpha: 0.98, order: 8 })); });
+      const names = [['Nyos', 116.5, -2.6], ['Kam', 118.3, -5.6], ['Cha', 121.7, -5.6], ['Subum', 123.5, -2.6]];
+      const p = grpProg(f, g);
+      names.forEach(([t, x, z], i) => { if (p * 4.6 > i)
+        out.push(FX('name' + t, drawLabel(t), [x, 3.3, z], 1.6, { alpha: 0.98, order: 8 })); });
       break; }
-    case 'guess': { stars(0.7);
-      const hot = Math.floor((f - 570) / 40) % 3;
-      out.push(FX('chips' + hot, drawChips(hot), [120, 2.55, -0.6], 1.5, { alpha: 0.99, order: 8 }));
-      out.push(FX('lampGuess', drawLamp(0, 0.75), [118.9, 0.1, 2.9], 0.8, { alpha: 0.99, order: 8 }));
+    case 'guess': { stars(0.7); // chips di dalam frame atas-tengah, lead kiri, lampu padam kanan
+      const hot = Math.floor(grpProg(f, g) * 3) % 3;
+      out.push(FX('chips' + hot, drawChips(hot), [120, 1.55, 0.4], 1.35, { alpha: 0.99, order: 8 }));
+      out.push(FX('lampGuess', drawLamp(0, 0.75), [120.6, 0.05, 2.6], 0.85, { alpha: 0.99, order: 8 }));
       break; }
     case 'deep': // menyelam: kartu biru dalam + gelembung menutupi danau
-      out.push(FX('bub' + phase, drawBubbles(phase, 5, 1), [120, 0.4, -4.5], 2.5, { alpha: 0.92, order: 7 }));
+      out.push(FX('bub' + phase, drawBubbles(phase, 5, 1), [120, 0.3, -4.5], 2.6, { alpha: 0.92, order: 7 }));
       break;
-    case 'magma': { const p = (f - 780) / 150;
-      out.push(FX('secMagma' + phase + Math.floor(p * 20), drawSection('magma', phase, q(p, 2)), [120.4, 0.55, -2.2], 1.95, { alpha: 0.99, order: 7 }));
+    case 'magma': { const p = grpProg(f, g);
+      out.push(FX('secMagma' + phase + Math.floor(p * 20), drawSection('magma', phase, q(p, 2)), [120.7, 0.5, -2.2], 1.95, { alpha: 0.99, order: 7 }));
       break; }
     case 'soda':
-      out.push(FX('soda' + phase, drawSoda(phase), [119.8, 0.55, -2.2], 1.95, { alpha: 0.99, order: 7 }));
+      out.push(FX('soda' + phase, drawSoda(phase), [119.3, 0.5, -2.2], 1.95, { alpha: 0.99, order: 7 }));
       break;
-    case 'rise': { const p = (f - 1080) / 150;
-      out.push(FX('secRise' + phase + Math.floor(p * 12), drawSection('rise', phase, q(p, 2)), [120.4, 0.55, -2.2], 1.95, { alpha: 0.99, order: 7 }));
+    case 'rise': { const p = grpProg(f, g);
+      out.push(FX('secRise' + phase + Math.floor(p * 12), drawSection('rise', phase, q(p, 2)), [120.7, 0.5, -2.2], 1.95, { alpha: 0.99, order: 7 }));
       break; }
     case 'burst':
-      out.push(FX('secBurst' + phase, drawSection('burst', phase, 1), [120, 0.55, -3.2], 2.05, { alpha: 0.99, order: 7 }));
+      out.push(FX('secBurst' + phase, drawSection('burst', phase, 1), [120.6, 0.5, -2.6], 2.0, { alpha: 0.99, order: 7 }));
       out.push(FX('bubB' + phase, drawBubbles(phase, 9, 1.4), [120, 0.4, -6.5], 2.3, { alpha: 0.55, order: 6 }));
       break;
-    case 'flow': stars(0.75); gasSpread(-4.2);
-      out.push(FX('gasLabel', drawLabel('invisible gas, shown here'), [120, 3.6, -5.5], 1.35, { alpha: 0.97, order: 8 }));
-      break;
-    case 'km': { stars(0.75); gasSpread(-3.2);
-      const km = Math.min(23, Math.floor(((f - 1530) / 150) * 24));
-      out.push(FX('km' + km, drawCounter(km + ' km'), [120, 4.1, -6], 1.25, { alpha: 0.98, order: 8 }));
+    case 'flow': { stars(0.75); const p = grpProg(f, g); gasSpread(p);
+      if (p > 0.04 && p < 0.62) // label besar sekali di awal aliran
+        out.push(FX('gasLabel', drawLabel2('invisible gas', 'shown here'), [120, 2.4, 2.2], 1.55, { alpha: 0.98, order: 8 }));
+      break; }
+    case 'km': { stars(0.75); const p = grpProg(f, g); gasSpread(p);
+      const km = Math.min(23, Math.floor(p * 24));
+      out.push(FX('km' + km, drawCounter(km + ' km'), [119.2, 1.2, 1.5], 1.9, { alpha: 0.98, order: 8 }));
       break; }
     case 'monoun': { stars(0.7);
-      const p = (f - 1680) / 150;
-      out.push(FX('monoun' + Math.floor(p * 10), drawMonoun(q(p, 2)), [120, 1.1, -3.4], 1.9, { alpha: 0.99, order: 7 }));
+      const p = grpProg(f, g);
+      out.push(FX('monoun' + Math.floor(p * 10), drawMonoun(q(p, 2)), [120, 0.9, -3.4], 2.0, { alpha: 0.99, order: 7 }));
       break; }
-    case 'pipes': { const yr = f < 1890 ? 2001 : f < 1950 ? 2011 : 2019;
-      out.push(FX('yr' + yr, drawCounter(String(yr)), [120, 4.6, -9], 1.15, { alpha: 0.98, order: 8 }));
+    case 'pipes': { const p = grpProg(f, g);
+      // semburan fountain di ketiga ujung pipa dunia (116.8/120.4/123.8)
+      [[116.8, 1.8, -15.2], [120.4, 2.4, -16.4], [123.8, 2.0, -15.0]].forEach((pos, i) =>
+        out.push(FX('spray' + i + phase, drawSpray(phase, i + 1), pos, 1.7, { alpha: 0.96, order: 7 })));
+      const yr = p < 1 / 3 ? 2001 : p < 2 / 3 ? 2011 : 2019;
+      out.push(FX('yr' + yr, drawCounter(String(yr)), [118.8, 1.6, 0.2], 1.7, { alpha: 0.98, order: 8 }));
       break; }
-    case 'relight': { const p = (f - 2010) / 120;
+    case 'relight': { const p = grpProg(f, g);
       const flame = q(Math.min(1, 0.25 + p * 1.1) * (0.94 + 0.06 * Math.sin(f * 0.5)), 2);
-      out.push(FX('lampRelight' + flame, drawLamp(flame, 0.75, p < 0.45 ? 1 : 0), [119.9, 0.15, 3.3], 1.05, { alpha: 0.99, order: 8 }));
+      out.push(FX('lampRelight' + flame, drawLamp(flame, 0.75, p < 0.4 ? 1 : 0), [119.15, 0.05, 3.15], 1.5, { alpha: 0.99, order: 8 }));
       break; }
     case 'lakes': // lampu kecil foreground, danau tenang + danau tetangga di dunia
-      out.push(FX('lampLake' + slow, drawLamp(q(0.92 + 0.08 * Math.sin(f * 0.4), 2), 0.75), [116.9, 0.1, 4.6], 0.72, { alpha: 0.99, order: 8 }));
+      out.push(FX('lampLake' + slow, drawLamp(q(0.92 + 0.08 * Math.sin(f * 0.4), 2), 0.75), [117.6, 0.05, 4.4], 0.85, { alpha: 0.99, order: 8 }));
       break;
     case 'cups': // 7 cangkir dunia meluncur + kilau koin + label janji besok
-      out.push(FX('glint' + phase, drawGlint(phase), [120.6, 0.75, 3.9], 0.62, { alpha: 0.99, order: 8 }));
-      out.push(FX('cupsLabel', drawLabel('7 cups · 1 coin'), [120, 3.15, 0.8], 1.2, { alpha: 0.98, order: 8 }));
+      out.push(FX('glint' + phase, drawGlint(phase), [120.6, -0.04, 4.3], 1.0, { alpha: 0.99, order: 8 }));
+      out.push(FX('cupsLabel', drawLabel2('7 cups', '1 coin'), [120, 2.5, 1.0], 1.45, { alpha: 0.98, order: 8 }));
       break;
   }
   return out;
