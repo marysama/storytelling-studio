@@ -5,7 +5,7 @@
   "start_frame": 6,
   "text": "August 21st, 1986. Lake Nyos, Cameroon. The oil lamps went out.",
   "who": "narrator",
-  "instruct": "请用低沉、庄重、缓慢的语气说一句话，带着克制的悲伤，不要夸张。"
+  "instruct": "请用低沉、庄重的语气说一句话，带着克制的悲伤，不要夸张，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l02",
@@ -13,7 +13,7 @@
   "start_frame": 120,
   "text": "But their oil was still inside.",
   "who": "narrator",
-  "instruct": "请用克制而惊奇的语气说一句话，语速放慢，带着淡淡的疑惑。"
+  "instruct": "请用克制而惊奇的语气说一句话，带着淡淡的疑惑，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l03",
@@ -21,7 +21,7 @@
   "start_frame": 210,
   "text": "No fire. No lava. Nothing to see.",
   "who": "narrator",
-  "instruct": "请用平静、客观、陈述事实的语气说一句话，短句之间稍作停顿。"
+  "instruct": "请用平静、客观、陈述事实的语气说一句话，短句之间稍作停顿，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l04",
@@ -29,7 +29,7 @@
   "start_frame": 300,
   "text": "By morning, 1,746 people and thousands of cattle were gone.",
   "who": "narrator",
-  "instruct": "请用缓慢、克制、悲伤的语气说一句话，数字要说得清楚，不要戏剧化。"
+  "instruct": "请用克制、悲伤的语气说一句话，数字要说得清楚，不要戏剧化，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l05",
@@ -37,7 +37,7 @@
   "start_frame": 450,
   "text": "In Nyos, Kam, Cha, and Subum, the valleys had fallen silent.",
   "who": "narrator",
-  "instruct": "请用庄重、缓慢、均匀的语气说一句话，像轻声念出名字一样。"
+  "instruct": "请用庄重、均匀的语气说一句话，像轻声念出名字一样，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l06",
@@ -45,7 +45,7 @@
   "start_frame": 570,
   "text": "Guess now: fire, poison, or invisible gas? Comment one word.",
   "who": "narrator",
-  "instruct": "请用温和、好奇、邀请的语气说一句话，不要像游戏节目主持人。"
+  "instruct": "请用温和、好奇、邀请的语气说一句话，不要像游戏节目主持人，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l07",
@@ -53,7 +53,7 @@
   "start_frame": 690,
   "text": "The answer was hiding deep under the lake.",
   "who": "narrator",
-  "instruct": "请用低声、安静、略带神秘感的语气说一句话。"
+  "instruct": "请用低声、安静、略带神秘感的语气说一句话，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l08",
@@ -61,7 +61,7 @@
   "start_frame": 780,
   "text": "For years, carbon dioxide from magma dissolved in its cold, deep water.",
   "who": "narrator",
-  "instruct": "请用平静、清晰、讲解的语气说一句话。"
+  "instruct": "请用平静、清晰、讲解的语气说一句话，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l09",
@@ -69,7 +69,7 @@
   "start_frame": 930,
   "text": "Like gas in a sealed soda bottle, pressure kept it invisible.",
   "who": "narrator",
-  "instruct": "请用清晰、耐心的讲解语气说一句话，语速平稳。"
+  "instruct": "请用清晰、耐心的讲解语气说一句话，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l10",
@@ -77,7 +77,7 @@
   "start_frame": 1080,
   "text": "That night, the deep water rose. No one knows for sure why.",
   "who": "narrator",
-  "instruct": "请用诚实、不确定的语气说一句话，强调没有人确切知道，语速放慢。"
+  "instruct": "请用诚实、不确定的语气说一句话，强调没有人确切知道，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l11",
@@ -85,7 +85,7 @@
   "start_frame": 1230,
   "text": "As pressure fell, the gas burst out at once: a limnic eruption.",
   "who": "narrator",
-  "instruct": "请用克制但有力量的语气说一句话，不要喊叫，最后的术语要说得准确。"
+  "instruct": "请用克制但有力量的语气说一句话，不要喊叫，最后的术语要说得准确，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l12",
@@ -93,7 +93,7 @@
   "start_frame": 1380,
   "text": "Carbon dioxide is heavier than air, so it flowed downhill, hugging the ground.",
   "who": "narrator",
-  "instruct": "请用平稳、描述性的语气说一句话，语速均匀。"
+  "instruct": "请用平稳、描述性的语气说一句话，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l13",
@@ -101,7 +101,7 @@
   "start_frame": 1530,
   "text": "For twenty-three kilometres, it pushed the breathable air away.",
   "who": "narrator",
-  "instruct": "请用庄重、缓慢、有分寸的语气说一句话，带着克制的悲伤。"
+  "instruct": "请用庄重、有分寸的语气说一句话，带着克制的悲伤，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l14",
@@ -109,7 +109,7 @@
   "start_frame": 1680,
   "text": "Two years earlier, Lake Monoun had done the same, killing thirty-seven.",
   "who": "narrator",
-  "instruct": "请用沉稳、克制、悲伤的语气说一句话，不要煽情。"
+  "instruct": "请用沉稳、克制、悲伤的语气说一句话，不要煽情，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l15",
@@ -117,7 +117,7 @@
   "start_frame": 1830,
   "text": "Since 2001, pipes have released it slowly; by 2019, one could keep it safe.",
   "who": "narrator",
-  "instruct": "请用安静、如释重负、带着希望的语气说一句话。"
+  "instruct": "请用安静、如释重负、带着希望的语气说一句话，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l16",
@@ -125,7 +125,7 @@
   "start_frame": 2010,
   "text": "So it was not fire. The lake had been holding its breath.",
   "who": "narrator",
-  "instruct": "请用温暖、安定、释然的语气说一句话。"
+  "instruct": "请用温暖、安定、释然的语气说一句话，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l17",
@@ -133,7 +133,7 @@
   "start_frame": 2130,
   "text": "What other quiet lakes are still holding theirs?",
   "who": "narrator",
-  "instruct": "请用轻声、好奇、若有所思的语气说一句话，结尾稍作停顿。"
+  "instruct": "请用轻声、好奇、若有所思的语气说一句话，结尾稍作停顿，语速正常偏快，不要拖长停顿。"
  },
  {
   "id": "l18",
@@ -141,6 +141,6 @@
   "start_frame": 2250,
   "text": "Tomorrow: seven cups, one coin, shuffling faster than your eyes.",
   "who": "narrator",
-  "instruct": "请用明亮、轻快、略带俏皮的语气说一句话。"
+  "instruct": "请用明亮、轻快、略带俏皮的语气说一句话，语速正常偏快，不要拖长停顿。"
  }
 ]
