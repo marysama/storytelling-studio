@@ -3,6 +3,11 @@ name: Voice emotion pack (CosyVoice3 + Chatterbox, 9 emosi)
 # Script: scripts/voice_emotion_pack.py — ref voice-ab-emotion/ref-father.wav
 on:
   workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "voice-emotion-pack"
 concurrency:
   group: voice-emotion-pack
   cancel-in-progress: false
