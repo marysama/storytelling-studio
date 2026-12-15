@@ -36,7 +36,7 @@ LINES = [
      {"emotions.scared": 3, "emotions.happy": 3, "mood.arousal": 7,
       "delivery.pitch": 4, "delivery.tempo": 1.5}),
     ("08-whisper", "Listen to me. He's listening. Don't say a word.",
-     {"delivery.whisper": 6, "delivery.loud": -3, "mood.arousal": 2}),
+     {"delivery.whisper": 4}),
     ("09-shout", "Stop! Don't you dare walk away from me again!",
      {"emotions.angry": 7, "delivery.loud": 8, "delivery.pitch": 4,
       "mood.arousal": 7}),
@@ -59,7 +59,17 @@ for i, (slug, text, controls) in enumerate(LINES):
     r = subprocess.run(cmd, capture_output=True, text=True)
     gen = time.time() - t
     print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
-    if r.returncode != 0 or not os.path.exists(out_wav):
+    if r.returncode != 0 or not os.path.exists(out_wav) or os.path.getsize(out_wav) < 10000:
+        # take kosong/silent dikenal di model ini: ulangi sekali seed lain
+        print("RETRY seed 7", slug, flush=True)
+        cmd2 = [c if c != "1234" else "7" for c in cmd]
+        if i == 0:
+            cmd2 += ["--speaker-embedding", EMB]
+        t = time.time()
+        r = subprocess.run(cmd2, capture_output=True, text=True)
+        gen = time.time() - t
+        print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
+    if r.returncode != 0 or not os.path.exists(out_wav) or os.path.getsize(out_wav) < 10000:
         raise SystemExit(f"gagal {slug} rc={r.returncode}")
     dur = None
     try:
