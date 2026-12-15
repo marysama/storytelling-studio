@@ -380,6 +380,13 @@ export const CHARL = {
   villagerA:  { skin:'#cd8e62', skinSh:'#b2744c', hair:'#1d120c', style:'cap', cap:'#2456a8', shirt:'#e84a3a', pants:'#2e3a4a', boots:'#33302c' },
   villagerB:  { skin:'#eeb78c', skinSh:'#d69a6e', hair:'#241610', style:'girl', shirt:'#f28c28', pants:'#2a9d8f', boots:'#5a3b2a' },
   villagerC:  { skin:'#c48458', skinSh:'#a86a42', hair:'#160e08', style:'cap', cap:'#e8e3d8', shirt:'#f4f0e6', pants:'#6b4a2f', boots:'#33302c' },
+  // Lake Nyos (16 Des 2026): cast Kamerun BARU, bukan Yoro/kuis. Kulit cokelat
+  // dalam jelas beda dari yoroGirl #eeb78c; siluet cornrows/toghu/crop.
+  nyosLead:     { skin:'#6e4026', skinSh:'#59331e', hair:'#171008', style:'cornrows', headTie:'#26356e', shirt:'#146b6e', pants:'#26356e', skirt:true, pattern:'wax', patternCol:'#f2c230', patternCol2:'#7fd4c8', faceW:1.0, blush:'#a85a44', boots:'#3a2a1e' },
+  nyosElder:    { skin:'#5d3822', skinSh:'#4a2c1a', hair:'#8a8378', beard:'#7a7264', style:'toghu', cap:'#1c1a22', shirt:'#1c1a22', pants:'#242028', faceW:0.9, blush:'#8a4a3a', boots:'#2a211c' },
+  nyosHerder:   { skin:'#7a4a2c', skinSh:'#633c22', hair:'#14100c', style:'crop', shirt:'#b04a2e', pants:'#33302e', faceW:0.9, blush:'#a85a44', boots:'#4a3626' },
+  nyosVillagerA:{ skin:'#7f5233', skinSh:'#684228', hair:'#1a100a', style:'cornrows', headTie:'#b03a5e', shirt:'#7a3a8e', pants:'#b86a2e', skirt:true, pattern:'dots', patternCol:'#f6e3b8', patternCol2:'#e86a92', faceW:0.96, blush:'#b06a50', boots:'#3a2a1e' },
+  nyosVillagerB:{ skin:'#654026', skinSh:'#50321e', hair:'#120c08', style:'crop', shirt:'#2e7a4a', pants:'#5a4632', pattern:'stripes', patternCol:'#f2c230', patternCol2:'#f6e3b8', faceW:0.92, blush:'#96604a', boots:'#33302c' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
   return `rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`;};
@@ -406,11 +413,34 @@ export const charL=(p,key,opts={})=>{
     capsule([cx+sgn*step*0.55,hipY],[cx+sgn*step,ground-hgt*0.05],hgt*0.085,O.pants);
     rr(cx+sgn*step-hgt*0.05,ground-hgt*0.055,hgt*0.135,hgt*0.057,14,O.boots,INK,4);
   }
+  // rok lilit wax-print (Nyos lead/villager): trapesium di atas kaki + motif
+  if(O.skirt){ const sk=[[cx-bw*0.95,hipY-hgt*0.02],[cx+bw*0.95,hipY-hgt*0.02],[cx+bw*1.12,hipY+hgt*0.24],[cx-bw*1.12,hipY+hgt*0.24]];
+    poly(sk,O.pants,_shade(O.pants,0.55),6);
+    g.save(); g.beginPath(); sk.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.clip();
+    for(let ry=0;ry<3;ry++) for(let rx2=0;rx2<5;rx2++){ const px=cx-bw*0.8+rx2*bw*0.4+(ry%2)*bw*0.2, py=hipY+hgt*0.03+ry*hgt*0.075;
+      poly([[px,py-13],[px+15,py],[px,py+13],[px-15,py]],ry%2?O.patternCol2:O.patternCol); }
+    g.restore(); }
   // torso volume membulat + shading sisi kanan + highlight kiri
   const torso=[[cx-bw*0.82,shoY],[cx+bw*0.82,shoY],[cx+bw,hipY],[cx+bw*0.7,hipY+hgt*0.045],[cx-bw*0.7,hipY+hgt*0.045],[cx-bw,hipY]];
   poly(torso,O.shirt,_shade(O.shirt,0.55),6);
   poly([[cx+bw*0.34,shoY+6],[cx+bw*0.82,shoY],[cx+bw,hipY],[cx+bw*0.7,hipY+hgt*0.045],[cx+bw*0.3,hipY+hgt*0.04]],_shade(O.shirt,0.84));
   g.globalAlpha=0.35; ell(cx-bw*0.54,(shoY+hipY)/2,bw*0.24,(hipY-shoY)*0.42,_shade(O.shirt,1.12)); g.globalAlpha=1;
+  // motif wax-print di torso (clip ke bentuk torso): belah ketupat/titik/garis
+  if(O.pattern){ g.save(); g.beginPath(); torso.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.clip();
+    if(O.pattern==='stripes'){ for(let i=0;i<5;i++){ g.fillStyle=i%2?O.patternCol2:O.patternCol;
+      g.globalAlpha=0.85; g.fillRect(cx-bw,shoY+14+i*(hipY-shoY)/4.4,bw*2,13); } g.globalAlpha=1; }
+    else for(let ry=0;ry<4;ry++) for(let rx2=0;rx2<4;rx2++){
+      const px=cx-bw*0.66+rx2*bw*0.44+(ry%2)*bw*0.22, py=shoY+hgt*0.045+ry*hgt*0.072, col=(rx2+ry)%2?O.patternCol2:O.patternCol;
+      if(O.pattern==='dots'){ ell(px,py,13,13,col); ell(px,py,5,5,O.shirt); }
+      else { poly([[px,py-17],[px+19,py],[px,py+17],[px-19,py]],col); ell(px,py,5,5,O.shirt); } }
+    g.restore(); }
+  // toghu (elder Nyos): pita sulam kuning/merah/putih di kerah V + kelim + garis tengah
+  if(O.style==='toghu'){ const bands=['#f2c230','#c23a2a','#f6eedd'];
+    bands.forEach((col,i)=>{ g.strokeStyle=col; g.lineWidth=9-i*2; g.beginPath();
+      g.moveTo(cx-bw*0.52,shoY+8+i*11); g.lineTo(cx,shoY+hgt*0.11+i*11); g.lineTo(cx+bw*0.52,shoY+8+i*11); g.stroke();
+      g.beginPath(); g.moveTo(cx-bw*0.88,hipY-6-i*12); g.lineTo(cx+bw*0.88,hipY-6-i*12); g.stroke(); });
+    g.strokeStyle='#f2c230'; g.lineWidth=7; g.beginPath();
+    g.moveTo(cx,shoY+hgt*0.13); g.lineTo(cx,hipY-34); g.stroke(); }
   if(O.apron){ poly([[cx-bw*0.62,shoY+hgt*0.05],[cx+bw*0.62,shoY+hgt*0.05],[cx+bw*0.8,hipY+hgt*0.09],[cx-bw*0.8,hipY+hgt*0.09]],O.apron,'#beb098',5);
     poly([[cx+bw*0.3,shoY+hgt*0.05],[cx+bw*0.62,shoY+hgt*0.05],[cx+bw*0.8,hipY+hgt*0.09],[cx+bw*0.28,hipY+hgt*0.09]],'#eee6d4');
     rr(cx-bw*0.34,hipY-hgt*0.01,bw*0.68,hgt*0.075,12,'#f4ecd a'.replace(' ',''),'#beb098',4); }
@@ -431,6 +461,10 @@ export const charL=(p,key,opts={})=>{
   for(const [side,pose] of [[-1,L],[1,R]]){
     const [p0,p1,p2]=hand(side,pose);
     capsule(p0,p1,aw*1.25,O.shirt); capsule(p1,p2,aw,O.skin);
+    if(O.style==='toghu'){ // pita sulam manset dekat pergelangan
+      const mx=p1[0]+(p2[0]-p1[0])*0.55, my=p1[1]+(p2[1]-p1[1])*0.55;
+      ['#f2c230','#c23a2a','#f6eedd'].forEach((col,i)=>{ g.strokeStyle=col; g.lineWidth=8-i*2;
+        g.beginPath(); g.moveTo(mx-aw*0.55,my+i*9-8); g.lineTo(mx+aw*0.55,my+i*9-8); g.stroke(); }); }
     ell(p2[0],p2[1],aw*0.52,aw*0.52,O.skin,_shade(O.skin,0.7),3.5);
   }
   // leher + kepala besar
@@ -441,7 +475,10 @@ export const charL=(p,key,opts={})=>{
     rr(cx-r*1.08,headCy-r*0.2,r*0.36,r*1.7,r*0.18,hair); rr(cx+r*0.72,headCy-r*0.2,r*0.36,r*1.7,r*0.18,hair); }
   if(O.style==='bun'||O.style==='bunGrey'){ ell(cx,headCy-r*1.12,r*0.34,r*0.3,hair);
     ell(cx,headCy-r*0.26,r*0.98,r*0.76,hair); }
-  ell(cx,headCy,r*0.92,r*0.96,O.skin,INK,5);
+  if(O.style==='cornrows'){ ell(cx,headCy-r*0.3,r*1.0,r*0.8,hair);
+    ell(cx+r*0.82,headCy-r*0.72,r*0.3,r*0.34,hair); } // kepang terkumpul ke belakang
+  const faceW=O.faceW||0.92;
+  ell(cx,headCy,r*faceW,r*0.96,O.skin,INK,5);
   g.globalAlpha=0.28; ell(cx+r*0.6,headCy+r*0.1,r*0.3,r*0.62,O.skinSh); g.globalAlpha=1;
   if(O.style==='girl'){ poly([[cx-r*0.9,headCy-r*0.42],[cx-r*0.3,headCy-r*1.02],[cx+r*0.35,headCy-r*0.98],[cx+r*0.9,headCy-r*0.4],[cx+r*0.45,headCy-r*0.62],[cx,headCy-r*0.5],[cx-r*0.45,headCy-r*0.64]],hair);
     ell(cx+r*0.8,headCy-r*0.85,r*0.18,r*0.17,'#e85454'); }
@@ -457,7 +494,30 @@ export const charL=(p,key,opts={})=>{
     g.fillStyle=O.cap;g.fill();g.strokeStyle=INK;g.lineWidth=5;g.stroke();
     ell(cx+r*0.95,headCy-r*0.5,r*0.55,r*0.13,O.cap,INK,4); }
   if(O.style==='beard'){ g.beginPath();g.ellipse(cx,headCy+r*0.55,r*0.66,r*0.62,0,0,Math.PI);
-    g.fillStyle='#4a3828';g.fill(); }
+    g.fillStyle=O.beard||'#4a3828';g.fill(); }
+  if(O.style==='crop'){ g.beginPath();g.ellipse(cx,headCy-r*0.42,r*faceW*0.98,r*0.56,0,Math.PI*1.02,Math.PI*1.98);
+    g.strokeStyle=hair;g.lineWidth=r*0.3;g.stroke(); }
+  if(O.style==='cornrows'){ // baris kepang: busur-bosur dari dahi ke belakang
+    g.strokeStyle=_shade(hair,2.4); g.lineWidth=r*0.055;
+    for(let i=-3;i<=3;i++){ g.beginPath();
+      g.moveTo(cx+i*r*0.24,headCy-r*0.52+Math.abs(i)*r*0.05);
+      g.quadraticCurveTo(cx+i*r*0.3,headCy-r*1.02,cx+i*r*0.16+r*0.3,headCy-r*0.78); g.stroke(); }
+    // ikat kepala indigo: pita tebal melintang + simpul + ekor kain samping
+    g.beginPath();g.ellipse(cx,headCy-r*0.4,r*faceW*1.0,r*0.62,0,Math.PI*1.08,Math.PI*1.92);
+    g.strokeStyle=O.headTie||'#26356e';g.lineWidth=r*0.3;g.stroke();
+    g.beginPath();g.ellipse(cx,headCy-r*0.4,r*faceW*1.0,r*0.62,0,Math.PI*1.15,Math.PI*1.85);
+    g.strokeStyle='#f2c230';g.lineWidth=r*0.05;g.stroke();
+    ell(cx+r*0.88,headCy-r*0.66,r*0.2,r*0.17,O.headTie||'#26356e',INK,4);
+    rr(cx+r*0.8,headCy-r*0.55,r*0.26,r*0.85,r*0.12,O.headTie||'#26356e',INK,4); }
+  if(O.style==='toghu'){ // janggut abu + topi toghu berpita sulam
+    g.beginPath();g.ellipse(cx,headCy+r*0.55,r*0.64,r*0.6,0,0,Math.PI);
+    g.fillStyle=O.beard||'#7a7264';g.fill();
+    g.beginPath();g.ellipse(cx,headCy-r*0.5,r*faceW*1.02,r*0.6,0,Math.PI,0);g.closePath();
+    g.fillStyle=O.cap||'#1c1a22';g.fill();g.strokeStyle=INK;g.lineWidth=5;g.stroke();
+    ['#f2c230','#c23a2a','#f6eedd'].forEach((col,i)=>{ g.beginPath();
+      g.ellipse(cx,headCy-r*0.5,r*faceW*1.02,r*0.6,0,Math.PI*1.06,Math.PI*1.94);
+      g.strokeStyle=col;g.lineWidth=r*0.07-i*r*0.015;g.stroke(); });
+    ell(cx,headCy-r*1.08,r*0.13,r*0.11,'#f2c230',INK,3.5); }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){
@@ -467,10 +527,14 @@ export const charL=(p,key,opts={})=>{
     else { ell(ex,ey,r*0.17,r*(expr==='shock'?0.24:0.2),'#ffffff',INK,4);
       ell(ex+lx*0.5,ey+r*0.02,r*0.085,r*0.11,'#241a16');
       ell(ex+lx*0.5-r*0.03,ey-r*0.05,r*0.03,r*0.04,'#ffffff'); }
-    g.strokeStyle=hair;g.lineWidth=r*0.07;g.beginPath();
+    g.strokeStyle=O.style==='toghu'?'#5a5348':hair;g.lineWidth=r*0.07;g.beginPath();
     const by=ey-r*0.34-(expr==='shock'?r*0.1:0);
-    g.moveTo(ex-r*0.18,by+(expr==='shock'?r*0.06:0));g.lineTo(ex+r*0.18,by);g.stroke();
-    g.globalAlpha=0.45; ell(cx+sgn*r*0.58,headCy+r*0.3,r*0.16,r*0.11,'#f49682'); g.globalAlpha=1;
+    if(expr==='sad'||expr==='worried'){ // ujung dalam alis naik (sedih/khawatir)
+      const lift=expr==='sad'?r*0.15:r*0.1;
+      g.moveTo(ex-sgn*r*0.18,by-lift); g.quadraticCurveTo(ex,by-lift*0.5,ex+sgn*r*0.18,by+r*0.05); }
+    else { g.moveTo(ex-r*0.18,by+(expr==='shock'?r*0.06:0));g.lineTo(ex+r*0.18,by); }
+    g.stroke();
+    g.globalAlpha=O.blush?0.3:0.45; ell(cx+sgn*r*0.58,headCy+r*0.3,r*0.16,r*0.11,O.blush||'#f49682'); g.globalAlpha=1;
   }
   if(O.glasses) for(const sgn of [-1,1]){ g.beginPath();g.ellipse(cx+sgn*r*0.36,ey,r*0.3,r*0.3,0,0,7);
     g.strokeStyle='#2a211c';g.lineWidth=7;g.stroke(); }
@@ -481,6 +545,11 @@ export const charL=(p,key,opts={})=>{
     rr(cx-r*0.26+lx,my,r*0.54,r*0.12,6,'#ffffff'); }
   else if(expr==='neutral'){ g.strokeStyle=INK;g.lineWidth=r*0.06;g.beginPath();
     g.moveTo(cx-r*0.16+lx,my+r*0.1);g.quadraticCurveTo(cx+lx,my+r*0.2,cx+r*0.16+lx,my+r*0.1);g.stroke(); }
+  else if(expr==='sad'){ g.strokeStyle=INK;g.lineWidth=r*0.065;g.beginPath();
+    g.ellipse(cx+lx,my+r*0.34,r*0.24,r*0.24,0,Math.PI*1.18,Math.PI*1.82);g.stroke(); }
+  else if(expr==='worried'){ g.strokeStyle=INK;g.lineWidth=r*0.06;g.beginPath();
+    g.moveTo(cx-r*0.17+lx,my+r*0.16);g.quadraticCurveTo(cx-r*0.06+lx,my+r*0.08,cx+lx,my+r*0.16);
+    g.quadraticCurveTo(cx+r*0.06+lx,my+r*0.24,cx+r*0.17+lx,my+r*0.14);g.stroke(); }
   else { g.strokeStyle=INK;g.lineWidth=r*0.07;g.beginPath();
     g.ellipse(cx+lx,my-r*0.08,r*0.3,r*0.3,0,Math.PI*0.15,Math.PI*0.85);g.stroke(); }
   g.restore(); g.restore();

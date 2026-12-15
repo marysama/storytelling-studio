@@ -1,0 +1,74 @@
+name: Voice full episode (CosyVoice3, per-line emotion)
+# Generate seluruh dialog episode (lines.json + instruct Mandarin per baris)
+# + mix SFX -> voice.mp3 + mix.mp3. Job CosyVoice3 disalin dari
+# voice-emotion-pack.yml (terbukti 15 Des 2026); commit-back ala voice-full.yml
+# supaya voice-timing / captions / finish-qc bisa jalan tanpa plumbing run-id.
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'Slug episode', default: 'lake-nyos' }
+concurrency:
+  group: voice-cosy-full-${{ inputs.episode }}
+  cancel-in-progress: false
+jobs:
+  voice-cosy-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COSYVOICE_REPO: ${{ github.workspace }}/CosyVoice
+      COSYVOICE_MODEL_DIR: ${{ github.workspace }}/models/Fun-CosyVoice3-0.5B
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - name: Install ffmpeg (encode mp3)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Clone CosyVoice (recursive, Matcha-TTS submodule)
+        run: git clone --depth 1 --recursive https://github.com/QwenAudio/CosyVoice.git CosyVoice
+      - name: Install deps CPU saja
+        run: |
+          pip install "setuptools<81" wheel
+          pip install torch==2.3.1+cpu torchaudio==2.3.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-build-isolation openai-whisper==20231117
+          pip install numpy==1.26.4 conformer==0.3.2 diffusers==0.29.0 \
+            hydra-core==1.3.2 HyperPyYAML==1.2.3 inflect==7.3.1 librosa==0.10.2 \
+            omegaconf==2.3.0 onnx==1.16.0 onnxruntime==1.18.0 protobuf==4.25 \
+            pyworld==0.3.4 soundfile==0.12.1 transformers==4.51.3 \
+            x-transformers==2.11.24 wetext==0.0.4 modelscope==1.20.0 \
+            lightning==2.2.4 matplotlib==3.7.5 rich==13.7.1 pyarrow==18.1.0 \
+            networkx==3.1 wget==3.2 gdown==5.1.0 pydantic==2.7.0 huggingface_hub
+      - name: Download model Fun-CosyVoice3-0.5B-2512
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+              local_dir="models/Fun-CosyVoice3-0.5B",
+              ignore_patterns=["flow.decoder.estimator.fp32.onnx",
+                               "speech_tokenizer_v3.batch.onnx",
+                               "llm.rl.pt"])
+          PY
+      - name: Generate voice + mix
+        run: python scripts/voice_cosy_full.py "${{ inputs.episode }}"
+      - name: Cek durasi hasil
+        run: |
+          EP="${{ inputs.episode }}"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "episodes/$EP/voice.mp3"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "episodes/$EP/mix.mp3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ inputs.episode }}
+          path: |
+            episodes/${{ inputs.episode }}/voice.mp3
+            episodes/${{ inputs.episode }}/mix.mp3
+            episodes/${{ inputs.episode }}/line-timings.json
+          retention-days: 14
+      - name: Commit voice + mix ke repo
+        run: |
+          EP="${{ inputs.episode }}"
+          git config user.name "storytelling-studio-bot"
+          git config user.email "bot@storytelling-studio.local"
+          git add "episodes/$EP/voice.mp3" "episodes/$EP/mix.mp3" "episodes/$EP/line-timings.json"
+          git diff --cached --quiet && echo "nothing to commit" || { git commit -m "Voice full $EP (CosyVoice3, per-line emotion)"; git push || echo "PUSH-DITOLAK: GITHUB_TOKEN ditolak repo (403) - push via API oleh agent"; }
