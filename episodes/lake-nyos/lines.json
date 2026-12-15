@@ -1,7 +1,7 @@
 [
  {
   "id": "l01",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 6,
   "text": "August 21st, 1986. Lake Nyos, Cameroon. The oil lamps went out.",
   "who": "narrator",
@@ -9,7 +9,7 @@
  },
  {
   "id": "l02",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 120,
   "text": "But their oil was still inside.",
   "who": "narrator",
@@ -17,7 +17,7 @@
  },
  {
   "id": "l03",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 210,
   "text": "No fire. No lava. Nothing to see.",
   "who": "narrator",
@@ -25,7 +25,7 @@
  },
  {
   "id": "l04",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 300,
   "text": "By morning, 1,746 people and thousands of cattle were gone.",
   "who": "narrator",
@@ -33,7 +33,7 @@
  },
  {
   "id": "l05",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 450,
   "text": "In Nyos, Kam, Cha, and Subum, the valleys had fallen silent.",
   "who": "narrator",
@@ -41,7 +41,7 @@
  },
  {
   "id": "l06",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 570,
   "text": "Guess now: fire, poison, or invisible gas? Comment one word.",
   "who": "narrator",
@@ -49,7 +49,7 @@
  },
  {
   "id": "l07",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 690,
   "text": "The answer was hiding deep under the lake.",
   "who": "narrator",
@@ -57,7 +57,7 @@
  },
  {
   "id": "l08",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 780,
   "text": "For years, carbon dioxide from magma dissolved in its cold, deep water.",
   "who": "narrator",
@@ -65,7 +65,7 @@
  },
  {
   "id": "l09",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 930,
   "text": "Like gas in a sealed soda bottle, pressure kept it invisible.",
   "who": "narrator",
@@ -73,7 +73,7 @@
  },
  {
   "id": "l10",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1080,
   "text": "That night, the deep water rose. No one knows for sure why.",
   "who": "narrator",
@@ -81,7 +81,7 @@
  },
  {
   "id": "l11",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1230,
   "text": "As pressure fell, the gas burst out at once: a limnic eruption.",
   "who": "narrator",
@@ -89,7 +89,7 @@
  },
  {
   "id": "l12",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1380,
   "text": "Carbon dioxide is heavier than air, so it flowed downhill, hugging the ground.",
   "who": "narrator",
@@ -97,7 +97,7 @@
  },
  {
   "id": "l13",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1530,
   "text": "For twenty-three kilometres, it pushed the breathable air away.",
   "who": "narrator",
@@ -105,7 +105,7 @@
  },
  {
   "id": "l14",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1680,
   "text": "Two years earlier, Lake Monoun had done the same, killing thirty-seven.",
   "who": "narrator",
@@ -113,7 +113,7 @@
  },
  {
   "id": "l15",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1830,
   "text": "Since 2001, pipes have released it slowly; by 2019, one could keep it safe.",
   "who": "narrator",
@@ -121,7 +121,7 @@
  },
  {
   "id": "l16",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 2010,
   "text": "So it was not fire. The lake had been holding its breath.",
   "who": "narrator",
@@ -129,7 +129,7 @@
  },
  {
   "id": "l17",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 2130,
   "text": "What other quiet lakes are still holding theirs?",
   "who": "narrator",
@@ -137,7 +137,7 @@
  },
  {
   "id": "l18",
-  "ref": "episodes/lake-nyos/ref-narrator.wav",
+  "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 2250,
   "text": "Tomorrow: seven cups, one coin, shuffling faster than your eyes.",
   "who": "narrator",

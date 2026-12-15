@@ -555,6 +555,178 @@ for (let i = 0; i < 5; i++) {
   quizBalls.push({ g, mat });
 }
 
+// ---------- Nyos stage (x=120): crater lake + two valley branches, NW Cameroon ----------
+// Malam biru dalam + lampu minyak hangat; rumah menyebar di KEDUA cabang lembah
+// (Nyos/Kam kiri, Cha/Subum kanan), rumah punggungan tetap menyala lebih lama.
+// Material toon (kena hemi/sun/fog) supaya malam terbaca; hanya pane/glow basic.
+// Kontrak worldState: S.nyos, S.nyosLamps 0..1 (fraksi rumah lembah menyala),
+// S.nyosRidge 0..1, S.pipe, S.cups, S.cattle.
+const NX = 120;
+const nyos = new THREE.Group(); nyos.position.set(NX, 0, 0); world.add(nyos);
+const NM = {
+  grass: toon({ color: '#2e5a38' }), grassLite: toon({ color: '#3d7042' }), dirt: toon({ color: '#6b4e33' }),
+  lake: toon({ color: '#14406e' }), lakeDeep: toon({ color: '#0d2c50' }), rock: toon({ color: '#5a5a58' }),
+  rim: toon({ color: '#2a5234' }), rimFar: toon({ color: '#33586e' }), pine: toon({ color: '#24502e' }),
+  pine2: toon({ color: '#2f6338' }), leaf: toon({ color: '#38683a' }), trunk: toon({ color: '#4a3626' }),
+  thatch: toon({ color: '#7a6238' }), thatchDark: toon({ color: '#5e4a2c' }), zinc: toon({ color: '#8a97a4' }),
+  door: toon({ color: '#3e2a1a' }), winDark: toon({ color: '#16202e' }), banana: toon({ color: '#3d8a3a' }),
+  corn: toon({ color: '#4a9a44' }), foam: new THREE.MeshBasicMaterial({ color: '#d8e8f2', transparent: true, opacity: 0.5, fog: true }),
+  moonStrip: new THREE.MeshBasicMaterial({ color: '#cfe2f2', transparent: true, opacity: 0.32, fog: true, depthWrite: false }),
+  pipe: toon({ color: '#c8ccd2' }), pipeBand: toon({ color: '#c23a2a' }),
+  spray: new THREE.MeshBasicMaterial({ color: '#e8f4fa', transparent: true, opacity: 0.4, fog: true, depthWrite: false, side: THREE.DoubleSide }),
+};
+const NB = (w,h,d,mat,x,y,z,parent=nyos,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const NCY = (r0,r1,h,mat,x,y,z,parent=nyos,seg=12,opts={}) => add(new THREE.CylinderGeometry(r0,r1,h,seg), mat, x,y,z,parent,opts);
+const nyosLampValley = []; // per rumah: [mesh...] urutan = urutan padam
+const nyosLampRidge = [];
+// tanah lembah + dua jalan tanah bercabang mengikuti lembah
+{ const g = add(new THREE.CircleGeometry(64, 36), NM.grass, 0, -0.03, -10, nyos, { cast: false }); g.rotation.x = -Math.PI / 2;
+  for (const s of [-1, 1]) { const p = NB(2.6, 0.05, 19, NM.dirt, s * 5.2, 0.0, -3.4, nyos, { cast: false });
+    p.rotation.y = s * 0.42; p.receiveShadow = true;
+    const p2 = NB(2.0, 0.05, 12, NM.dirt, s * 2.2, 0.01, 3.4, nyos, { cast: false }); p2.rotation.y = -s * 0.3; }
+  const r = P.rng(131); // rumput/gundukan tersebar merata, bukan satu gumpalan
+  for (let i = 0; i < 70; i++) { const x = (r() - 0.5) * 30, z = 5 - r() * 17;
+    if (Math.abs(x) < 3.4 && z > -4) continue;
+    const t = add(new THREE.ConeGeometry(0.14 + r() * 0.16, 0.3 + r() * 0.3, 6), i % 2 ? NM.grassLite : NM.leaf, x, 0.14, z, nyos, { cast: false });
+    t.rotation.z = (r() - 0.5) * 0.35; }
+}
+// danau kawah: elips biru dalam di belakang + tepi batu + strip pantulan bulan + foam
+{ const lake = add(new THREE.CircleGeometry(9.5, 40), NM.lake, 0, 0.07, -16, nyos, { cast: false });
+  lake.rotation.x = -Math.PI / 2; lake.scale.set(1.25, 0.58, 1); lake.receiveShadow = true;
+  const deep = add(new THREE.CircleGeometry(6.4, 36), NM.lakeDeep, -0.6, 0.09, -16.4, nyos, { cast: false });
+  deep.rotation.x = -Math.PI / 2; deep.scale.set(1.25, 0.55, 1);
+  const foam = noNd(add(new THREE.TorusGeometry(9.5, 0.16, 8, 48), NM.foam, 0, 0.1, -16, nyos, { cast: false }));
+  foam.rotation.x = Math.PI / 2; foam.scale.set(1.25, 0.58, 0.5); foam.renderOrder = 1;
+  const strip = noNd(add(new THREE.PlaneGeometry(1.1, 8.6), NM.moonStrip, 2.6, 0.12, -16, nyos, { cast: false }));
+  strip.rotation.x = -Math.PI / 2; strip.rotation.z = 0.1; strip.renderOrder = 1;
+  const r = P.rng(137);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2;
+    const x = Math.cos(a) * 11.9, z = -16 + Math.sin(a) * 5.6;
+    if (z > -10.6 && Math.abs(x) < 4) continue; // celah bibir utara tempat gas tumpah
+    const st = add(new THREE.SphereGeometry(0.4 + r() * 0.55, 9, 7), NM.rock, x, 0.22, z, nyos);
+    st.scale.y = 0.55; st.rotation.y = r() * 3; }
+}
+// rim kawah curam + bukit berlapis + dua danau kawah jauh (shot lakes)
+{ const r = P.rng(139);
+  for (let i = 0; i < 11; i++) { const x = -30 + i * 6 + (r() - 0.5) * 3, h = 9 + r() * 6;
+    add(new THREE.ConeGeometry(7.5 + r() * 3.5, h, 7), i % 2 ? NM.rim : NM.rimFar, x, h / 2 - 1.2, -30 - r() * 7, nyos, { cast: false }); }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const h = 5.5 + r() * 3.5;
+    add(new THREE.ConeGeometry(5.5 + r() * 2.5, h, 7), i % 2 ? NM.rimFar : NM.rim, s * (15.5 + i * 3.4), h / 2 - 1, -13 - i * 4.5, nyos, { cast: false }); }
+  for (const [x, z, s] of [[-19, -27, 3.4], [20, -25, 2.8]]) { // danau kawah tetangga
+    const l = add(new THREE.CircleGeometry(s, 28), NM.lake, x, 0.5, z, nyos, { cast: false });
+    l.rotation.x = -Math.PI / 2; l.scale.set(1.2, 0.6, 1);
+    const rim = add(new THREE.TorusGeometry(s, 0.5, 8, 28), NM.rim, x, 0.5, z, nyos, { cast: false });
+    rim.rotation.x = Math.PI / 2; rim.scale.set(1.2, 0.6, 0.7); }
+}
+// hutan: pinus/eukaliptus + pohon daun lebar tersebar di rim & lembah (~44)
+{ const r = P.rng(149);
+  for (let i = 0; i < 46; i++) { const x = (r() - 0.5) * 40, z = -6 - r() * 18, h = 2.8 + r() * 2.6;
+    if (Math.abs(x) < 12.5 && z > -22 && z < -10) continue; // jangan di danau
+    if (Math.abs(x) < 10 && z > -11) continue;               // jangan di desa tengah
+    NCY(0.08, 0.12, h * 0.35, NM.trunk, x, h * 0.17, z, nyos, 6, { cast: false });
+    if (i % 3 === 2) { const c = add(new THREE.SphereGeometry(0.85 + r() * 0.4, 9, 7), NM.leaf, x, h * 0.72, z, nyos, { cast: false }); c.scale.y = 0.8; }
+    else add(new THREE.ConeGeometry(0.7 + r() * 0.45, h * 0.78, 8), i % 2 ? NM.pine : NM.pine2, x, h * 0.62, z, nyos, { cast: false }); }
+  for (const [x, z] of [[-11.5, -1.5], [11.8, -2.5], [-13, -6], [13.2, -7], [-6.8, 2.8], [7.4, 3.4]]) {
+    NCY(0.09, 0.13, 2.4, NM.trunk, x, 1.2, z, nyos, 6, { cast: false });
+    add(new THREE.ConeGeometry(0.85, 2.6, 8), NM.pine2, x, 3.2, z, nyos, { cast: false }); }
+}
+// rumah bata lumpur compound: dinding tanah, atap curam jerami/seng, halaman,
+// jendela hangat (grup lampu lembah/punggungan), pisang + plot jagung dekat rumah
+const nyosBanana = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); nyos.add(g);
+  NCY(0.08, 0.13, 1.8, toon({ color: '#5a8a44' }), 0, 0.9, 0, g, 7);
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2;
+    const leaf = add(new THREE.SphereGeometry(1, 8, 6), NM.banana, Math.cos(a) * 0.8, 2.05 + ((i * 37) % 3) * 0.13, Math.sin(a) * 0.8, g, { cast: false });
+    leaf.scale.set(1.45, 0.09, 0.32); leaf.rotation.y = -a; leaf.rotation.z = 0.5; } };
+const nyosPalm = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); nyos.add(g);
+  const tr = NCY(0.07, 0.11, 3.4, NM.trunk, 0, 1.7, 0, g, 7); tr.rotation.z = 0.06;
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2;
+    const fr = add(new THREE.SphereGeometry(1, 8, 6), NM.leaf, Math.cos(a) * 0.95, 3.55, Math.sin(a) * 0.95, g, { cast: false });
+    fr.scale.set(1.6, 0.07, 0.26); fr.rotation.y = -a; fr.rotation.z = 0.65; } };
+const nyosCorn = (x, z, rotY = 0) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; nyos.add(g);
+  NB(2.4, 0.06, 1.7, NM.dirt, 0, 0.03, 0, g, { cast: false });
+  for (let i = 0; i < 12; i++) { const cx = -1 + (i % 4) * 0.66, cz = -0.55 + Math.floor(i / 4) * 0.55;
+    add(new THREE.ConeGeometry(0.17, 1.05, 6), i % 2 ? NM.corn : NM.banana, cx, 0.55, cz, g, { cast: false }); } };
+const nyosHouse = (x, z, w, col, rotY, ridge = false, baseY = 0) => {
+  const g = new THREE.Group(); g.position.set(x, baseY, z); g.rotation.y = rotY; nyos.add(g);
+  const yard = add(new THREE.CircleGeometry(w * 0.78, 20), NM.dirt, 0, 0.02 - baseY, 2.3, g, { cast: false });
+  yard.rotation.x = -Math.PI / 2; yard.scale.set(1.15, 0.75, 1); yard.receiveShadow = true;
+  NB(w, 2.3, 3.1, toon({ color: col }), 0, 1.15, 0, g);
+  const zinc = (x + z) % 2 > 0;
+  const sh = new THREE.Shape(); sh.moveTo(-1.95, 0); sh.lineTo(1.95, 0); sh.lineTo(0, 1.55); sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: w + 0.7, bevelEnabled: false }); geo.translate(0, 0, -(w + 0.7) / 2);
+  const roof = add(geo, [toon({ color: col }), zinc ? NM.zinc : NM.thatch], 0, 2.3, 0, g); roof.rotation.y = Math.PI / 2;
+  NB(w + 0.8, 0.13, 0.3, zinc ? NM.zinc : NM.thatchDark, 0, 3.88, 0, g);
+  NB(0.8, 1.65, 0.1, NM.door, -w * 0.24, 0.83, 1.58, g, { cast: false });
+  const lamps = [];
+  for (const wx of [w * 0.26, -w * 0.02]) {
+    NB(0.66, 0.76, 0.07, NM.winDark, wx, 1.45, 1.58, g, { cast: false }); // pane gelap di bawah
+    const pane = add(box(0.56, 0.66, 0.05), WM.paneWarm, wx, 1.45, 1.62, g, { cast: false });
+    const gl = noNd(add(new THREE.PlaneGeometry(1.7, 1.7), WM.glow, wx, 1.45, 1.78, g, { cast: false }));
+    gl.renderOrder = 4; lamps.push(pane, gl);
+  }
+  for (let i = 0; i < 4; i++) NCY(0.04, 0.04, 0.75, NM.trunk, -w * 0.55 + i * w * 0.36, 0.38, 3.15, g, 6, { cast: false }); // pagar halaman
+  (ridge ? nyosLampRidge : nyosLampValley).push(lamps);
+  return g;
+};
+// cabang kiri (Nyos/Kam) + cabang kanan (Cha/Subum), menyebar mengikuti jalan
+nyosHouse(-4.4, -2.6, 3.6, '#9a6a44', 0.32);  nyosHouse(-6.8, -4.6, 3.9, '#a87850', 0.42);
+nyosHouse(-9.2, -3.2, 3.5, '#8a5c3c', 0.55);  nyosHouse(-5.9, -7.4, 3.7, '#b08258', 0.25);
+nyosHouse(-10.4, -6.6, 3.8, '#96683f', 0.5);  nyosHouse(-3.6, -5.8, 3.3, '#a06a42', 0.15);
+nyosHouse(4.5, -2.8, 3.7, '#a87850', -0.3);   nyosHouse(7.0, -4.8, 3.9, '#96683f', -0.44);
+nyosHouse(9.4, -3.4, 3.5, '#9a6a44', -0.56);  nyosHouse(6.1, -7.6, 3.7, '#8a5c3c', -0.24);
+nyosHouse(10.6, -6.8, 3.8, '#b08258', -0.5);  nyosHouse(3.7, -6.0, 3.3, '#a06a42', -0.14);
+// rumah punggungan (tanah tinggi, lampu bertahan): alas tanah + rumah di atasnya
+for (const [x, z, rot] of [[-7.6, -10.2, 0.35], [7.8, -10.4, -0.35], [-12.2, -9.4, 0.6], [12.4, -9.6, -0.6]]) {
+  const mound = add(new THREE.ConeGeometry(3.1, 1.5, 10), NM.grassLite, x, 0.72, z, nyos); mound.scale.z = 0.8;
+  nyosHouse(x, z, 3.4, '#a87850', rot, true, 1.42);
+}
+nyosBanana(-3.1, -1.2, 1.1); nyosBanana(3.3, -1.4, 1.05); nyosBanana(-8.0, -2.0, 0.95);
+nyosBanana(8.3, -2.2, 1.15); nyosBanana(-6.2, -6.2, 0.9); nyosBanana(6.5, -6.4, 0.9);
+nyosCorn(-5.6, 0.4, 0.4); nyosCorn(5.8, 0.2, -0.4); nyosCorn(-9.8, -4.9, 0.7); nyosCorn(10.0, -5.1, -0.7);
+nyosPalm(-2.6, 1.8, 1.05); nyosPalm(2.8, 2.0, 0.95); nyosPalm(-11.6, -4.6, 1.1); nyosPalm(11.9, -4.9, 1.0);
+// lereng ternak kanan: sapi sederhana merumput (hidup di shot sore, hilang fajar)
+const nyosCattle = new THREE.Group(); nyos.add(nyosCattle);
+{ const slope = add(new THREE.ConeGeometry(4.6, 1.3, 12), NM.grassLite, 8.6, 0.6, 1.6, nyosCattle); slope.scale.z = 0.75;
+  const cow = (x, z, col, rotY) => { const g = new THREE.Group(); g.position.set(x, 1.18, z); g.rotation.y = rotY; nyosCattle.add(g);
+    const body = add(new THREE.SphereGeometry(0.52, 12, 9), toon({ color: col }), 0, 0.62, 0, g); body.scale.set(1.45, 0.85, 0.8);
+    NB(0.34, 0.4, 0.36, toon({ color: col }), 0.82, 0.42, 0, g); // kepala menunduk merumput
+    for (const s of [-1, 1]) { const horn = add(new THREE.TorusGeometry(0.17, 0.035, 6, 12, Math.PI * 0.8), toon({ color: '#e8ddc4' }), 0.82, 0.62, s * 0.2, g, { cast: false });
+      horn.rotation.set(s * 0.7, 0.4, 0.6); }
+    for (const [lx, lz] of [[-0.5, -0.24], [-0.5, 0.24], [0.5, -0.24], [0.5, 0.24]])
+      NCY(0.055, 0.045, 0.62, toon({ color: col }), lx, 0.31, lz, g, 7);
+    NCY(0.03, 0.02, 0.7, toon({ color: col }), -0.78, 0.5, 0, g, 6, { cast: false }); };
+  cow(7.4, 1.2, '#7a4a30', 0.5); cow(9.3, 2.3, '#e8ddc4', -0.7); cow(8.5, 0.2, '#3a3230', 2.6);
+  cow(10.2, 1.0, '#96683f', 1.9); cow(6.9, 2.8, '#5a4632', -2.2);
+}
+// pipa degassing: 3 pipa vertikal di danau + fountain (toggle S.pipe)
+const nyosPipes = new THREE.Group(); nyos.add(nyosPipes);
+for (const [x, z, h] of [[-3.2, -15.2, 3.1], [0.4, -16.4, 3.7], [3.8, -15.0, 3.3]]) {
+  NCY(0.17, 0.2, h, NM.pipe, x, h / 2, z, nyosPipes, 12);
+  NCY(0.22, 0.22, 0.3, NM.pipeBand, x, h - 0.35, z, nyosPipes, 12, { cast: false });
+  const foam = noNd(add(new THREE.CircleGeometry(0.85, 18), NM.foam, x, 0.14, z, nyosPipes, { cast: false }));
+  foam.rotation.x = -Math.PI / 2; foam.renderOrder = 1;
+}
+{ const fountain = noNd(add(new THREE.ConeGeometry(0.85, 1.9, 16, 1, true), NM.spray, 0.4, 4.45, -16.4, nyosPipes, { cast: false }));
+  fountain.rotation.x = Math.PI; fountain.renderOrder = 3;
+  const jet = noNd(add(new THREE.ConeGeometry(0.3, 1.15, 12, 1, true), NM.spray, 0.4, 4.15, -16.4, nyosPipes, { cast: false }));
+  jet.renderOrder = 3; }
+// teaser 7 cangkir: meja rendah + 7 cangkir warna, digeser worldState (S.cups)
+const nyosCups = new THREE.Group(); nyosCups.position.set(0, 0, 3.1); nyos.add(nyosCups);
+const nyosCupMeshes = [];
+{ NB(4.6, 0.14, 1.1, toon({ color: '#5a3d24' }), 0, 0.72, 0, nyosCups);
+  for (const [lx, lz] of [[-2.1, -0.42], [2.1, -0.42], [-2.1, 0.42], [2.1, 0.42]])
+    NB(0.12, 0.72, 0.12, toon({ color: '#4a3220' }), lx, 0.36, lz, nyosCups);
+  const cols = ['#c23a2a', '#f2c230', '#17a2a8', '#e86a92', '#3dba6b', '#7a3a8e', '#f28c28'];
+  for (let i = 0; i < 7; i++) { const g = new THREE.Group(); g.position.set(-1.8 + i * 0.6, 0.79, 0); nyosCups.add(g);
+    NCY(0.17, 0.21, 0.34, toon({ color: cols[i] }), 0, 0.17, 0, g, 14);
+    NCY(0.22, 0.22, 0.05, toon({ color: '#f6eedd' }), 0, 0.025, 0, g, 14, { cast: false });
+    nyosCupMeshes.push(g); }
+  const coin = NCY(0.13, 0.13, 0.035, toon({ color: '#ffd76a' }), 0.6, 0.81, 0.42, nyosCups, 18, { cast: false });
+  coin.rotation.x = 0.4;
+}
+const nyosLight = new THREE.PointLight('#ffb45e', 0, 13, 2);
+nyosLight.position.set(NX, 2.4, 1.2); scene.add(nyosLight);
+
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
 {
@@ -675,11 +847,30 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz;
+  quiz.visible = !!S.quiz && !S.nyos;
+  // Nyos stage: sembunyikan stage tetangga + awan cat saat nyos (bocor di wide)
+  nyos.visible = !!S.nyos;
+  yoro.visible = !S.nyos;
+  room.visible = bath.visible = !S.nyos;
+  for (const c of clouds) c.visible = !S.nyos;
+  if (S.nyos) {
+    const lit = (groups, frac) => groups.forEach((lamps, i) => {
+      const on = i < Math.round((frac ?? 1) * groups.length);
+      for (const m of lamps) m.visible = on; });
+    lit(nyosLampValley, S.nyosLamps);   // fraksi rumah lembah yang lampunya menyala
+    lit(nyosLampRidge, S.nyosRidge);    // punggungan bertahan lebih lama
+    nyosPipes.visible = !!S.pipe;
+    nyosCattle.visible = S.cattle !== false;
+    nyosCups.visible = !!S.cups;
+    if (S.cups) nyosCupMeshes.forEach((g, i) => { // cangkir meluncur cepat teaser
+      g.position.x = -1.8 + i * 0.6 + Math.sin(f * 0.32 + i * 2.1) * 0.34;
+      g.position.z = Math.cos(f * 0.32 + i * 2.1) * 0.16; });
+    nyosLight.intensity = 12 * warmF;
+  } else nyosLight.intensity = 0;
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro;                    // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
