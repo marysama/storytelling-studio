@@ -1,0 +1,69 @@
+name: Voice emotion pack (CosyVoice3 + Chatterbox, 9 emosi)
+# Paket 2026-12-15: satu suara sama, file per emosi berlabel.
+# Script: scripts/voice_emotion_pack.py — ref voice-ab-emotion/ref-father.wav
+on:
+  workflow_dispatch:
+concurrency:
+  group: voice-emotion-pack
+  cancel-in-progress: false
+jobs:
+  cosyvoice3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COSYVOICE_REPO: ${{ github.workspace }}/CosyVoice
+      COSYVOICE_MODEL_DIR: ${{ github.workspace }}/models/Fun-CosyVoice3-0.5B
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - name: Clone CosyVoice (recursive, Matcha-TTS submodule)
+        run: git clone --depth 1 --recursive https://github.com/QwenAudio/CosyVoice.git CosyVoice
+      - name: Install deps CPU saja
+        run: |
+          pip install "setuptools<81" wheel
+          pip install torch==2.3.1+cpu torchaudio==2.3.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-build-isolation openai-whisper==20231117
+          pip install numpy==1.26.4 conformer==0.3.2 diffusers==0.29.0 \
+            hydra-core==1.3.2 HyperPyYAML==1.2.3 inflect==7.3.1 librosa==0.10.2 \
+            omegaconf==2.3.0 onnx==1.16.0 onnxruntime==1.18.0 protobuf==4.25 \
+            pyworld==0.3.4 soundfile==0.12.1 transformers==4.51.3 \
+            x-transformers==2.11.24 wetext==0.0.4 modelscope==1.20.0 \
+            lightning==2.2.4 matplotlib==3.7.5 rich==13.7.1 pyarrow==18.1.0 \
+            networkx==3.1 wget==3.2 gdown==5.1.0 pydantic==2.7.0 huggingface_hub
+      - name: Download model Fun-CosyVoice3-0.5B-2512
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+              local_dir="models/Fun-CosyVoice3-0.5B",
+              ignore_patterns=["flow.decoder.estimator.fp32.onnx",
+                               "speech_tokenizer_v3.batch.onnx",
+                               "llm.rl.pt"])
+          PY
+      - name: Generate 9 emosi
+        run: python scripts/voice_emotion_pack.py cosyvoice3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-emotion-pack-cosyvoice3
+          path: out/cosyvoice3/
+          retention-days: 14
+
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Chatterbox (CPU torch)
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts
+      - name: Generate 9 emosi
+        run: python scripts/voice_emotion_pack.py chatterbox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-emotion-pack-chatterbox
+          path: out/chatterbox/
+          retention-days: 14
