@@ -1,107 +1,87 @@
 1
-0:00:00,20 --> 0:00:00,85
-Tonight,
+0:00:00,20 --> 0:00:03,00
+Tonight in Marrakech: seven cups.
 
 2
-0:00:00,85 --> 0:00:04,11
-in a Marrakech night market: seven cups,
+0:00:04,20 --> 0:00:05,08
+One coin,
 
 3
-0:00:04,11 --> 0:00:04,84
-one coin.
+0:00:05,08 --> 0:00:06,56
+under cup four.
 
 4
-0:00:05,09 --> 0:00:07,43
-The coin hides under cup four.
-
-5
-0:00:07,43 --> 0:00:08,13
-Watch it.
-
-6
-0:00:08,38 --> 0:00:09,21
+0:00:07,70 --> 0:00:08,51
 No cuts.
 
-7
-0:00:09,21 --> 0:00:10,24
-No tricks.
-
-8
-0:00:10,24 --> 0:00:11,38
+5
+0:00:08,51 --> 0:00:09,62
 Just speed.
 
-9
-0:00:11,63 --> 0:00:12,93
+6
+0:00:10,70 --> 0:00:12,18
 Follow that cup.
 
-10
-0:00:12,93 --> 0:00:14,31
-Do not look away.
+7
+0:00:12,18 --> 0:00:13,38
+Do not blink.
 
-11
-0:00:15,20 --> 0:00:16,01
+8
+0:00:15,20 --> 0:00:16,03
 Faster.
 
-12
-0:00:16,01 --> 0:00:18,08
+9
+0:00:16,03 --> 0:00:18,16
 Two pairs at once.
 
-13
-0:00:19,70 --> 0:00:20,16
+10
+0:00:19,70 --> 0:00:20,09
 Stop.
 
-14
-0:00:20,16 --> 0:00:22,38
+11
+0:00:20,09 --> 0:00:21,98
 Which cup: one to seven?
 
-15
-0:00:23,20 --> 0:00:23,97
+12
+0:00:23,20 --> 0:00:24,01
 Lock it in.
 
-16
-0:00:23,97 --> 0:00:25,64
-Comment your number now.
+13
+0:00:24,01 --> 0:00:25,48
+Comment your number.
 
-17
-0:00:26,20 --> 0:00:26,94
+14
+0:00:26,20 --> 0:00:26,95
 Cup two.
 
+15
+0:00:26,95 --> 0:00:28,44
+Did you keep it?
+
+16
+0:00:29,20 --> 0:00:31,80
+Watch the glowing cup's path.
+
+17
+0:00:32,20 --> 0:00:34,76
+Your brain tracks about four moving things.
+
 18
-0:00:26,94 --> 0:00:28,96
-Did your eyes keep it?
+0:00:35,20 --> 0:00:35,84
+Speed up,
 
 19
-0:00:29,21 --> 0:00:31,81
-Watch only the glowing cup's path.
+0:00:35,84 --> 0:00:37,20
+and one can vanish.
 
 20
-0:00:32,20 --> 0:00:34,92
-Your brain tracks about four moving things at once.
-
-21
-0:00:35,20 --> 0:00:36,35
-Speed them up,
-
-22
-0:00:36,35 --> 0:00:38,32
-and even one can vanish.
-
-23
-0:00:38,57 --> 0:00:39,91
+0:00:38,20 --> 0:00:39,94
 Guessing blind?
 
-24
-0:00:39,91 --> 0:00:41,07
+21
+0:00:39,94 --> 0:00:41,44
 One in seven.
 
-25
-0:00:41,07 --> 0:00:43,13
-About fourteen percent.
-
-26
-0:00:43,38 --> 0:00:47,50
-Tomorrow: stones that walk across a desert,
-
-27
-0:00:47,50 --> 0:00:48,94
-leaving tracks.
+22
+0:00:41,69 --> 0:00:43,89
+Tomorrow: walking stones.
