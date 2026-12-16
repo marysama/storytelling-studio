@@ -26,7 +26,7 @@ jobs:
       - name: Build voxcpm2-cli (CPU)
         run: |
           cd llama.cpp-omni
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fpermissive
           cmake --build build --target voxcpm2-cli -j4
           ls -la build/bin/voxcpm2-cli
       - name: Download GGUF weights (~3.3 GB)
@@ -83,6 +83,7 @@ jobs:
           grep -viE "^(torch|torchaudio|flash-attn|pynini)" Ming-3.0-tts/requirements.txt > /tmp/ming-req.txt || true
           cat /tmp/ming-req.txt
           pip install -r /tmp/ming-req.txt || pip install transformers==4.46.3 soundfile huggingface_hub onnxruntime
+          pip install pynini==2.1.6 || pip install pynini || echo "pynini gagal, lanjut"
           curl -sL --retry 3 -o Ming-3.0-tts/int8_runtime.py \
             https://huggingface.co/ahmadw/Ming-3.0-tts-0.5B-int8/resolve/main/int8_runtime.py
           ls -la Ming-3.0-tts/int8_runtime.py
