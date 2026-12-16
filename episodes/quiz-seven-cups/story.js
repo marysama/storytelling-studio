@@ -44,19 +44,19 @@ export const lightFor = (S, f) => {
   return out;
 };
 const CAMS = {
-  hook:     [[180, 2.45, 10.6], [180, 2.0, -0.6], 52],
-  mark:     [[178.8, 2.3, 9.8], [180.2, 1.95, -0.4], 50],
-  nocuts:   [[181.2, 2.45, 10.0], [179.8, 1.95, -0.4], 51],
-  shuffleA: [[178.6, 2.7, 10.8], [180.2, 1.9, -0.5], 54],
-  shuffleB: [[181.4, 2.65, 10.6], [179.8, 1.9, -0.5], 54],
-  guess:    [[180, 2.25, 9.6], [180, 1.9, -0.3], 50],
-  lock:     [[179.1, 2.15, 9.4], [180.2, 1.9, -0.3], 49],
-  reveal:   [[180.9, 2.3, 9.6], [180, 1.95, -0.3], 50],
-  replay:   [[178.7, 2.6, 10.4], [180.2, 1.9, -0.5], 53],
-  why:      [[181.3, 2.4, 10.2], [179.8, 1.95, -0.5], 52],
-  why2:     [[178.7, 2.4, 10.2], [180.2, 1.95, -0.5], 52],
-  odds:     [[181.1, 2.35, 10.0], [179.9, 1.95, -0.5], 51],
-  next:     [[180, 2.55, 11.0], [180, 2.0, -0.6], 53],
+  hook:     [[180, 2.15, 11.0], [180, 1.88, -0.6], 52],
+  mark:     [[178.8, 2.15, 10.2], [180.2, 1.88, -0.4], 50],
+  nocuts:   [[181.2, 2.15, 10.4], [179.8, 1.88, -0.4], 51],
+  shuffleA: [[178.6, 2.15, 11.2], [180.2, 1.88, -0.5], 54],
+  shuffleB: [[181.4, 2.15, 11.0], [179.8, 1.88, -0.5], 54],
+  guess:    [[180, 2.15, 10.0], [180, 1.88, -0.3], 50],
+  lock:     [[179.1, 2.15, 9.8], [180.2, 1.88, -0.3], 49],
+  reveal:   [[180.9, 2.15, 10.0], [180, 1.88, -0.3], 50],
+  replay:   [[178.7, 2.15, 10.8], [180.2, 1.88, -0.5], 53],
+  why:      [[181.3, 2.15, 10.6], [179.8, 1.88, -0.5], 52],
+  why2:     [[178.7, 2.15, 10.6], [180.2, 1.88, -0.5], 52],
+  odds:     [[181.1, 2.15, 10.4], [179.9, 1.88, -0.5], 51],
+  next:     [[180, 2.15, 11.4], [180, 1.88, -0.6], 53],
 };
 export const camAt = (f) => {
   const c = flightCam(f, SHOTS, (S, ff) => {
@@ -72,7 +72,7 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => { const C = camAt(f); return { focus: dist(C.pos, [180, 2, 0]), cinf: 1.4, near: 0.8 }; };
 
 // ---------- cangkir: identitas, slot, 12 swap jujur ----------
-const SLOT_X = [177.6, 178.4, 179.2, 180, 180.8, 181.6, 182.4];
+const SLOT_X = [177.96, 178.64, 179.32, 180, 180.68, 181.36, 182.04];
 const COIN_ID = 3; // mulai slot 4 (index 3), berakhir slot 2 (index 1)
 const EVENTS = [ // [pairs, start, dur] — 3 double di event 2,4,6
   [[[5,6]], 360, 27],
@@ -170,9 +170,9 @@ export const actorsAt = (f, T) => {
   const oo2 = { seed: 71, blink: blinkAt(f, 71), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...gpose };
   return [
     { key: 'mhost' + JSON.stringify(oo), draw: (p) => T.charL(p, 'marrakechHost', oo),
-      x: 177.55, y: 0, z: 2.9, s: 0.8, tint: '#fff0dd', ground: 0 },
+      x: 177.75, y: 0, z: -1.35, s: 0.88, tint: '#fff0dd', ground: 0 },
     { key: 'mguest' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'marrakechGuest', oo2),
-      x: 182.55, y: 0, z: 2.7, s: 0.72, tint: '#ffe8d8', ground: 0 },
+      x: 182.3, y: 0, z: -1.35, s: 0.8, tint: '#ffe8d8', ground: 0 },
   ];
 };
 
@@ -225,7 +225,7 @@ const drawDust = (phase) => (p) => { const g = p.g; g.save();
   g.restore(); };
 export const fxAt = (f, T) => {
   const out = [], cups = cupsAt(f);
-  out.push(FX('dust' + q((f % 90) / 90, 2), drawDust((f % 90) / 90), [180, 1.1, 2.0], 2.2, { alpha: 0.5, order: 5 }));
+  out.push(FX('dust' + q((f % 90) / 90, 2), drawDust((f % 90) / 90), [180, 1.4, 2.0], 1.6, { alpha: 0.32, order: 5 }));
   // nomor 1-7: awal (posisi tebak) lalu HILANG sebelum shuffle; muncul lagi saat tebak
   const showNums = f < 300 || f >= 585;
   if (showNums) for (let i = 0; i < 7; i++)

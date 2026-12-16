@@ -738,7 +738,7 @@ const MM = {
   terra: toon({ color: '#9c5638' }), terraDark: toon({ color: '#7c422a' }),
   plaster: toon({ color: '#d9a878' }), teal: toon({ color: '#146b6e' }),
   wood: texM(P.planks(53), 3, 1), woodDark: toon({ color: '#4a3220' }),
-  brass: toon({ color: '#c8922e' }), brassLite: toon({ color: '#e8b13a' }),
+  brass: toon({ color: '#d9a441' }), brassLite: toon({ color: '#e8b13a' }),
   gold: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
   glow: new THREE.MeshBasicMaterial({ color: '#ffe9a8', fog: true }),
   red: toon({ color: '#a8232e' }), cream: toon({ color: '#f0e2c4' }),
@@ -754,20 +754,20 @@ const MCY = (r0,r1,h,mat,x,y,z,parent=marrakech,seg=14,opts={}) => add(new THREE
     const arch = add(new THREE.TorusGeometry(1.3, 0.14, 8, 24, Math.PI), MM.plaster, ax, 6.2, -3.9, marrakech, { cast: false });
     MB(2.9, 0.22, 0.24, MM.plaster, ax, 6.25, -3.9, marrakech, { cast: false });
     // rak botol/rempah di niche: baris toples warna tersebar
-    for (let i = 0; i < 4; i++) MCY(0.16, 0.2, 0.55, toon({ color: ['#c23a2a','#f2c230','#3dba6b','#e86a92'][(i + (ax>0?1:0)) % 4] }), ax - 0.85 + i * 0.57, 2.1, -3.8, marrakech, 10, { cast: false });
-    MB(2.4, 0.1, 0.4, MM.woodDark, ax, 1.78, -3.8, marrakech, { cast: false });
+    for (let i = 0; i < 4; i++) MCY(0.16, 0.2, 0.55, toon({ color: ['#c23a2a','#f2c230','#3dba6b','#e86a92'][(i + (ax>0?1:0)) % 4] }), ax - 0.85 + i * 0.57, 2.85, -3.8, marrakech, 10, { cast: false });
+    MB(2.4, 0.1, 0.4, MM.woodDark, ax, 2.53, -3.8, marrakech, { cast: false });
   }
   MB(18, 0.3, 0.5, MM.plaster, 0, 8.6, -4.0, marrakech, { cast: false });
   // tenda garis merah/krem miring di atas lapak
   for (let i = 0; i < 11; i++) { const aw = MB(1.35, 0.09, 3.4, i % 2 ? MM.red : MM.cream, -6.75 + i * 1.35, 7.55, -2.3, marrakech, { cast: false }); aw.rotation.x = 0.32; }
   // lapak samping: kerucut rempah + karung + lentera di tempatnya (mapping logis)
   for (const s of [-1, 1]) {
-    MB(3.2, 0.14, 1.6, MM.wood, s * 4.4, 1.05, -1.9);
-    for (const [lx, lz] of [[-1.4,-0.6],[1.4,-0.6],[-1.4,0.6],[1.4,0.6]]) MB(0.14, 1.05, 0.14, MM.woodDark, s * 4.4 + lx, 0.52, -1.9 + lz);
+    MB(3.2, 0.14, 1.6, MM.wood, s * 3.7, 1.05, -2.1);
+    for (const [lx, lz] of [[-1.4,-0.6],[1.4,-0.6],[-1.4,0.6],[1.4,0.6]]) MB(0.14, 1.05, 0.14, MM.woodDark, s * 3.7 + lx, 0.52, -2.1 + lz);
     const cols = ['#e86a1e', '#c23a2a', '#f2c230', '#7a9a3a'];
     for (let i = 0; i < 4; i++) {
-      MCY(0.42, 0.5, 0.34, toon({ color: '#8a6a48' }), s * 4.4 - 1.15 + i * 0.77, 1.29, -1.9, marrakech, 12);
-      add(new THREE.ConeGeometry(0.4, 0.62, 14), toon({ color: cols[(i + (s>0?2:0)) % 4] }), s * 4.4 - 1.15 + i * 0.77, 1.72, -1.9, marrakech);
+      MCY(0.42, 0.5, 0.34, toon({ color: '#8a6a48' }), s * 3.7 - 1.15 + i * 0.77, 1.29, -2.1, marrakech, 12);
+      add(new THREE.ConeGeometry(0.4, 0.62, 14), toon({ color: cols[(i + (s>0?2:0)) % 4] }), s * 3.7 - 1.15 + i * 0.77, 1.72, -2.1, marrakech);
     }
     MCY(0.5, 0.62, 0.9, toon({ color: '#b89a6a' }), s * 5.4, 0.45, 0.2, marrakech, 12);
     MCY(0.42, 0.52, 0.75, toon({ color: '#a8885c' }), s * 4.8, 0.38, 0.9, marrakech, 12);
@@ -796,9 +796,9 @@ for (let i = 0; i < 7; i++) {
   MCY(0.23, 0.32, 0.52, MM.brass, 0, 0.26, 0, g, 20);
   const rim = add(new THREE.TorusGeometry(0.315, 0.035, 8, 28), MM.brassLite, 0, 0.03, 0, g, { cast: false }); rim.rotation.x = Math.PI / 2;
   const band = add(new THREE.TorusGeometry(0.285, 0.028, 8, 28), MM.teal, 0, 0.3, 0, g, { cast: false }); band.rotation.x = Math.PI / 2;
-  add(new THREE.SphereGeometry(0.11, 12, 10), MM.brassLite, 0, 0.58, 0, g, { cast: false });
+  add(new THREE.SphereGeometry(0.085, 12, 10), MM.brassLite, 0, 0.57, 0, g, { cast: false });
   MCY(0.07, 0.1, 0.1, MM.brass, 0, 0.5, 0, g, 12, { cast: false });
-  g.visible = false; g.scale.setScalar(1.32); cupMeshes.push(g);
+  g.visible = false; g.scale.setScalar(1.02); cupMeshes.push(g);
 }
 const coinMesh = MCY(0.27, 0.27, 0.06, MM.gold, 0, 1.53, 0, marrakech, 24, { cast: false });
 const coinStar = add(new THREE.ConeGeometry(0.11, 0.3, 4), MM.gold, 0, 1.62, 0, marrakech, { cast: false }); coinStar.scale.z = 0.35;
