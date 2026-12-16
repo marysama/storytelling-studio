@@ -3,7 +3,7 @@
   "id": "l01",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 6,
-  "text": "Tonight, in Marrakech: seven cups, one coin.",
+  "text": "Tonight in Marrakech: seven cups.",
   "who": "narrator",
   "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像夜市挑战开场，语速明显加快但吐字清楚，不要拖长停顿。"
  },
@@ -11,7 +11,7 @@
   "id": "l02",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 126,
-  "text": "Coin under cup four. Watch it.",
+  "text": "One coin, under cup four.",
   "who": "narrator",
   "instruct": "请用神秘、专注的语气说一句话，强调数字四，语速明显加快但吐字清楚，不要拖长停顿。"
  },
@@ -19,7 +19,7 @@
   "id": "l03",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 231,
-  "text": "No cuts. No tricks. Just speed.",
+  "text": "No cuts. Just speed.",
   "who": "narrator",
   "instruct": "请用自信、干脆的语气说一句话，短句有力，语速明显加快但吐字清楚，不要拖长停顿。"
  },
@@ -99,7 +99,7 @@
   "id": "l13",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1236,
-  "text": "Tomorrow: stones that walk, leaving tracks.",
+  "text": "Tomorrow: walking stones.",
   "who": "narrator",
   "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速明显加快但吐字清楚，不要拖长停顿。"
  }
