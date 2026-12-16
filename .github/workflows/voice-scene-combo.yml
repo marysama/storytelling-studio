@@ -1,0 +1,111 @@
+name: Voice scene gabungan (CosyVoice3 + VoxCPM2 + Qwen3 whisper)
+# Uji 2026-12-16: routing per kalimat B standar, E emosi nada
+# tinggi, F whisper, B standar. Script: scripts/voice_scene_combo.py
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "voice-scene-combo"
+concurrency:
+  group: voice-scene-combo
+  cancel-in-progress: false
+jobs:
+  cosyvoice3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COSYVOICE_REPO: ${{ github.workspace }}/CosyVoice
+      COSYVOICE_MODEL_DIR: ${{ github.workspace }}/models/Fun-CosyVoice3-0.5B
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - name: Clone CosyVoice (recursive, Matcha-TTS submodule)
+        run: git clone --depth 1 --recursive https://github.com/QwenAudio/CosyVoice.git CosyVoice
+      - name: Install deps CPU saja
+        run: |
+          pip install "setuptools<81" wheel
+          pip install torch==2.3.1+cpu torchaudio==2.3.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-build-isolation openai-whisper==20231117
+          pip install numpy==1.26.4 conformer==0.3.2 diffusers==0.29.0 \
+            hydra-core==1.3.2 HyperPyYAML==1.2.3 inflect==7.3.1 librosa==0.10.2 \
+            omegaconf==2.3.0 onnx==1.16.0 onnxruntime==1.18.0 protobuf==4.25 \
+            pyworld==0.3.4 soundfile==0.12.1 transformers==4.51.3 \
+            x-transformers==2.11.24 wetext==0.0.4 modelscope==1.20.0 \
+            lightning==2.2.4 matplotlib==3.7.5 rich==13.7.1 pyarrow==18.1.0 \
+            networkx==3.1 wget==3.2 gdown==5.1.0 pydantic==2.7.0 huggingface_hub
+      - name: Download model Fun-CosyVoice3-0.5B-2512
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download("FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+              local_dir="models/Fun-CosyVoice3-0.5B",
+              ignore_patterns=["flow.decoder.estimator.fp32.onnx",
+                               "speech_tokenizer_v3.batch.onnx",
+                               "llm.rl.pt"])
+          PY
+      - name: Generate kalimat 1 dan 4 (standar)
+        run: python scripts/voice_scene_combo.py cosyvoice3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-scene-combo-cosyvoice3
+          path: out/combo-cosyvoice3/
+          retention-days: 14
+
+  voxcpm2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake build-essential curl ffmpeg
+      - name: Clone llama.cpp-omni
+        run: git clone --depth 1 https://github.com/tc-mb/llama.cpp-omni.git llama.cpp-omni
+      - name: Build voxcpm2-cli (CPU)
+        run: |
+          cd llama.cpp-omni
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fpermissive
+          cmake --build build --target voxcpm2-cli -j4
+          ls -la build/bin/voxcpm2-cli
+      - name: Download GGUF weights (~3.3 GB)
+        run: |
+          mkdir -p models
+          curl -sL --retry 3 -o models/VoxCPM2-BaseLM-Q8_0.gguf \
+            https://huggingface.co/DennisHuang648/VoxCPM2-GGUF/resolve/main/VoxCPM2-BaseLM-Q8_0.gguf
+          curl -sL --retry 3 -o models/VoxCPM2-Acoustic-F16.gguf \
+            https://huggingface.co/DennisHuang648/VoxCPM2-GGUF/resolve/main/VoxCPM2-Acoustic-F16.gguf
+          ls -la models/
+      - name: Generate kalimat 2 (emosi nada tinggi)
+        env:
+          VOXCPM_CLI: ${{ github.workspace }}/llama.cpp-omni/build/bin/voxcpm2-cli
+          VOXCPM_BASE_GGUF: ${{ github.workspace }}/models/VoxCPM2-BaseLM-Q8_0.gguf
+          VOXCPM_ACOUSTIC_GGUF: ${{ github.workspace }}/models/VoxCPM2-Acoustic-F16.gguf
+        run: python3 scripts/voice_scene_combo.py voxcpm2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-scene-combo-voxcpm2
+          path: out/combo-voxcpm2/
+          retention-days: 14
+
+  qwen3tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install qwen-tts (CPU torch)
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts soundfile
+      - name: Generate kalimat 3 (whisper)
+        run: python scripts/voice_scene_combo.py qwen3tts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-scene-combo-qwen3tts
+          path: out/combo-qwen3tts/
+          retention-days: 14
