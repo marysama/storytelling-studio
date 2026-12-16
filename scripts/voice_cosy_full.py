@@ -355,6 +355,47 @@ elif _cfg.get("sfx") == "yoro2":
     crowd = lp_fast(noise(6.0),500)*0.10
     place(sfx, crowd.astype(np.float32), fs0)
     print("yoro2 cue ok", flush=True)
+elif _cfg.get("sfx") == "cups7":
+    # Kuis 7 cups Marrakech: gesekan cangkir kuningan persis tiap swap event
+    # story.js, clink koin mark/reveal, tick countdown, tanpa bed melodis.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    def cup_slide(t0, gain=0.30, dur=0.34):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = (lp_fast(noise(dur), 1600) * 0.8
+               + np.sin(2 * np.pi * 2100 * t) * np.exp(-t * 30) * 0.18) \
+              * np.sin(np.pi * np.minimum(1, t / dur)) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def coin_clink(t0, gain=0.20):
+        d = 0.5; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * 3300 * t) + 0.45 * np.sin(2 * np.pi * 4950 * t)) * np.exp(-t * 14) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def ding7(t0, freq=1180, gain=0.16):
+        d = 0.8; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2 * t)) * np.exp(-t * 6) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # ambience pasar malam jauh: keramaian pelan di bawah dialog
+    crowd = lp_fast(noise(DUR), 420)
+    crowd = crowd / (np.sqrt(np.mean(crowd ** 2)) + 1e-9) * 0.006
+    place(sfx, crowd.astype(np.float32), 0)
+    coin_clink(T.get("l01", 0.2) + 1.4, 0.16)          # "one coin"
+    cup_slide(140/30, 0.26, 0.4); coin_clink(150/30, 0.22)   # mark angkat cup 4
+    cup_slide(205/30, 0.24, 0.35)                      # tutup lagi
+    ding7(T.get("l03", 7.7) + 0.1, 980, 0.14)          # "No cuts."
+    for sf, dur in [(360,27),(392,25),(422,23),(450,21),(476,19),(500,18),(523,16),(544,15),(564,14)]:
+        cup_slide(sf/30, 0.34, max(0.22, dur/30))      # 12 swap, makin cepat
+    ding7(T.get("l06", 19.7) + 0.1, 980, 0.18)         # "Stop."
+    tt = 690/30                                        # countdown ticking
+    while tt < 800/30:
+        place(sfx, tick(), tt, 0.55); tt += 0.42
+    cup_slide(800/30, 0.30, 0.45); coin_clink(812/30, 0.26); ding7(812/30, 1320, 0.20)  # reveal cup 2
+    cd = 1.6; cn = int(cd * SR); ct = np.arange(cn) / SR
+    cheer = lp_fast(noise(cd), 2400) * np.sin(np.pi * np.minimum(1, ct / cd)) ** 1.5 * 0.18
+    place(sfx, cheer.astype(np.float32), 800/30)
+    for sf in [885, 900, 915, 930, 945]:               # replay gesekan pelan
+        cup_slide(sf/30, 0.16, 0.3)
+    ding7(T.get("l12", 38.2) + 1.2, 1180, 0.15)        # kartu 14%
+    place(sfx, rumble(1.8, 0.32), T.get("l13", 41.2) + 0.6)  # janji batu besok
+    print("cups7 cue ok", flush=True)
 elif _cfg.get("sfx") == "quiz5":
     # Kuis 5 bola 15 Des: SFX persis kata/aksi, tanpa bed musik melodis.
     # Whoosh mengikuti jadwal swap story.js (frame/30), pop persis warna

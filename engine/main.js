@@ -727,6 +727,87 @@ const nyosCupMeshes = [];
 const nyosLight = new THREE.PointLight('#ffb45e', 0, 13, 2);
 nyosLight.position.set(NX, 2.4, 1.2); scene.add(nyosLight);
 
+
+// ---------- Marrakech stage (x=180): night market, 7 brass cups, 1 coin ----------
+// Lapak pasar malam: dinding terakota lengkung, tenda garis, lentera hangat,
+// kerucut rempah di lapak samping, meja kayu tengah. Cangkir kuningan 3D
+// digerakkan story.js lewat worldAt().cups7; koin worldAt().coin.
+const MX = 180;
+const marrakech = new THREE.Group(); marrakech.position.set(MX, 0, 0); world.add(marrakech);
+const MM = {
+  terra: toon({ color: '#9c5638' }), terraDark: toon({ color: '#7c422a' }),
+  plaster: toon({ color: '#d9a878' }), teal: toon({ color: '#146b6e' }),
+  wood: texM(P.planks(53), 3, 1), woodDark: toon({ color: '#4a3220' }),
+  brass: toon({ color: '#c8922e' }), brassLite: toon({ color: '#e8b13a' }),
+  gold: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
+  glow: new THREE.MeshBasicMaterial({ color: '#ffe9a8', fog: true }),
+  red: toon({ color: '#a8232e' }), cream: toon({ color: '#f0e2c4' }),
+  stone: texM(P.stone(61), 6, 6),
+};
+const MB = (w,h,d,mat,x,y,z,parent=marrakech,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const MCY = (r0,r1,h,mat,x,y,z,parent=marrakech,seg=14,opts={}) => add(new THREE.CylinderGeometry(r0,r1,h,seg), mat, x,y,z,parent,opts);
+{ const fl = MB(18, 0.12, 15, MM.stone, 0, -0.06, 1.5, marrakech, { cast: false }); fl.receiveShadow = true;
+  // dinding belakang terakota + 3 lengkung niche teal + trim
+  MB(18, 10, 0.4, MM.terra, 0, 5, -4.2, marrakech, { cast: false });
+  for (const ax of [-4.6, 0, 4.6]) {
+    MB(2.6, 5.6, 0.18, MM.teal, ax, 3.4, -3.95, marrakech, { cast: false });
+    const arch = add(new THREE.CylinderGeometry(1.3, 1.3, 0.18, 20, 1, false, 0, Math.PI), MM.teal, ax, 6.2, -3.95, marrakech, { cast: false });
+    arch.rotation.x = Math.PI / 2; arch.rotation.z = Math.PI / 2;
+    MB(2.9, 0.22, 0.24, MM.plaster, ax, 6.25, -3.9, marrakech, { cast: false });
+    // rak botol/rempah di niche: baris toples warna tersebar
+    for (let i = 0; i < 4; i++) MCY(0.16, 0.2, 0.55, toon({ color: ['#c23a2a','#f2c230','#3dba6b','#e86a92'][(i + (ax>0?1:0)) % 4] }), ax - 0.85 + i * 0.57, 2.1, -3.8, marrakech, 10, { cast: false });
+    MB(2.4, 0.1, 0.4, MM.woodDark, ax, 1.78, -3.8, marrakech, { cast: false });
+  }
+  MB(18, 0.3, 0.5, MM.plaster, 0, 8.6, -4.0, marrakech, { cast: false });
+  // tenda garis merah/krem miring di atas lapak
+  for (let i = 0; i < 11; i++) { const aw = MB(1.35, 0.09, 3.4, i % 2 ? MM.red : MM.cream, -6.75 + i * 1.35, 7.55, -2.3, marrakech, { cast: false }); aw.rotation.x = 0.32; }
+  // lapak samping: kerucut rempah + karung + lentera di tempatnya (mapping logis)
+  for (const s of [-1, 1]) {
+    MB(3.2, 0.14, 1.6, MM.wood, s * 5.6, 1.05, -1.6);
+    for (const [lx, lz] of [[-1.4,-0.6],[1.4,-0.6],[-1.4,0.6],[1.4,0.6]]) MB(0.14, 1.05, 0.14, MM.woodDark, s * 5.6 + lx, 0.52, -1.6 + lz);
+    const cols = ['#e86a1e', '#c23a2a', '#f2c230', '#7a9a3a'];
+    for (let i = 0; i < 4; i++) {
+      MCY(0.42, 0.5, 0.34, toon({ color: '#8a6a48' }), s * 5.6 - 1.15 + i * 0.77, 1.29, -1.6, marrakech, 12);
+      add(new THREE.ConeGeometry(0.4, 0.62, 14), toon({ color: cols[(i + (s>0?2:0)) % 4] }), s * 5.6 - 1.15 + i * 0.77, 1.72, -1.6, marrakech);
+    }
+    MCY(0.5, 0.62, 0.9, toon({ color: '#b89a6a' }), s * 6.9, 0.45, 0.4, marrakech, 12);
+    MCY(0.42, 0.52, 0.75, toon({ color: '#a8885c' }), s * 6.1, 0.38, 1.1, marrakech, 12);
+  }
+  // lentera gantung berderet + tali lampu melintang
+  const r = P.rng(71);
+  for (let i = 0; i < 9; i++) {
+    const x = -6.4 + i * 1.6, y = 6.55 - Math.abs(i - 4) * 0.14 + (r() - 0.5) * 0.1;
+    MCY(0.02, 0.02, 0.7, MM.woodDark, x, y + 0.55, -2.9, marrakech, 6, { cast: false });
+    add(new THREE.SphereGeometry(0.21, 12, 10), MM.glow, x, y, -2.9, marrakech, { cast: false });
+    MCY(0.1, 0.16, 0.14, MM.brass, x, y + 0.26, -2.9, marrakech, 10, { cast: false });
+    MCY(0.16, 0.1, 0.12, MM.brass, x, y - 0.26, -2.9, marrakech, 10, { cast: false });
+  }
+  for (let i = 0; i < 15; i++) add(new THREE.SphereGeometry(0.07, 8, 8), MM.glow, -6.3 + i * 0.9, 5.55 - Math.sin(i / 14 * Math.PI) * 0.35, -3.1, marrakech, { cast: false });
+  // meja kayu tengah tempat cangkir (permukaan y=1.5)
+  MB(6.6, 0.16, 1.7, MM.wood, 0, 1.42, 0);
+  MB(6.8, 0.1, 1.85, MM.teal, 0, 1.31, 0);
+  for (const [lx, lz] of [[-3.0,-0.65],[3.0,-0.65],[-3.0,0.65],[3.0,0.65]]) MB(0.18, 1.35, 0.18, MM.woodDark, lx, 0.67, lz);
+  MB(6.2, 0.5, 0.08, MM.red, 0, 0.95, 0.82, marrakech, { cast: false }); // kain depan meja
+  for (let i = 0; i < 9; i++) { const d = add(new THREE.ConeGeometry(0.16, 0.3, 4), MM.gold, -2.8 + i * 0.7, 0.95, 0.88, marrakech, { cast: false }); d.rotation.x = Math.PI; d.scale.z = 0.3; }
+}
+// 7 cangkir kuningan identik: badan tirus + rim + knob + pita teal ukir
+const cupMeshes = [];
+for (let i = 0; i < 7; i++) {
+  const g = new THREE.Group(); marrakech.add(g);
+  MCY(0.23, 0.32, 0.52, MM.brass, 0, 0.26, 0, g, 20);
+  const rim = add(new THREE.TorusGeometry(0.315, 0.035, 8, 28), MM.brassLite, 0, 0.03, 0, g, { cast: false }); rim.rotation.x = Math.PI / 2;
+  const band = add(new THREE.TorusGeometry(0.285, 0.028, 8, 28), MM.teal, 0, 0.3, 0, g, { cast: false }); band.rotation.x = Math.PI / 2;
+  add(new THREE.SphereGeometry(0.11, 12, 10), MM.brassLite, 0, 0.58, 0, g, { cast: false });
+  MCY(0.07, 0.1, 0.1, MM.brass, 0, 0.5, 0, g, 12, { cast: false });
+  g.visible = false; cupMeshes.push(g);
+}
+const coinMesh = MCY(0.2, 0.2, 0.05, MM.gold, 0, 1.53, 0, marrakech, 24, { cast: false });
+const coinStar = add(new THREE.ConeGeometry(0.11, 0.3, 4), MM.gold, 0, 1.62, 0, marrakech, { cast: false }); coinStar.scale.z = 0.35;
+const cupGlow = noNd(add(new THREE.TorusGeometry(0.44, 0.05, 8, 32), MM.gold, 0, 1.52, 0, marrakech, { cast: false }));
+cupGlow.rotation.x = Math.PI / 2; cupGlow.visible = false;
+const marrakechLight = new THREE.PointLight('#ffb45e', 0, 15, 2);
+marrakechLight.position.set(MX, 3.2, 2.2); scene.add(marrakechLight);
+
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
 {
@@ -847,12 +928,23 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos;
-  // Nyos stage: sembunyikan stage tetangga + awan cat saat nyos (bocor di wide)
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech;
+  // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
-  yoro.visible = !S.nyos;
-  room.visible = bath.visible = !S.nyos;
-  for (const c of clouds) c.visible = !S.nyos;
+  marrakech.visible = !!S.marrakech;
+  yoro.visible = !S.nyos && !S.marrakech;
+  room.visible = bath.visible = !S.nyos && !S.marrakech;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech;
+  if (S.marrakech) {
+    if (S.cups7) S.cups7.forEach((c, i) => { const g = cupMeshes[i]; if (!g) return;
+      g.visible = true; g.position.set(c.x - MX, 1.5 + (c.lift || 0), c.z); });
+    const cn = S.coin || {};
+    coinMesh.visible = coinStar.visible = !!cn.visible;
+    if (cn.visible) { coinMesh.position.set(cn.x - MX, 1.53, cn.z); coinStar.position.set(cn.x - MX, 1.64 + 0.05 * Math.sin(f * 0.3), cn.z); coinStar.rotation.y = f * 0.12; }
+    cupGlow.visible = !!cn.glow;
+    if (cn.glow) cupGlow.position.set(cn.glowX - MX, 1.52, cn.glowZ || 0);
+    marrakechLight.intensity = 13 * warmF;
+  } else marrakechLight.intensity = 0;
   if (S.nyos) {
     const lit = (groups, frac) => groups.forEach((lamps, i) => {
       const on = i < Math.round((frac ?? 1) * groups.length);
@@ -870,7 +962,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);

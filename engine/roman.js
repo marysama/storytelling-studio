@@ -387,6 +387,10 @@ export const CHARL = {
   nyosHerder:   { skin:'#7a4a2c', skinSh:'#633c22', hair:'#14100c', style:'crop', shirt:'#b04a2e', pants:'#33302e', faceW:0.9, blush:'#a85a44', boots:'#4a3626' },
   nyosVillagerA:{ skin:'#7f5233', skinSh:'#684228', hair:'#1a100a', style:'cornrows', headTie:'#b03a5e', shirt:'#7a3a8e', pants:'#b86a2e', skirt:true, pattern:'dots', patternCol:'#f6e3b8', patternCol2:'#e86a92', faceW:0.96, blush:'#b06a50', boots:'#3a2a1e' },
   nyosVillagerB:{ skin:'#654026', skinSh:'#50321e', hair:'#120c08', style:'crop', shirt:'#2e7a4a', pants:'#5a4632', pattern:'stripes', patternCol:'#f2c230', patternCol2:'#f6e3b8', faceW:0.92, blush:'#96604a', boots:'#33302c' },
+  // Marrakech 7 cups (17 Des 2026): cast BARU beda total dari Yoro/kuis/Nyos.
+  // Host: fez merah + janggut pendek + djellaba krem trim teal/emas.
+  marrakechHost:{ skin:'#b97a4e', skinSh:'#9c6238', hair:'#1c120c', beard:'#241610', style:'fez', shirt:'#f0e2c4', pants:'#7a4a2e', pattern:'stripes', patternCol:'#146b6e', patternCol2:'#c8922e', faceW:0.94, blush:'#c47a52', boots:'#4a2e1c' },
+  marrakechGuest:{ skin:'#c98a5a', skinSh:'#a96f42', hair:'#2a1a12', style:'scarf', headTie:'#a8234e', shirt:'#146b6e', pants:'#5a2e4e', pattern:'dots', patternCol:'#f2c230', patternCol2:'#e86a92', faceW:0.92, blush:'#d48a62', boots:'#3a2a3a' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
   return `rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`;};
@@ -518,6 +522,21 @@ export const charL=(p,key,opts={})=>{
       g.ellipse(cx,headCy-r*0.5,r*faceW*1.02,r*0.6,0,Math.PI*1.06,Math.PI*1.94);
       g.strokeStyle=col;g.lineWidth=r*0.07-i*r*0.015;g.stroke(); });
     ell(cx,headCy-r*1.08,r*0.13,r*0.11,'#f2c230',INK,3.5); }
+  if(O.style==='fez'){ // janggut pendek + fez merah rumbai emas
+    g.beginPath();g.ellipse(cx,headCy+r*0.58,r*0.6,r*0.55,0,0,Math.PI);
+    g.fillStyle=O.beard||'#241610';g.fill();
+    poly([[cx-r*0.62,headCy-r*0.52],[cx-r*0.5,headCy-r*1.18],[cx+r*0.5,headCy-r*1.18],[cx+r*0.62,headCy-r*0.52]],'#a8232e',INK,5);
+    rr(cx-r*0.62,headCy-r*0.66,r*1.24,r*0.16,7,'#7e1822');
+    ell(cx,headCy-r*1.2,r*0.14,r*0.1,'#f2c230',INK,3);
+    g.strokeStyle='#f2c230';g.lineWidth=r*0.05;g.beginPath();
+    g.moveTo(cx+r*0.1,headCy-r*1.16);g.quadraticCurveTo(cx+r*0.72,headCy-r*1.05,cx+r*0.7,headCy-r*0.62);g.stroke();
+    ell(cx+r*0.7,headCy-r*0.55,r*0.1,r*0.16,'#f2c230',INK,3); }
+  if(O.style==='scarf'){ // kerudung magenta melingkari wajah + ekor samping
+    g.beginPath();g.ellipse(cx,headCy-r*0.12,r*1.08,r*1.12,0,Math.PI*0.95,Math.PI*2.05);
+    g.strokeStyle=O.headTie||'#a8234e';g.lineWidth=r*0.42;g.stroke();
+    g.beginPath();g.ellipse(cx,headCy-r*0.12,r*1.08,r*1.12,0,Math.PI*1.05,Math.PI*1.95);
+    g.strokeStyle='#f2c230';g.lineWidth=r*0.06;g.stroke();
+    rr(cx+r*0.78,headCy+r*0.1,r*0.34,r*1.15,r*0.16,O.headTie||'#a8234e',INK,4); }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){
