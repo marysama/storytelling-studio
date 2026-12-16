@@ -130,6 +130,45 @@ elif MODEL == "qwen3tts":
         sf.write(os.path.join(OUT, slug + ".wav"), wavs[0], sr)
         record(slug, text, instructs[slug], gen, len(wavs[0]) / sr, sr)
 
+elif MODEL == "ming":
+    # Ming-3.0-tts-0.5B (inclusionAI/Ant Group, MIT kode+weights),
+    # #1 open-weights Controlled Voice (Artificial Analysis Okt 2026).
+    # Runtime int8 komunitas (MIT) supaya cloning jalan di CPU;
+    # upstream BF16 autocast hanya CUDA. Task EMOTION: label emosi
+    # resmi Mandarin + clone ref yang sama. crying/whisper/shout
+    # tidak ada label resmi -> dipetakan sad/fear/angry (jujur).
+    sys.path.insert(0, os.environ["MING_REPO"])
+    from int8_runtime import MingTTSInt8
+
+    report["model_id"] = ("inclusionAI/Ming-3.0-tts-0.5B int8 "
+                          "(ahmadw) task EMOTION, clone ref-father")
+    emotions = {
+        "01-neutral": "中性",
+        "02-sad": "悲伤",
+        "03-crying": "悲伤",
+        "04-fear": "恐惧",
+        "05-angry": "愤怒",
+        "06-joyful": "高兴",
+        "07-surprised": "惊讶",
+        "08-whisper": "恐惧",
+        "09-shout": "愤怒",
+    }
+    t0 = time.time()
+    model = MingTTSInt8("ahmadw/Ming-3.0-tts-0.5B-int8", device="cpu")
+    report["load_s"] = round(time.time() - t0, 1)
+    print("load", report["load_s"], "s", flush=True)
+    for slug, text in LINES:
+        out_path = os.path.join(OUT, slug + ".wav")
+        t = time.time()
+        model.synthesize(
+            task="EMOTION", text=text,
+            controls={"emotion": emotions[slug]},
+            prompt_wav_path=REF, use_spk_emb=True,
+            output_path=out_path)
+        gen = time.time() - t
+        dur, sr = wav_info(out_path)
+        record(slug, text, f"EMOTION {emotions[slug]}", gen, dur, sr)
+
 else:
     raise SystemExit(f"model tidak dikenal: {MODEL}")
 

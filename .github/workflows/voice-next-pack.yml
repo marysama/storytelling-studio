@@ -1,4 +1,4 @@
-name: Voice kandidat berikutnya (VoxCPM2 + Qwen3, 9 emosi)
+name: Voice kandidat berikutnya (VoxCPM2 + Qwen3 + Ming, 9 emosi)
 # Uji 2026-12-16: ZONOS3-Mini ditolak user. Kalimat sama Model A/B/D,
 # file per emosi berlabel. Script: scripts/voice_next_pack.py
 on:
@@ -66,4 +66,32 @@ jobs:
         with:
           name: voice-emotion-pack-qwen3tts
           path: out/qwen3tts/
+          retention-days: 14
+
+  ming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Clone Ming-3.0-tts
+        run: git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts.git Ming-3.0-tts
+      - name: Install deps CPU
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -viE "^(torch|torchaudio|flash-attn|pynini)" Ming-3.0-tts/requirements.txt > /tmp/ming-req.txt || true
+          cat /tmp/ming-req.txt
+          pip install -r /tmp/ming-req.txt || pip install transformers==4.46.3 soundfile huggingface_hub onnxruntime
+          curl -sL --retry 3 -o Ming-3.0-tts/int8_runtime.py \
+            https://huggingface.co/ahmadw/Ming-3.0-tts-0.5B-int8/resolve/main/int8_runtime.py
+          ls -la Ming-3.0-tts/int8_runtime.py
+      - name: Generate 9 emosi
+        env:
+          MING_REPO: ${{ github.workspace }}/Ming-3.0-tts
+        run: python scripts/voice_next_pack.py ming
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-emotion-pack-ming
+          path: out/ming/
           retention-days: 14
