@@ -170,9 +170,9 @@ export const actorsAt = (f, T) => {
   const oo2 = { seed: 71, blink: blinkAt(f, 71), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...gpose };
   return [
     { key: 'mhost' + JSON.stringify(oo), draw: (p) => T.charL(p, 'marrakechHost', oo),
-      x: 177.7, y: 0.62, z: -1.5, s: 0.92, tint: '#fff0dd', ground: 0.62 },
+      x: 177.35, y: 0.85, z: -1.5, s: 0.95, tint: '#fff0dd', ground: 0.85 },
     { key: 'mguest' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'marrakechGuest', oo2),
-      x: 182.35, y: 0.62, z: -1.5, s: 0.84, tint: '#ffe8d8', ground: 0.62 },
+      x: 182.7, y: 0.85, z: -1.5, s: 0.87, tint: '#ffe8d8', ground: 0.85 },
   ];
 };
 
@@ -230,7 +230,7 @@ export const fxAt = (f, T) => {
   const showNums = f < 300 || f >= 585;
   if (showNums) for (let i = 0; i < 7; i++)
     out.push(FX('num' + i + (f >= REVEAL_F && i === 1 ? 'hot' : ''), drawNumber(i + 1, f >= REVEAL_F && i === 1),
-      [SLOT_X[i], 0.88, 1.2], 0.56, { alpha: 0.98, order: 7 }));
+      [SLOT_X[i], 0.7, 1.2], 0.52, { alpha: 0.98, order: 7 }));
   // ring emas di cangkir koin saat mark + reveal + replay
   if ((f >= 140 && f < 225) || (f >= REVEAL_F && f <= REPLAY_B)) {
     const c = cups[COIN_ID];

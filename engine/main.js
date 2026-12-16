@@ -792,7 +792,7 @@ const MCY = (r0,r1,h,mat,x,y,z,parent=marrakech,seg=14,opts={}) => add(new THREE
 { // foreground: karpet pola + peti/karung/lentera lantai di sisi (lantai tidak kosong)
   const rug = MB(7.5, 0.04, 3.6, MM.red, 0, 0.02, 2.6, marrakech, { cast: false }); rug.receiveShadow = true;
   MB(7.1, 0.045, 3.2, MM.teal, 0, 0.025, 2.6, marrakech, { cast: false });
-  MB(6.6, 0.05, 2.7, toon({ color: '#c8922e' }), 0, 0.03, 2.6, marrakech, { cast: false });
+  MB(6.6, 0.05, 2.7, toon({ color: '#7e2a30' }), 0, 0.03, 2.6, marrakech, { cast: false });
   for (const s of [-1, 1]) {
     MB(0.95, 0.95, 0.95, MM.wood, s * 3.1, 0.48, 2.2);
     MB(0.75, 0.75, 0.75, MM.woodDark, s * 3.05, 1.32, 2.25);
@@ -815,8 +815,8 @@ for (let i = 0; i < 7; i++) {
   MCY(0.07, 0.1, 0.1, MM.brass, 0, 0.5, 0, g, 12, { cast: false });
   g.visible = false; g.scale.setScalar(1.02); cupMeshes.push(g);
 }
-const coinMesh = MCY(0.27, 0.27, 0.06, MM.gold, 0, 1.53, 0, marrakech, 24, { cast: false });
-const coinStar = add(new THREE.ConeGeometry(0.11, 0.3, 4), MM.gold, 0, 1.62, 0, marrakech, { cast: false }); coinStar.scale.z = 0.35;
+const coinMesh = MCY(0.3, 0.3, 0.07, MM.gold, 0, 1.53, 0, marrakech, 24, { cast: false });
+const coinStar = add(new THREE.ConeGeometry(0.16, 0.44, 4), MM.gold, 0, 1.62, 0, marrakech, { cast: false }); coinStar.scale.z = 0.35;
 const cupGlow = noNd(add(new THREE.TorusGeometry(0.44, 0.05, 8, 32), MM.gold, 0, 1.52, 0, marrakech, { cast: false }));
 cupGlow.rotation.x = Math.PI / 2; cupGlow.visible = false;
 const marrakechLight = new THREE.PointLight('#ffb45e', 0, 15, 2);
