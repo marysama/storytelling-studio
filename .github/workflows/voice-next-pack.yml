@@ -8,11 +8,16 @@ on:
         description: "diabaikan (kompatibilitas helper dispatch)"
         required: false
         default: "voice-next-pack"
+      only:
+        description: "job saja: voxcpm2/qwen3tts/ming/kosong=semua"
+        required: false
+        default: ""
 concurrency:
   group: voice-next-pack
   cancel-in-progress: false
 jobs:
   voxcpm2:
+    if: inputs.only == '' || inputs.only == 'voxcpm2'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -50,6 +55,7 @@ jobs:
           retention-days: 14
 
   qwen3tts:
+    if: inputs.only == '' || inputs.only == 'qwen3tts'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -69,6 +75,7 @@ jobs:
           retention-days: 14
 
   ming:
+    if: inputs.only == '' || inputs.only == 'ming'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

@@ -51,9 +51,14 @@ def record(slug, text_in, control, gen_s, dur_s, sr):
 
 
 def wav_info(path):
-    import wave
-    with wave.open(path) as w:
-        return w.getnframes() / w.getframerate(), w.getframerate()
+    try:
+        import wave
+        with wave.open(path) as w:
+            return w.getnframes() / w.getframerate(), w.getframerate()
+    except Exception:
+        import soundfile as sf
+        info = sf.info(path)
+        return info.frames / info.samplerate, info.samplerate
 
 
 if MODEL == "voxcpm2":
