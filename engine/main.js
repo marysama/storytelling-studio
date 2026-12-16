@@ -789,6 +789,21 @@ const MCY = (r0,r1,h,mat,x,y,z,parent=marrakech,seg=14,opts={}) => add(new THREE
   MB(6.2, 0.5, 0.08, MM.red, 0, 0.95, 0.82, marrakech, { cast: false }); // kain depan meja
   for (let i = 0; i < 9; i++) { const d = add(new THREE.ConeGeometry(0.16, 0.3, 4), MM.gold, -2.8 + i * 0.7, 0.95, 0.88, marrakech, { cast: false }); d.rotation.x = Math.PI; d.scale.z = 0.3; }
 }
+{ // foreground: karpet pola + peti/karung/lentera lantai di sisi (lantai tidak kosong)
+  const rug = MB(7.5, 0.04, 3.6, MM.red, 0, 0.02, 2.6, marrakech, { cast: false }); rug.receiveShadow = true;
+  MB(7.1, 0.045, 3.2, MM.teal, 0, 0.025, 2.6, marrakech, { cast: false });
+  MB(6.6, 0.05, 2.7, toon({ color: '#c8922e' }), 0, 0.03, 2.6, marrakech, { cast: false });
+  for (const s of [-1, 1]) {
+    MB(0.95, 0.95, 0.95, MM.wood, s * 3.1, 0.48, 2.2);
+    MB(0.75, 0.75, 0.75, MM.woodDark, s * 3.05, 1.32, 2.25);
+    MCY(0.42, 0.55, 0.85, toon({ color: '#b89a6a' }), s * 2.35, 0.43, 3.1, marrakech, 12);
+    add(new THREE.ConeGeometry(0.36, 0.5, 12), toon({ color: s < 0 ? '#e86a1e' : '#c23a2a' }), s * 2.35, 1.08, 3.1, marrakech);
+    add(new THREE.SphereGeometry(0.2, 12, 10), MM.glow, s * 3.1, 1.95, 2.25, marrakech, { cast: false });
+    MCY(0.1, 0.15, 0.14, MM.brass, s * 3.1, 2.2, 2.25, marrakech, 10, { cast: false });
+    // panggung kecil di belakang meja tempat host berdiri
+    MB(1.7, 0.62, 1.1, MM.woodDark, s * 2.28, 0.31, -1.5);
+  }
+}
 // 7 cangkir kuningan identik: badan tirus + rim + knob + pita teal ukir
 const cupMeshes = [];
 for (let i = 0; i < 7; i++) {

@@ -170,9 +170,9 @@ export const actorsAt = (f, T) => {
   const oo2 = { seed: 71, blink: blinkAt(f, 71), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...gpose };
   return [
     { key: 'mhost' + JSON.stringify(oo), draw: (p) => T.charL(p, 'marrakechHost', oo),
-      x: 177.75, y: 0, z: -1.35, s: 0.88, tint: '#fff0dd', ground: 0 },
+      x: 177.7, y: 0.62, z: -1.5, s: 0.92, tint: '#fff0dd', ground: 0.62 },
     { key: 'mguest' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'marrakechGuest', oo2),
-      x: 182.3, y: 0, z: -1.35, s: 0.8, tint: '#ffe8d8', ground: 0 },
+      x: 182.35, y: 0.62, z: -1.5, s: 0.84, tint: '#ffe8d8', ground: 0.62 },
   ];
 };
 
