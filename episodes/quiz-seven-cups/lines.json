@@ -3,17 +3,17 @@
   "id": "l01",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 6,
-  "text": "Tonight, in a Marrakech night market: seven cups, one coin.",
+  "text": "Tonight, in Marrakech: seven cups, one coin.",
   "who": "narrator",
-  "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像夜市挑战开场，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像夜市挑战开场，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l02",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 126,
-  "text": "The coin hides under cup four. Watch it.",
+  "text": "Coin under cup four. Watch it.",
   "who": "narrator",
-  "instruct": "请用神秘、专注的语气说一句话，强调数字四，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用神秘、专注的语气说一句话，强调数字四，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l03",
@@ -21,15 +21,15 @@
   "start_frame": 231,
   "text": "No cuts. No tricks. Just speed.",
   "who": "narrator",
-  "instruct": "请用自信、干脆的语气说一句话，短句有力，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用自信、干脆的语气说一句话，短句有力，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l04",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 321,
-  "text": "Follow that cup. Do not look away.",
+  "text": "Follow that cup. Do not blink.",
   "who": "narrator",
-  "instruct": "请用紧张、催促的语气说一句话，带着挑战感，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用紧张、催促的语气说一句话，带着挑战感，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l05",
@@ -37,7 +37,7 @@
   "start_frame": 456,
   "text": "Faster. Two pairs at once.",
   "who": "narrator",
-  "instruct": "请用更紧张、惊讶的语气说一句话，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用更紧张、惊讶的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l06",
@@ -45,62 +45,62 @@
   "start_frame": 591,
   "text": "Stop. Which cup: one to seven?",
   "who": "narrator",
-  "instruct": "请用突然停住、好奇邀请的语气说一句话，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用突然停住、好奇邀请的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l07",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 696,
-  "text": "Lock it in. Comment your number now.",
+  "text": "Lock it in. Comment your number.",
   "who": "narrator",
-  "instruct": "请用坚定、催促但友好的语气说一句话，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用坚定、催促但友好的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l08",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 786,
-  "text": "Cup two. Did your eyes keep it?",
+  "text": "Cup two. Did you keep it?",
   "who": "narrator",
-  "instruct": "请用揭晓时惊喜、带笑意的语气说一句话，强调数字二，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用揭晓时惊喜、带笑意的语气说一句话，强调数字二，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l09",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 876,
-  "text": "Watch only the glowing cup's path.",
+  "text": "Watch the glowing cup's path.",
   "who": "narrator",
-  "instruct": "请用平静、引导注意的语气说一句话，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用平静、引导注意的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l10",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 966,
-  "text": "Your brain tracks about four moving things at once.",
+  "text": "Your brain tracks about four moving things.",
   "who": "narrator",
-  "instruct": "请用清晰、讲解科学的语气说一句话，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用清晰、讲解科学的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l11",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1056,
-  "text": "Speed them up, and even one can vanish.",
+  "text": "Speed up, and one can vanish.",
   "who": "narrator",
-  "instruct": "请用惊奇、强调的语气说一句话，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用惊奇、强调的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l12",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1146,
-  "text": "Guessing blind? One in seven. About fourteen percent.",
+  "text": "Guessing blind? One in seven.",
   "who": "narrator",
-  "instruct": "请用轻松、带一点幽默的讲解语气说一句话，数字说清楚，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用轻松、带一点幽默的讲解语气说一句话，数字说清楚，语速明显加快但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l13",
   "ref": "episodes/lake-nyos/ref-narrator.flac",
   "start_frame": 1236,
-  "text": "Tomorrow: stones that walk across a desert, leaving tracks.",
+  "text": "Tomorrow: stones that walk, leaving tracks.",
   "who": "narrator",
-  "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速正常偏快，不要拖长停顿。"
+  "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速明显加快但吐字清楚，不要拖长停顿。"
  }
 ]

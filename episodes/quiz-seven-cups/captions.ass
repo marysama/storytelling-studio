@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,36,&H0000FFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3,0,2,40,40,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:00.85,Default,,0,0,0,,Tonight,
+Dialogue: 0,0:00:00.85,0:00:04.11,Default,,0,0,0,,in a Marrakech night market: seven cups,
+Dialogue: 0,0:00:04.11,0:00:04.84,Default,,0,0,0,,one coin.
+Dialogue: 0,0:00:05.09,0:00:07.43,Default,,0,0,0,,The coin hides under cup four.
+Dialogue: 0,0:00:07.43,0:00:08.13,Default,,0,0,0,,Watch it.
+Dialogue: 0,0:00:08.38,0:00:09.21,Default,,0,0,0,,No cuts.
+Dialogue: 0,0:00:09.21,0:00:10.24,Default,,0,0,0,,No tricks.
+Dialogue: 0,0:00:10.24,0:00:11.38,Default,,0,0,0,,Just speed.
+Dialogue: 0,0:00:11.63,0:00:12.93,Default,,0,0,0,,Follow that cup.
+Dialogue: 0,0:00:12.93,0:00:14.31,Default,,0,0,0,,Do not look away.
+Dialogue: 0,0:00:15.20,0:00:16.01,Default,,0,0,0,,Faster.
+Dialogue: 0,0:00:16.01,0:00:18.08,Default,,0,0,0,,Two pairs at once.
+Dialogue: 0,0:00:19.70,0:00:20.16,Default,,0,0,0,,Stop.
+Dialogue: 0,0:00:20.16,0:00:22.38,Default,,0,0,0,,Which cup: one to seven?
+Dialogue: 0,0:00:23.20,0:00:23.97,Default,,0,0,0,,Lock it in.
+Dialogue: 0,0:00:23.97,0:00:25.64,Default,,0,0,0,,Comment your number now.
+Dialogue: 0,0:00:26.20,0:00:26.94,Default,,0,0,0,,Cup two.
+Dialogue: 0,0:00:26.94,0:00:28.96,Default,,0,0,0,,Did your eyes keep it?
+Dialogue: 0,0:00:29.21,0:00:31.81,Default,,0,0,0,,Watch only the glowing cup's path.
+Dialogue: 0,0:00:32.20,0:00:34.92,Default,,0,0,0,,Your brain tracks about four moving things at once.
+Dialogue: 0,0:00:35.20,0:00:36.35,Default,,0,0,0,,Speed them up,
+Dialogue: 0,0:00:36.35,0:00:38.32,Default,,0,0,0,,and even one can vanish.
+Dialogue: 0,0:00:38.57,0:00:39.91,Default,,0,0,0,,Guessing blind?
+Dialogue: 0,0:00:39.91,0:00:41.07,Default,,0,0,0,,One in seven.
+Dialogue: 0,0:00:41.07,0:00:43.13,Default,,0,0,0,,About fourteen percent.
+Dialogue: 0,0:00:43.38,0:00:47.50,Default,,0,0,0,,Tomorrow: stones that walk across a desert,
+Dialogue: 0,0:00:47.50,0:00:48.94,Default,,0,0,0,,leaving tracks.

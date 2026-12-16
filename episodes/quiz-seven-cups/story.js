@@ -44,19 +44,19 @@ export const lightFor = (S, f) => {
   return out;
 };
 const CAMS = {
-  hook:     [[180, 2.9, 11.2], [180, 1.95, -0.6], 53],
-  mark:     [[178.7, 2.6, 10.2], [180.2, 1.9, -0.4], 50],
-  nocuts:   [[181.3, 2.9, 10.4], [179.8, 1.9, -0.4], 51],
-  shuffleA: [[178.5, 3.3, 11.4], [180.2, 1.85, -0.5], 55],
-  shuffleB: [[181.5, 3.2, 11.2], [179.8, 1.85, -0.5], 55],
-  guess:    [[180, 2.5, 10.0], [180, 1.85, -0.3], 50],
-  lock:     [[179, 2.4, 9.8], [180.2, 1.85, -0.3], 49],
-  reveal:   [[181, 2.6, 10.0], [180, 1.9, -0.3], 50],
-  replay:   [[178.6, 3.1, 11.0], [180.2, 1.85, -0.5], 54],
-  why:      [[181.4, 2.8, 10.6], [179.8, 1.9, -0.5], 52],
-  why2:     [[178.6, 2.8, 10.6], [180.2, 1.9, -0.5], 52],
-  odds:     [[181.2, 2.7, 10.4], [179.9, 1.9, -0.5], 51],
-  next:     [[180, 3.0, 11.6], [180, 1.95, -0.6], 53],
+  hook:     [[180, 2.45, 10.6], [180, 2.0, -0.6], 52],
+  mark:     [[178.8, 2.3, 9.8], [180.2, 1.95, -0.4], 50],
+  nocuts:   [[181.2, 2.45, 10.0], [179.8, 1.95, -0.4], 51],
+  shuffleA: [[178.6, 2.7, 10.8], [180.2, 1.9, -0.5], 54],
+  shuffleB: [[181.4, 2.65, 10.6], [179.8, 1.9, -0.5], 54],
+  guess:    [[180, 2.25, 9.6], [180, 1.9, -0.3], 50],
+  lock:     [[179.1, 2.15, 9.4], [180.2, 1.9, -0.3], 49],
+  reveal:   [[180.9, 2.3, 9.6], [180, 1.95, -0.3], 50],
+  replay:   [[178.7, 2.6, 10.4], [180.2, 1.9, -0.5], 53],
+  why:      [[181.3, 2.4, 10.2], [179.8, 1.95, -0.5], 52],
+  why2:     [[178.7, 2.4, 10.2], [180.2, 1.95, -0.5], 52],
+  odds:     [[181.1, 2.35, 10.0], [179.9, 1.95, -0.5], 51],
+  next:     [[180, 2.55, 11.0], [180, 2.0, -0.6], 53],
 };
 export const camAt = (f) => {
   const c = flightCam(f, SHOTS, (S, ff) => {
@@ -170,9 +170,9 @@ export const actorsAt = (f, T) => {
   const oo2 = { seed: 71, blink: blinkAt(f, 71), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...gpose };
   return [
     { key: 'mhost' + JSON.stringify(oo), draw: (p) => T.charL(p, 'marrakechHost', oo),
-      x: 176.9, y: 0, z: 1.6, s: 0.74, tint: '#fff0dd', ground: 0 },
+      x: 177.55, y: 0, z: 2.9, s: 0.8, tint: '#fff0dd', ground: 0 },
     { key: 'mguest' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'marrakechGuest', oo2),
-      x: 183.2, y: 0, z: 1.4, s: 0.68, tint: '#ffe8d8', ground: 0 },
+      x: 182.55, y: 0, z: 2.7, s: 0.72, tint: '#ffe8d8', ground: 0 },
   ];
 };
 
@@ -230,18 +230,18 @@ export const fxAt = (f, T) => {
   const showNums = f < 300 || f >= 585;
   if (showNums) for (let i = 0; i < 7; i++)
     out.push(FX('num' + i + (f >= REVEAL_F && i === 1 ? 'hot' : ''), drawNumber(i + 1, f >= REVEAL_F && i === 1),
-      [SLOT_X[i], 0.72, 1.05], 0.4, { alpha: 0.98, order: 7 }));
+      [SLOT_X[i], 0.88, 1.2], 0.56, { alpha: 0.98, order: 7 }));
   // ring emas di cangkir koin saat mark + reveal + replay
   if ((f >= 140 && f < 225) || (f >= REVEAL_F && f <= REPLAY_B)) {
     const c = cups[COIN_ID];
     out.push(FX('ring' + q((f % 20) / 20, 2), drawRing((f % 20) / 20), [c.x, 1.95 + (c.lift || 0), c.z + 0.25], 0.6, { alpha: 0.95, order: 7 }));
   }
-  if (f >= 585 && f < 690) out.push(FX('qmark', drawQuestion, [180, 3.9, -0.8], 0.8, { alpha: 0.95 }));
+  if (f >= 585 && f < 690) out.push(FX('qmark', drawQuestion, [180, 3.55, -0.8], 0.95, { alpha: 0.95 }));
   if (f >= 690 && f < REVEAL_F) {
     const frac = Math.max(0, 1 - (f - 690) / (REVEAL_F - 690));
-    out.push(FX('cd' + q(frac, 2), drawCountdown(frac), [180, 4.0, -0.8], 0.72, { alpha: 0.98, order: 7 }));
+    out.push(FX('cd' + q(frac, 2), drawCountdown(frac), [180, 3.6, -0.8], 0.85, { alpha: 0.98, order: 7 }));
   }
-  if (f >= 1185 && f < 1230) out.push(FX('pct', drawPercent, [181.3, 3.9, -0.8], 0.85, { alpha: 0.98, order: 7 }));
+  if (f >= 1185 && f < 1230) out.push(FX('pct', drawPercent, [181.2, 3.55, -0.8], 0.95, { alpha: 0.98, order: 7 }));
   if (f >= REVEAL_F && f < REVEAL_F + 110) {
     const phase = (f - REVEAL_F) / 110;
     for (let i = 0; i < 4; i++)
