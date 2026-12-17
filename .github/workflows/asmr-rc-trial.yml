@@ -1,0 +1,46 @@
+name: ASMR RC trial proof
+on:
+  workflow_dispatch:
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: pip install numpy
+      - name: Siapkan three.js
+        run: |
+          mkdir -p episodes/asmr-rc-trial/lib
+          cd /tmp && rm -rf _three && mkdir _three && cd _three
+          npm pack three@0.160.0 >/dev/null 2>&1 && tar xzf three-0.160.0.tgz
+          cp package/build/three.module.js "$GITHUB_WORKSPACE/episodes/asmr-rc-trial/lib/"
+      - name: Stills dulu
+        working-directory: episodes/asmr-rc-trial
+        env: { STILLS: '1' }
+        run: node render.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asmr-rc-stills
+          path: episodes/asmr-rc-trial/frames/
+          retention-days: 14
+      - name: Render 900 frame + SFX + mux
+        working-directory: episodes/asmr-rc-trial
+        run: |
+          rm -rf frames && node render.mjs
+          python3 sfx.py
+          ffmpeg -y -framerate 30 -i frames/f%04d.png -i sfx.wav \
+            -c:v libx264 -pix_fmt yuv420p -crf 19 -preset medium \
+            -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1:LRA=11 \
+            -t 30 -movflags +faststart asmr-rc-trial.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 asmr-rc-trial.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asmr-rc-trial
+          path: episodes/asmr-rc-trial/asmr-rc-trial.mp4
+          retention-days: 14

@@ -1,0 +1,243 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+const W=720,H=1280;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1a1611);scene.fog=new THREE.Fog(0x1a1611,14,30);
+const cam=new THREE.PerspectiveCamera(42,W/H,.1,100);
+scene.add(new THREE.HemisphereLight(0xffe6c4,0x2a2018,.85));
+const key=new THREE.SpotLight(0xffd9a0,180,30,.7,.45,1.6);key.position.set(4,7,5);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);scene.add(key);
+const rim=new THREE.PointLight(0x6ab4ff,30,20);rim.position.set(-5,3,-4);scene.add(rim);
+const M=(c,r=.6,m=.1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const box=(w,h,d,c,r,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,r,m));o.castShadow=o.receiveShadow=true;return o};
+const cyl=(rt,rb,h,c,seg=20,r=.5,m=.3)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),M(c,r,m));o.castShadow=o.receiveShadow=true;return o};
+const sph=(rad,c)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(rad,20,16),M(c,.55,.1));o.castShadow=true;return o};
+function tube(a,b,rad,c){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);
+ const o=cyl(rad,rad,d.length(),c,12,.4,.5);o.position.copy(A).addScaledVector(d,.5);
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+// workshop: meja kayu, pegboard, lampu, rak botol
+const table=box(16,.35,10,0x8a6238,.85);table.position.y=-.18;scene.add(table);
+for(let i=0;i<7;i++){const plank=box(16,.02,.03,0x6e4c28,.9);plank.position.set(0,.005,-4.2+i*1.4);scene.add(plank)}
+const wall=box(18,10,.3,0x3d342a,.95);wall.position.set(0,4.4,-4.6);scene.add(wall);
+for(let x=-7;x<=7;x+=1)for(let y=1;y<8;y+=1){const hole=cyl(.045,.045,.05,0x241d16,8,.9,0);
+ hole.rotation.x=Math.PI/2;hole.position.set(x,y,-4.42);scene.add(hole)}
+const shelf=box(7,.14,1,0x5c4630,.85);shelf.position.set(-3.6,5.6,-4);scene.add(shelf);
+[0xd94f30,0x2e7fc2,0x53a65a,0xe0a52e,0x8a5fc0,0xc2c8cc].forEach((c,i)=>{
+ const b=cyl(.24,.24,.85,c,16,.35,.2);b.position.set(-6.2+i*1.05,6.1,-4);scene.add(b);
+ const cap=cyl(.13,.13,.18,0x222222,12);cap.position.set(-6.2+i*1.05,6.62,-4);scene.add(cap)});
+// alat gantung siluet
+for(let i=0;i<5;i++){const t=box(.14,1.5,.08,i%2?0xb03a2e:0x2e6fb0,.5,.4);
+ t.position.set(3.4+i*.85,5.2,-4.3);t.rotation.z=(i-2)*.06;scene.add(t)}
+// lampu meja kanan
+const lampBase=cyl(.55,.65,.16,0x22262b,24,.4,.6);lampBase.position.set(4.6,0.08,-2.6);scene.add(lampBase);
+scene.add(tube([4.6,.1,-2.6],[4.1,3.1,-2.4],.07,0x22262b),tube([4.1,3.1,-2.4],[3.1,3.9,-1.6],.07,0x22262b));
+const shade=new THREE.Mesh(new THREE.ConeGeometry(.75,1,28,1,true),M(0x2b3038,.35,.7));
+shade.position.set(2.9,3.95,-1.45);shade.rotation.z=-.7;shade.castShadow=true;scene.add(shade);
+const bulb=sph(.22,0xffe9b8);bulb.material.emissive=new THREE.Color(0xffc46b);bulb.material.emissiveIntensity=2.4;
+bulb.position.set(2.72,3.72,-1.35);scene.add(bulb);
+// alas kerja karet
+const mat=box(7.6,.07,4.6,0x24313a,.95);mat.position.set(0,.035,.2);scene.add(mat);
+for(let i=0;i<8;i++){const l=box(7.6,.012,.025,0x35505e,.9);l.position.set(0,.075,-1.8+i*.57);scene.add(l)}
+// ---- kotak RC CAR dengan tekstur canvas ----
+function boxTexture(){const c=document.createElement('canvas');c.width=1024;c.height=640;const g=c.getContext('2d');
+ const grad=g.createLinearGradient(0,0,0,640);grad.addColorStop(0,'#2c3540');grad.addColorStop(1,'#12181f');
+ g.fillStyle=grad;g.fillRect(0,0,1024,640);g.fillStyle='#e8452c';g.fillRect(0,470,1024,14);
+ g.fillStyle='#fff';g.font='italic 900 150px Arial';g.fillText('RC CAR',60,190);
+ g.font='700 44px Arial';g.fillStyle='#9fd0ff';g.fillText('4WD  BUGGY  KIT',66,258);
+ g.font='700 40px Arial';g.fillStyle='#ffd9a0';g.fillText('1:10 SCALE',66,590);
+ // siluet buggy
+ g.fillStyle='#0a0d11';g.beginPath();g.moveTo(430,470);g.lineTo(520,360);g.lineTo(700,330);g.lineTo(830,390);g.lineTo(950,410);g.lineTo(960,470);g.closePath();g.fill();
+ g.fillStyle='#1c2836';[540,850].forEach(x=>{g.beginPath();g.arc(x,480,72,0,7);g.fill()});
+ g.strokeStyle='#3f9be0';g.lineWidth=10;[540,850].forEach(x=>{g.beginPath();g.arc(x,480,40,0,7);g.stroke()});
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const carton=new THREE.Group();
+const cartonBody=new THREE.Mesh(new THREE.BoxGeometry(4.6,2.7,3.1),
+ [M(0x8a6a42,.9),M(0x8a6a42,.9),M(0x9a7a4e,.9),M(0x7a5c38,.9),
+  new THREE.MeshStandardMaterial({map:boxTexture(),roughness:.65}),M(0x8a6a42,.9)]);
+cartonBody.castShadow=cartonBody.receiveShadow=true;carton.add(cartonBody);
+const flapL=box(4.6,.06,1.55,0xa3805a,.9),flapR=box(4.6,.06,1.55,0xa3805a,.9);
+flapL.geometry.translate(0,0,-.775);flapR.geometry.translate(0,0,.775);
+flapL.position.set(0,1.36,1.55);flapR.position.set(0,1.36,-1.55);carton.add(flapL,flapR);
+carton.position.set(0,1.42,.1);scene.add(carton);
+// kantong part plastik transparan
+const bags=[];
+for(let i=0;i<4;i++){const bag=new THREE.Group();
+ const plastic=new THREE.Mesh(new THREE.BoxGeometry(1.5,.32,1.05),
+  new THREE.MeshPhysicalMaterial({color:0xdfeaf2,transparent:true,opacity:.38,roughness:.15,metalness:0}));
+ plastic.castShadow=true;bag.add(plastic);
+ for(let j=0;j<5;j++){const part=box(.34,.16,.24,[0x1c1f24,0x2e6fb0,0xd94f30,0x333a42][j%4],.4,.5);
+  part.position.set(-.5+j*.26,0,(j%2?.22:-.22));part.rotation.y=j*.7;bag.add(part)}
+ bag.position.set(-2.4+i*1.6,.24,2.15);bag.rotation.y=(i-1.5)*.18;scene.add(bag);bags.push(bag)}
+// ---- buggy ----
+const car=new THREE.Group();scene.add(car);
+const chassis=new THREE.Group();car.add(chassis);
+const plate=box(3.4,.16,1.55,0x191d22,.35,.6);plate.position.y=.62;chassis.add(plate);
+const nose=box(1.1,.14,1.1,0x22282f,.35,.6);nose.position.set(2.05,.58,0);nose.rotation.z=-.12;chassis.add(nose);
+// roll cage tubes
+const cageC=0x14181d;
+[[1.5,.7,.68],[1.5,.7,-.68],[-1.5,.7,.68],[-1.5,.7,-.68]].forEach(p=>{
+ chassis.add(tube(p,[p[0]*.45,1.75,p[2]*.55],.065,cageC))});
+chassis.add(tube([.68,1.75,.37],[-.68,1.75,.37],.065,cageC),tube([.68,1.75,-.37],[-.68,1.75,-.37],.065,cageC),
+ tube([.68,1.75,.37],[.68,1.75,-.37],.065,cageC),tube([-.68,1.75,.37],[-.68,1.75,-.37],.065,cageC),
+ tube([1.5,.7,.68],[1.5,.7,-.68],.06,cageC),tube([-1.5,.7,.68],[-1.5,.7,-.68],.06,cageC));
+// body shell biru
+const shell=new THREE.Group();
+const shellMain=box(2.5,.5,1.35,0x14509e,.28,.25);shellMain.position.set(-.1,1.08,0);shell.add(shellMain);
+const shellTop=box(1.35,.42,1.05,0x0d2f5e,.25,.3);shellTop.position.set(-.25,1.5,0);shell.add(shellTop);
+const stripe=box(2.52,.13,1.37,0xe8452c,.3,.2);stripe.position.set(-.1,.92,0);shell.add(stripe);
+const windowM=box(1.1,.3,1.08,0x9fd4ff,.1,.6);windowM.position.set(-.2,1.56,0);shell.add(windowM);
+chassis.add(shell);
+// wing belakang
+const wing=new THREE.Group();
+const wingPlate=box(.75,.07,2.1,0x14181d,.35,.5);wing.add(wingPlate);
+[-.75,.75].forEach(z=>{const fin=box(.8,.42,.06,0xe8452c,.35,.3);fin.position.set(0,-.1,z);wing.add(fin)});
+wing.position.set(-2.05,1.62,0);wing.rotation.z=.16;chassis.add(wing);
+chassis.add(tube([-1.6,.75,.4],[-2,1.55,.4],.05,cageC),tube([-1.6,.75,-.4],[-2,1.55,-.4],.05,cageC));
+// shock biru + pegas
+function shock(x,z){const g=new THREE.Group();
+ const body=cyl(.11,.11,.85,0x1c6fd6,16,.25,.7);g.add(body);
+ for(let i=0;i<6;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,8,20),M(0x35a0ff,.3,.7));
+  ring.rotation.x=Math.PI/2;ring.position.y=-.35+i*.14;ring.castShadow=true;g.add(ring)}
+ g.position.set(x,1.05,z);g.rotation.z=x>0?-.35:.35;return g}
+const shocks=[shock(1.55,.72),shock(1.55,-.72),shock(-1.55,.72),shock(-1.55,-.72)];
+shocks.forEach(s=>chassis.add(s));
+// lengan suspensi
+[[1.55,.95],[1.55,-.95],[-1.55,.95],[-1.55,-.95]].forEach(([x,z])=>{
+ chassis.add(tube([x*.72,.62,z*.45],[x,.55,z],.07,0x22282f))});
+// roda: ban torus + tapak + velg
+function wheel(){const g=new THREE.Group();
+ const tire=new THREE.Mesh(new THREE.TorusGeometry(.52,.3,18,36),M(0x15171a,.92,0));
+ tire.castShadow=tire.receiveShadow=true;g.add(tire);
+ for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const tread=box(.3,.17,.52,0x1e2126,.95,0);
+  tread.position.set(Math.cos(a)*.8,Math.sin(a)*.8,0);tread.rotation.z=a+Math.PI/2;tread.rotation.y=(i%2?.35:-.35);g.add(tread)}
+ const rimW=cyl(.42,.42,.5,0x2b323a,24,.3,.8);rimW.rotation.x=Math.PI/2;g.add(rimW);
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const spoke=box(.13,.62,.54,0x9aa6b2,.25,.9);
+  spoke.position.set(Math.cos(a)*.2,Math.sin(a)*.2,0);spoke.rotation.z=a;g.add(spoke)}
+ const hub=cyl(.13,.13,.58,0xe8452c,16,.3,.7);hub.rotation.x=Math.PI/2;g.add(hub);
+ return g}
+const wheelPos=[[1.72,.82,1.08],[1.72,.82,-1.08],[-1.72,.82,1.08],[-1.72,.82,-1.08]];
+const wheels=wheelPos.map(p=>{const w=wheel();w.position.set(...p);car.add(w);return w});
+// obeng melayang (stylized, tanpa tangan)
+const driver=new THREE.Group();
+const handle=cyl(.17,.2,1.05,0xd94f30,20,.45,.1);handle.position.y=.85;driver.add(handle);
+for(let i=0;i<6;i++){const groove=box(.05,.9,.05,0xa8321f,.5);const a=i/6*Math.PI*2;
+ groove.position.set(Math.cos(a)*.18,.85,Math.sin(a)*.18);driver.add(groove)}
+const shaft=cyl(.05,.05,1.15,0xb8c2cc,14,.2,.95);shaft.position.y=-.2;driver.add(shaft);
+const tip=cyl(.005,.05,.22,0x8a95a2,10,.2,.95);tip.position.y=-.88;driver.add(tip);
+driver.rotation.z=.5;scene.add(driver);
+// sekrup kecil
+const screws=[];
+for(let i=0;i<8;i++){const s=cyl(.09,.09,.07,0xc8d2dc,14,.2,.95);
+ s.position.set(-3.1+i*.42,.12,2.9);scene.add(s);screws.push(s)}
+// tang / kunci roda
+const wrench=new THREE.Group();
+const wHandle=box(1.5,.09,.2,0x9aa6b2,.25,.9);wrench.add(wHandle);
+const wHead=cyl(.24,.24,.12,0x7e8a96,6,.25,.9);wHead.position.x=.85;wrench.add(wHead);
+wrench.position.set(3,.12,2.7);wrench.rotation.y=-.5;scene.add(wrench);
+// baterai + kabel
+const battery=box(1.5,.42,.75,0x27313c,.4,.4);battery.position.set(-3.2,.28,-1.9);battery.rotation.y=.3;scene.add(battery);
+const battLabel=box(1.52,.2,.77,0xe0a52e,.4,.2);battLabel.position.copy(battery.position);battLabel.rotation.y=.3;scene.add(battLabel);
+// teks label scene (canvas sprite)
+function label(text){const c=document.createElement('canvas');c.width=1024;c.height=150;const g=c.getContext('2d');
+ g.fillStyle='rgba(10,12,16,.72)';g.beginPath();g.roundRect(112,18,800,112,26);g.fill();
+ g.fillStyle='#fff';g.font='800 58px Arial';g.textAlign='center';g.fillText(text,512,94);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));
+ s.scale.set(5.4,.79,1);return s}
+const labels=['RC CAR BUILD','UNBOXING','CHASSIS','WHEELS ON','FINE TUNING','FINAL CHECK','READY TO RUN'].map(label);
+labels.forEach(l=>{l.position.set(0,5.15,1.5);l.visible=false;scene.add(l)});
+// partikel debu cahaya
+const dustGeo=new THREE.BufferGeometry();const dustPos=[];
+for(let i=0;i<260;i++)dustPos.push((Math.random()-.5)*11,Math.random()*5.5,(Math.random()-.5)*7);
+dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPos,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffdca8,size:.035,transparent:true,opacity:.55}));
+scene.add(dust);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const V3=a=>new THREE.Vector3(...a);
+function camPose(t){
+ const keys=[ // [time, pos, look]
+  [0,[5.6,3.6,8.6],[0,1.5,0]],[3,[4.2,3.1,7.4],[0,1.5,0]],
+  [3.01,[3.4,5.4,6.4],[0,1.2,.4]],[6,[2.6,4.8,5.8],[0,1.1,.5]],
+  [6.01,[4.8,3.4,6.2],[.4,.9,0]],[10,[3.9,2.8,5.4],[.3,.9,0]],
+  [10.01,[-5.2,2.6,6.4],[0,.9,0]],[15,[-4.4,2.3,5.6],[0,.9,0]],
+  [15.01,[3.2,2.1,4.6],[1.2,.9,.6]],[20,[2.7,1.9,4.1],[1.2,.9,.6]],
+  [20.01,[6.4,3.2,7.6],[0,1,0]],[25,[5.4,2.8,6.8],[0,1,0]],
+  [25.01,[4.6,1.7,5.2],[0,.95,0]],[30,[3.6,1.5,4.4],[0,.95,0]]];
+ let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;
+ const A=keys[i],B=keys[i+1],k=ease(seg(t,A[0],B[0]));
+ cam.position.lerpVectors(V3(A[1]),V3(B[1]),k);
+ cam.lookAt(V3(A[2]).lerp(V3(B[2]),k));
+}
+window.renderFrame=(t)=>{
+ camPose(t);
+ const sceneIdx=t<3?0:t<6?1:t<10?2:t<15?3:t<20?4:t<25?5:6;
+ labels.forEach((l,i)=>l.visible=i===sceneIdx);
+ // kotak: scene1 tampil, scene2 flap membuka lalu kotak geser pergi
+ const open=ease(seg(t,3.4,4.6));
+ flapL.rotation.x=open*1.9;flapR.rotation.x=-open*1.9;
+ const cartonOut=ease(seg(t,5.2,6.4));
+ carton.position.set(lerp(0,-7.5,cartonOut),1.42+cartonOut*1.2,lerp(.1,-2,cartonOut));
+ carton.rotation.y=cartonOut*.8;
+ carton.visible=t<6.6;
+ // kantong part: muncul scene2, hilang bertahap
+ bags.forEach((b,i)=>{
+  const inK=ease(seg(t,3.8+i*.35,4.6+i*.35));
+  const outK=ease(seg(t,8.5+i*1.6,9.3+i*1.6));
+  b.position.y=lerp(2.6,.24,inK)+outK*2.2;
+  b.visible=inK>0&&outK<1;
+  b.rotation.z=Math.sin(t*9+i*2)*.03*(t>3.8&&t<6?1:0);
+ });
+ // mobil rakit bertahap
+ const carIn=ease(seg(t,5.6,6.8));
+ car.position.set(lerp(6.5,0,carIn),0,lerp(-1,.1,carIn));
+ car.rotation.y=lerp(-.5,-.32,seg(t,20,25))+ (t>=25?Math.sin((t-25)*1.4)*.05:0);
+ chassis.position.y=lerp(-1.6,0,ease(seg(t,6,7.2)));
+ shell.position.y=lerp(2.6,0,ease(seg(t,7.6,8.8)));
+ shell.rotation.z=(1-ease(seg(t,7.6,8.8)))*.4;
+ wing.position.y=lerp(4.2,1.62,ease(seg(t,8.8,9.8)));
+ shocks.forEach((s,i)=>{const k=ease(seg(t,7+i*.55,7.8+i*.55));
+  s.position.y=lerp(3.4,1.05,k);s.rotation.y=(1-k)*2.2});
+ wheels.forEach((w,i)=>{
+  const k=ease(seg(t,10.4+i*1.05,11.6+i*1.05));
+  const p=wheelPos[i];
+  w.position.set(lerp(p[0]+(p[0]>0?3.4:-3.4),p[0],k),lerp(2.6,p[1],k),lerp(p[2]*2.1,p[2],k));
+  const spin=t>=25?(t-25)*(t-25)*1.5:(t>=20&&t<25?Math.sin((t-20)*2.4)*.8:0);
+  w.rotation.z=-(1-k)*5-spin;
+ });
+ // obeng: scene3 sekrup chassis, scene5 fine tuning
+ const drvActive=(t>6.4&&t<10)||(t>15&&t<20);
+ driver.visible=drvActive;
+ if(drvActive){
+  const phase=t<10?(t-6.4)/3.6:(t-15)/5;
+  const spots=t<10?[[1.2,2.5,.5],[.2,2.6,-.5],[-.9,2.5,.5],[-1.4,2.6,-.4]]
+                   :[[1.72,2.3,1.08],[1.55,2.5,.72],[-1.55,2.5,-.72],[-1.72,2.3,-1.08]];
+  const idx=Math.min(3,Math.floor(phase*4)),local=(phase*4)%1;
+  const A=spots[idx],B=spots[Math.min(3,idx+1)];
+  const move=ease(seg(local,.72,1));
+  driver.position.set(lerp(A[0],B[0],move),lerp(A[1],B[1],move)-Math.sin(Math.min(1,local/.72)*Math.PI)*.55,
+   lerp(A[2],B[2],move));
+  driver.rotation.y=t*14;
+ }
+ screws.forEach((s,i)=>{s.visible=t<9+i*.15;s.rotation.y=t*3+i});
+ wrench.visible=t>14.5&&t<21;
+ if(wrench.visible)wrench.rotation.y=-.5+Math.sin((t-14.5)*2)*.35;
+ battery.visible=t>18.5;
+ if(t>18.5){const k=ease(seg(t,18.5,19.6));
+  battery.position.set(lerp(-3.2,-.4,k),lerp(.28,1.15,k),lerp(-1.9,0,k));
+  battLabel.position.copy(battery.position);battLabel.visible=true}else battLabel.visible=false;
+ // final check: mobil memantul suspensi, ready: lampu kilau + roda spin
+ if(t>=20&&t<25)car.position.y=Math.abs(Math.sin((t-20)*3.2))*.09;
+ if(t>=25)car.position.y=Math.sin((t-25)*7)*.02;
+ dust.rotation.y=t*.016;
+ bulb.material.emissiveIntensity=2.3+Math.sin(t*23)*.12;
+ renderer.render(scene,cam);
+};
+window.renderFrame(0);
+</script></body></html>
