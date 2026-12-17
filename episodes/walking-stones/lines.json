@@ -1,0 +1,130 @@
+[
+ {
+  "id": "l01",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 6,
+  "text": "December 2013. Death Valley, California. A stone just moved. Nobody touched it.",
+  "who": "narrator",
+  "instruct": "请用惊奇而克制的语气说一句话，像目击者低声报告，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l02",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 150,
+  "text": "For seventy years, tracks crossed Racetrack Playa. The movement never showed.",
+  "who": "narrator",
+  "instruct": "请用沉稳、带悬念的讲解语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l03",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 300,
+  "text": "Some trails ran for hundreds of metres. Some ended with no stone at all.",
+  "who": "narrator",
+  "instruct": "请用好奇、略带困惑的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l04",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 450,
+  "text": "Guess now: storm wind, magnetism, or something thinner? Comment one word.",
+  "who": "narrator",
+  "instruct": "请用温和、好奇、邀请的语气说一句话，不要像游戏节目主持人，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l05",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 600,
+  "text": "In 2011, researchers fitted fifteen stones with GPS. Then they waited.",
+  "who": "narrator",
+  "instruct": "请用平静、清晰的讲解语气说一句话，数字要说得清楚，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l06",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 750,
+  "text": "That December, a shallow pond covered the playa, seven centimetres deep.",
+  "who": "narrator",
+  "instruct": "请用安静、描述性的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l07",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 900,
+  "text": "Cold nights froze it into windowpane ice, just millimetres thick.",
+  "who": "narrator",
+  "instruct": "请用轻声、带寒意的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l08",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1050,
+  "text": "Near noon on December 21st, the ice began to crack.",
+  "who": "narrator",
+  "instruct": "请用紧张、屏息的语气说一句话，最后的词要清晰有力，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l09",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1200,
+  "text": "Morning sun broke the sheet into floating panels, wide as doors.",
+  "who": "narrator",
+  "instruct": "请用惊奇、明亮的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l10",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1350,
+  "text": "A light wind, barely ten miles an hour, pushed the panels.",
+  "who": "narrator",
+  "instruct": "请用平静、清晰的讲解语气说一句话，强调风很轻，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l11",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1500,
+  "text": "The panels nudged the stones, two to five metres a minute.",
+  "who": "narrator",
+  "instruct": "请用缓慢、沉稳的语气说一句话，数字要说得清楚，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l12",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1650,
+  "text": "Too slow to see. Fast enough to carve a track.",
+  "who": "narrator",
+  "instruct": "请用克制而有力量的语气说一句话，短句之间稍作停顿，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l13",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1800,
+  "text": "That day, more than sixty stones moved together.",
+  "who": "narrator",
+  "instruct": "请用惊奇、兴奋但克制的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l14",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 1950,
+  "text": "Some travelled over sixty metres, starting three football fields apart.",
+  "who": "narrator",
+  "instruct": "请用清晰、带惊叹的讲解语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l15",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 2100,
+  "text": "The desert did not need a storm. It needed a windowpane.",
+  "who": "narrator",
+  "instruct": "请用温暖、安定、释然的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l16",
+  "ref": "episodes/walking-stones/ref-narrator.flac",
+  "start_frame": 2250,
+  "text": "Tomorrow: spot the one change hiding in plain sight.",
+  "who": "narrator",
+  "instruct": "请用明亮、轻快、略带俏皮的语气说一句话，语速正常偏快，不要拖长停顿。"
+ }
+]

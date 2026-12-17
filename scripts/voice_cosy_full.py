@@ -293,6 +293,65 @@ if _cfg.get("sfx") == "nyos":
     cup_slide(W("l18", "shuffling"))
     tink(W("l18", "coin"), 3300, 0.16)                      #     coin clink "coin"
     print("nyos cue ok", flush=True)
+elif _cfg.get("sfx") == "playa":
+    # Walking Stones: angin gurun + retak es persis kata + gesekan batu.
+    # Tanpa bed melodis. Cue dari start baris final + offset kata proporsional.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def wind_gust(t0, d, gain=0.12):
+        n = int(d * SR); t = np.arange(n) / SR
+        s = lp_fast(noise(d), 650) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.4 * t))
+        place(sfx, (s * np.sin(np.pi * np.minimum(1, t / d)) ** 1.4 * gain).astype(np.float32), t0)
+    def ice_crack(t0, gain=0.3):
+        # pop + retak beruntun: burst HP pendek menurun
+        for k, dt in enumerate([0.0, 0.09, 0.21, 0.38]):
+            d = 0.07; n = int(d * SR); t = np.arange(n) / SR
+            sig = hp_fast(noise(d), 2600) * np.exp(-t * 55) * gain * (1 - k * 0.18)
+            place(sfx, sig.astype(np.float32), t0 + dt)
+        d = 0.5; n = int(d * SR); t = np.arange(n) / SR
+        place(sfx, (hp_fast(noise(d), 3400) * np.exp(-t * 7) * gain * 0.35).astype(np.float32), t0)
+    def scrape(t0, d, gain=0.14):
+        # batu bergeser di lumpur basah: noise LP kasar berdenyut pelan
+        n = int(d * SR); t = np.arange(n) / SR
+        s = lp_fast(noise(d), 420) * (0.65 + 0.35 * np.sin(2 * np.pi * 2.2 * t))
+        place(sfx, (s * np.sin(np.pi * np.minimum(1, t / d)) ** 1.2 * gain).astype(np.float32), t0)
+    def beep(t0, freq=1560, gain=0.1):
+        d = 0.12; n = int(d * SR); t = np.arange(n) / SR
+        place(sfx, (np.sin(2 * np.pi * freq * t) * np.exp(-t * 18) * gain).astype(np.float32), t0)
+    wind_gust(0.0, 5.0, 0.13)                                  # hook angin gurun
+    place(sfx, rumble(2.0, 0.3), max(0.0, W("l01", "moved") - 0.2))
+    scrape(W("l01", "moved"), 1.6, 0.16)                       # batu bergeser "moved"
+    wind_gust(W("l02", "tracks"), 4.0, 0.1)
+    for opt in ["storm", "magnetism", "thinner"]:              # tick tiap opsi tebak
+        place(sfx, tick(), W("l04", opt), 0.45)
+    for i in range(3):                                         # beep GPS
+        beep(W("l05", "GPS") + i * 0.32)
+    wind_gust(W("l06", "pond"), 3.6, 0.08)                     # kolam tenang
+    ice_crack(W("l07", "froze"), 0.16)                         # es mulai membeku
+    ice_crack(W("l08", "crack"), 0.38)                         # RETAK persis kata "crack"
+    ice_crack(W("l08", "crack") + 0.9, 0.22)
+    ice_crack(W("l09", "broke"), 0.3)                          # lembaran pecah "broke"
+    wind_gust(W("l10", "wind"), 4.2, 0.16)                     # angin ringan mendorong
+    scrape(W("l11", "nudged"), 3.4, 0.17)                      # batu didorong panel
+    scrape(W("l12", "carve"), 2.2, 0.13)                       # mengukir jejak "carve"
+    for i in range(6):                                         # 60+ batu: scrape berlapis
+        scrape(T.get("l13", 60.0) + 0.3 + i * 0.55, 1.8, 0.09)
+    wind_gust(W("l14", "apart"), 3.8, 0.11)
+    ice_crack(W("l15", "windowpane"), 0.2)                     # retak lembut penutup
+    wind_gust(W("l15", "desert"), 4.0, 0.09)
+    place(sfx, rumble(1.8, 0.32), T.get("l16", 75.0) + 0.5)    # janji kuis besok
+    beep(W("l16", "spot"), 1180, 0.12)
+    print("playa cue ok", flush=True)
 elif _cfg.get("sfx") == "yoro2":
     # Yoro v2 storyboard disetujui: pagi sesudah badai, takjub bukan horor.
     # Ambience alami: burung pagi + tetes atap; hujan CC0 hanya legenda;

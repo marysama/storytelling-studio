@@ -391,6 +391,10 @@ export const CHARL = {
   // Host: fez merah + janggut pendek + djellaba krem trim teal/emas.
   marrakechHost:{ skin:'#b97a4e', skinSh:'#9c6238', hair:'#1c120c', beard:'#241610', style:'fez', shirt:'#f0e2c4', pants:'#7a4a2e', pattern:'stripes', patternCol:'#146b6e', patternCol2:'#c8922e', faceW:0.94, blush:'#c47a52', boots:'#4a2e1c' },
   marrakechGuest:{ skin:'#c98a5a', skinSh:'#a96f42', hair:'#2a1a12', style:'scarf', headTie:'#a8234e', shirt:'#146b6e', pants:'#5a2e4e', pattern:'dots', patternCol:'#f2c230', patternCol2:'#e86a92', faceW:0.92, blush:'#d48a62', boots:'#3a2a3a' },
+  // Walking Stones Death Valley (18 Des 2026): cast peneliti lapangan BARU.
+  // Lead: topi lebar khaki + ponytail cokelat + jaket rust + ransel teal.
+  desertLead:   { skin:'#e8b088', skinSh:'#cc9064', hair:'#5a3a22', style:'field', shirt:'#b85a32', pants:'#4a4238', pack:'#146b6e', vest:'#d9c9a0', faceW:0.92, blush:'#e89a72', boots:'#5a4030' },
+  desertPartner:{ skin:'#c98a5a', skinSh:'#a96f42', hair:'#3a2e26', beard:'#8a8078', style:'bucket', shirt:'#7a8a5e', pants:'#5a4a38', pack:'#8a4a32', vest:'#c9b890', faceW:0.94, blush:'#d48a62', boots:'#4a3626' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
   return `rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`;};
@@ -425,6 +429,8 @@ export const charL=(p,key,opts={})=>{
       poly([[px,py-13],[px+15,py],[px,py+13],[px-15,py]],ry%2?O.patternCol2:O.patternCol); }
     g.restore(); }
   // torso volume membulat + shading sisi kanan + highlight kiri
+  if(O.pack){ rr(cx-bw*1.18,shoY+hgt*0.02,bw*0.42,(hipY-shoY)*0.92,16,O.pack,INK,4);
+    rr(cx+bw*0.76,shoY+hgt*0.02,bw*0.42,(hipY-shoY)*0.92,16,O.pack,INK,4); }
   const torso=[[cx-bw*0.82,shoY],[cx+bw*0.82,shoY],[cx+bw,hipY],[cx+bw*0.7,hipY+hgt*0.045],[cx-bw*0.7,hipY+hgt*0.045],[cx-bw,hipY]];
   poly(torso,O.shirt,_shade(O.shirt,0.55),6);
   poly([[cx+bw*0.34,shoY+6],[cx+bw*0.82,shoY],[cx+bw,hipY],[cx+bw*0.7,hipY+hgt*0.045],[cx+bw*0.3,hipY+hgt*0.04]],_shade(O.shirt,0.84));
@@ -438,6 +444,10 @@ export const charL=(p,key,opts={})=>{
       if(O.pattern==='dots'){ ell(px,py,13,13,col); ell(px,py,5,5,O.shirt); }
       else { poly([[px,py-17],[px+19,py],[px,py+17],[px-19,py]],col); ell(px,py,5,5,O.shirt); } }
     g.restore(); }
+  if(O.vest){ poly([[cx-bw*0.82,shoY],[cx-bw*0.18,shoY],[cx-bw*0.3,hipY],[cx-bw,hipY]],O.vest,_shade(O.vest,0.7),4);
+    poly([[cx+bw*0.82,shoY],[cx+bw*0.18,shoY],[cx+bw*0.3,hipY],[cx+bw,hipY]],_shade(O.vest,0.92),_shade(O.vest,0.7),4);
+    rr(cx-bw*0.72,hipY-hgt*0.09,bw*0.4,hgt*0.06,8,_shade(O.vest,0.85),INK,3);
+    rr(cx+bw*0.32,hipY-hgt*0.09,bw*0.4,hgt*0.06,8,_shade(O.vest,0.85),INK,3); }
   // toghu (elder Nyos): pita sulam kuning/merah/putih di kerah V + kelim + garis tengah
   if(O.style==='toghu'){ const bands=['#f2c230','#c23a2a','#f6eedd'];
     bands.forEach((col,i)=>{ g.strokeStyle=col; g.lineWidth=9-i*2; g.beginPath();
@@ -537,6 +547,19 @@ export const charL=(p,key,opts={})=>{
     g.beginPath();g.ellipse(cx,headCy-r*0.12,r*1.08,r*1.12,0,Math.PI*1.05,Math.PI*1.95);
     g.strokeStyle='#f2c230';g.lineWidth=r*0.06;g.stroke();
     rr(cx+r*0.78,headCy+r*0.1,r*0.34,r*1.15,r*0.16,O.headTie||'#a8234e',INK,4); }
+  if(O.style==='field'){ // ponytail samping + topi lebar khaki + pita rust
+    rr(cx+r*0.72,headCy-r*0.5,r*0.34,r*1.55,r*0.17,hair,INK,4);
+    g.beginPath();g.ellipse(cx,headCy-r*0.5,r*0.94,r*0.55,0,Math.PI*1.02,Math.PI*1.98);
+    g.strokeStyle=hair;g.lineWidth=r*0.22;g.stroke();
+    ell(cx,headCy-r*0.52,r*1.52,r*0.2,'#d9c08a',INK,5);
+    poly([[cx-r*0.8,headCy-r*0.62],[cx-r*0.62,headCy-r*1.22],[cx+r*0.62,headCy-r*1.22],[cx+r*0.8,headCy-r*0.62]],'#e3cb96',INK,5);
+    rr(cx-r*0.74,headCy-r*0.82,r*1.48,r*0.2,8,'#b85a32'); }
+  if(O.style==='bucket'){ // janggut abu + bucket hat olive
+    g.beginPath();g.ellipse(cx,headCy+r*0.55,r*0.64,r*0.6,0,0,Math.PI);
+    g.fillStyle=O.beard||'#8a8078';g.fill();
+    poly([[cx-r*0.78,headCy-r*0.55],[cx-r*0.66,headCy-r*1.15],[cx+r*0.66,headCy-r*1.15],[cx+r*0.78,headCy-r*0.55]],'#6e7a52',INK,5);
+    ell(cx,headCy-r*0.5,r*1.28,r*0.24,'#7d8a5e',INK,5);
+    rr(cx-r*0.72,headCy-r*0.78,r*1.44,r*0.16,7,'#4e5a3a'); }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){
