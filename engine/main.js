@@ -830,10 +830,10 @@ marrakechLight.position.set(MX, 3.2, 2.2); scene.add(marrakechLight);
 const PX = 210;
 const playa = new THREE.Group(); playa.position.set(PX, 0, 0); world.add(playa);
 const PM = {
-  mud: toon({ color: '#c8a878' }), mudDark: toon({ color: '#b08e5e' }),
-  crack: toon({ color: '#7a5c3c' }), groove: toon({ color: '#8a6c46' }),
+  mud: toon({ color: '#c8a878' }), mudDark: toon({ color: '#bf9e6c' }),
+  crack: toon({ color: '#a8845c' }), groove: toon({ color: '#9a7c52' }),
   stone: toon({ color: '#6e6258' }), stoneBrown: toon({ color: '#7a5c44' }),
-  mount: toon({ color: '#9a6c4c' }), mountFar: toon({ color: '#b08a62' }),
+  mount: toon({ color: '#8a5f42' }), mountFar: toon({ color: '#a37a54' }),
   shrub: toon({ color: '#7a7a4e' }), wood: toon({ color: '#6e5236' }),
   pond: new THREE.MeshBasicMaterial({ color: '#7fb8cc', transparent: true, opacity: 0, fog: true }),
   ice: new THREE.MeshBasicMaterial({ color: '#e8f4f8', transparent: true, opacity: 0, fog: true }),
@@ -854,18 +854,20 @@ let playaHero = null, playaHeroPanel = null;
   }
   // retakan lumpur: garis tipis grid jitter menyebar, bukan ngumpul
   for (let i = 0; i < 110; i++) {
-    const x = (r() - 0.5) * 42, z = 9 - r() * 36, len = 0.8 + r() * 1.8;
-    const c = PB(len, 0.02, 0.05, PM.crack, x, 0.015, z, playa, { cast: false });
+    const x = (r() - 0.5) * 42, z = 9 - r() * 36, len = 0.5 + r() * 1.0;
+    const c = PB(len, 0.015, 0.035, PM.crack, x, 0.012, z, playa, { cast: false });
     c.rotation.y = r() * Math.PI;
   }
   // pegunungan cokelat jauh + bukit samping
-  for (let i = 0; i < 9; i++) {
-    const x = -52 + i * 13 + (r() - 0.5) * 5, h = 7 + r() * 7;
-    add(new THREE.ConeGeometry(11 + r() * 6, h, 7), i % 2 ? PM.mount : PM.mountFar, x, h / 2 - 1, -52 - r() * 12, playa, { cast: false });
+  for (let i = 0; i < 16; i++) {
+    const x = -58 + i * 7.5 + (r() - 0.5) * 4, h = 5 + r() * 6.5;
+    const m = add(new THREE.ConeGeometry(8 + r() * 5, h, 9), i % 3 ? PM.mount : PM.mountFar, x, h / 2 - 1.4, -56 - r() * 14, playa, { cast: false });
+    m.scale.z = 0.55; m.rotation.y = r() * 3;
   }
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
-    const h = 4.5 + r() * 4;
-    add(new THREE.ConeGeometry(7 + r() * 4, h, 7), i % 2 ? PM.mountFar : PM.mount, s * (26 + i * 6), h / 2 - 1, -14 - i * 9, playa, { cast: false });
+  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) {
+    const h = 3.5 + r() * 4;
+    const m = add(new THREE.ConeGeometry(6 + r() * 4, h, 9), i % 2 ? PM.mountFar : PM.mount, s * (27 + i * 5), h / 2 - 1.2, -12 - i * 9, playa, { cast: false });
+    m.scale.z = 0.6; m.rotation.y = r() * 3;
   }
   // semak kering hanya di tepi playa (tengah playa gundul, sesuai aslinya)
   for (let i = 0; i < 26; i++) {
@@ -882,10 +884,8 @@ let playaHero = null, playaHeroPanel = null;
   for (let i = 0; i < 30; i++) {
     const x = (r() - 0.5) * 34, zEnd = 5 - r() * 26, len = 3.5 + r() * 8, ang = (r() - 0.5) * 0.22;
     if (Math.abs(x) < 2.2 && zEnd > -9) continue; // koridor hero tetap bersih
-    for (const off of [-0.16, 0.16]) {
-      const gr = PB(0.09, 0.025, len, PM.groove, x + off, 0.02, zEnd + len / 2, playa, { cast: false });
-      gr.rotation.y = ang;
-    }
+    const gr = PB(0.24, 0.025, len, PM.groove, x, 0.02, zEnd + len / 2, playa, { cast: false });
+    gr.rotation.y = ang;
     if (i % 5 !== 4) { // 1 dari 5 jejak tanpa batu
       const st = stoneAt(x, zEnd, 0.28 + r() * 0.34, i % 2 ? PM.stone : PM.stoneBrown);
       if (playaMovers.length < 6 && Math.abs(x) < 11 && zEnd > -12) playaMovers.push({ m: st, z0: zEnd });
@@ -897,8 +897,8 @@ let playaHero = null, playaHeroPanel = null;
     }
   }
   // jejak hero tengah: alur ganda panjang ke kamera + batu hero bergerak
-  for (const off of [-0.2, 0.2]) PB(0.11, 0.03, 15, PM.groove, off, 0.025, -0.5, playa, { cast: false });
-  playaHero = stoneAt(0, 2.2, 0.52, PM.stoneBrown);
+  PB(0.3, 0.03, 15, PM.groove, 0, 0.025, -0.5, playa, { cast: false });
+  playaHero = stoneAt(0, 2.2, 0.52, PM.stoneBrown); playaHero.rotation.set(0, 0.4, 0);
   PB(0.36, 0.18, 0.26, toon({ color: '#2e2a26' }), 0, 0.78, 0, playaHero, { cast: false });
   const hb = noNd(add(new THREE.SphereGeometry(0.06, 8, 8), PM.gpsBlink, 0.12, 0.92, 0, playaHero, { cast: false }));
   playaBlinks.push(hb);
@@ -1062,8 +1062,8 @@ function worldState(S, f) {
   for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa;
   if (S.playa) {
     const P_ = S.playa, push = P_.push || 0;
-    PM.pond.opacity = 0.5 * (P_.pond || 0);
-    PM.ice.opacity = 0.42 * (P_.ice || 0);
+    PM.pond.opacity = 0.38 * (P_.pond || 0);
+    PM.ice.opacity = 0.27 * (P_.ice || 0);
     const showPanels = (P_.ice || 0) > 0.25;
     for (const pn of playaPanels) { pn.m.visible = showPanels;
       pn.m.position.set(pn.x0 + push * 0.7, 0.12, pn.z0 - push * 3.2); }

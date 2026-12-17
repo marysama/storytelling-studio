@@ -53,7 +53,7 @@ const grpProg = (f, g) => { const r = GRP[g];
 export const LIGHTS = {
   dawn:   { az: 75, el: 13, sky: '#a8b4c4', ground: '#8a6c4c', hemi: 0.82, sun: '#ffc490', sunI: 1.5, fog: '#c9b498', fogNear: 26, fogFar: 220, skyTop: '#4a6e96', skyHor: '#f0c9a0', sunDisc: '#ffd9a8', sunSize: 0.004, sat: 0.98, gain: '#f6e8d8', waterDeep: '#2e4a66', waterShal: '#7fa4bc', glint: '#ffd9a8', vig: 0.22, shadowExt: 20 },
   day:    { az: 95, el: 46, sky: '#d4e6f0', ground: '#a8845c', hemi: 1.08, sun: '#fff0d0', sunI: 2.1, fog: '#d8c8ac', fogNear: 34, fogFar: 280, skyTop: '#4a9ed8', skyHor: '#dcecf2', sunDisc: '#fff8e0', sunSize: 0.004, sat: 1.05, gain: '#ffffff', waterDeep: '#14406e', waterShal: '#4a9ec4', glint: '#ffffff', vig: 0.12, shadowExt: 22 },
-  dusk:   { az: 262, el: 11, sky: '#7a6a7e', ground: '#6e563e', hemi: 0.66, sun: '#ff9a5e', sunI: 1.25, fog: '#a88a76', fogNear: 24, fogFar: 200, skyTop: '#33456e', skyHor: '#f09a68', sunDisc: '#ffb98a', sunSize: 0.004, sat: 1.0, gain: '#ffe2cc', waterDeep: '#1a3a5e', waterShal: '#5a7a9e', glint: '#ffb98a', vig: 0.26, shadowExt: 20 },
+  dusk:   { az: 262, el: 11, sky: '#7a6a7e', ground: '#6e563e', hemi: 0.66, sun: '#ff9a5e', sunI: 1.25, fog: '#a88a76', fogNear: 24, fogFar: 200, skyTop: '#33456e', skyHor: '#f09a68', sunDisc: '#ffb98a', sunSize: 0.0018, sat: 1.0, gain: '#ffe2cc', waterDeep: '#1a3a5e', waterShal: '#5a7a9e', glint: '#ffb98a', vig: 0.26, shadowExt: 20 },
   night:  { az: 250, el: 34, sky: '#3a4c66', ground: '#4c3e30', hemi: 0.5, sun: '#a8c4e4', sunI: 0.8, fog: '#2a3648', fogNear: 20, fogFar: 170, skyTop: '#0e1c34', skyHor: '#36486a', sunDisc: '#e8eef4', sunSize: 0.003, sat: 0.92, gain: '#dfe8f2', waterDeep: '#0e2c4e', waterShal: '#2a5a84', glint: '#cfe2f2', vig: 0.3, shadowExt: 20 },
   teaser: { az: 90, el: 44, sky: '#ffe0b8', ground: '#8a6c4c', hemi: 1.02, sun: '#ffd9a0', sunI: 2.0, fog: '#d8c8ac', fogNear: 26, fogFar: 200, skyTop: '#2a6e8e', skyHor: '#f2ddba', sunDisc: '#fff3d0', sunSize: 0.003, sat: 1.1, gain: '#fff2dd', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.18, shadowExt: 18 },
 };
@@ -156,13 +156,14 @@ export const actorsAt = (f, T) => {
     : { expr: 'smile', L: 'hip', R: 'belly', look: -0.4 };
   const oo2 = { seed: 89, blink: blinkAt(f, 89), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...ppose };
   const wide = ['years', 'sixty', 'apart', 'pond'].includes(S.grp);
+  const leadX = S.grp === 'hook' ? 211.9 : wide ? 206.4 : 208.7;
   const out = [
     { key: 'dlead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'desertLead', oo),
-      x: wide ? 205.6 : 207.7, y: 0, z: wide ? 3.4 : 2.6, s: wide ? 0.8 : 0.95, tint: '#fff2e2', ground: 0 },
+      x: leadX, y: 0, z: wide ? 3.4 : 2.7, s: wide ? 0.85 : 0.95, tint: '#fff2e2', ground: 0 },
   ];
   if (!['hook', 'crack', 'nudge'].includes(S.grp))
     out.push({ key: 'dpart' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'desertPartner', oo2),
-      x: wide ? 214.6 : 212.5, y: 0, z: wide ? 3.2 : 2.2, s: wide ? 0.78 : 0.9, tint: '#ffeedd', ground: 0 });
+      x: wide ? 213.8 : 211.5, y: 0, z: wide ? 3.2 : 2.4, s: wide ? 0.82 : 0.9, tint: '#ffeedd', ground: 0 });
   return out;
 };
 // ---------- fx: kartu angka anchor, ?, debu angin, teaser spot-the-difference ----------
@@ -207,15 +208,15 @@ const drawSpot = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 5
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  out.push(FX('dust' + q((f % 90) / 90, 2), drawDust((f % 90) / 90), [210, 1.5, 2.2], 1.7, { alpha: 0.3, order: 5 }));
+  out.push(FX('dust' + q((f % 90) / 90, 2), drawDust((f % 90) / 90), [210, 0.9, 2.6], 1.5, { alpha: 0.16, order: 5 }));
   const cards = {
     years: ['70', 'YEARS OF TRACKS'], gps: ['15', 'GPS STONES'],
     pond: ['7 cm', 'OF WATER'], freeze: ['3–6 mm', 'WINDOWPANE ICE'],
     wind: ['10 mph', 'BARELY A BREEZE'], nudge: ['2–5', 'METRES / MINUTE'],
     sixty: ['60+', 'STONES MOVED'],
   };
-  if (cards[S.grp]) out.push(FX('card' + S.grp, drawCard(...cards[S.grp]), [210, 3.7, -1.2], 0.95, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'guess') out.push(FX('qmark', drawQuestion, [210, 3.6, -0.8], 0.95, { alpha: 0.95 }));
-  if (S.grp === 'tomorrow') out.push(FX('spot', drawSpot(0), [210, 2.6, -0.6], 1.05, { alpha: 0.98, order: 7 }));
+  if (cards[S.grp]) out.push(FX('card' + S.grp, drawCard(...cards[S.grp]), [210, 3.35, 2.9], 1.0, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'guess') out.push(FX('qmark', drawQuestion, [210, 3.4, 2.9], 0.95, { alpha: 0.95 }));
+  if (S.grp === 'tomorrow') out.push(FX('spot', drawSpot(0), [210, 2.75, 2.7], 1.2, { alpha: 0.98, order: 7 }));
   return out;
 };
