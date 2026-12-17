@@ -837,7 +837,7 @@ const PM = {
   shrub: toon({ color: '#7a7a4e' }), wood: toon({ color: '#6e5236' }),
   pond: new THREE.MeshBasicMaterial({ color: '#7fb8cc', transparent: true, opacity: 0, fog: true }),
   ice: new THREE.MeshBasicMaterial({ color: '#e8f4f8', transparent: true, opacity: 0, fog: true }),
-  panel: new THREE.MeshBasicMaterial({ color: '#dceef4', transparent: true, opacity: 0.75, fog: true }),
+  panel: new THREE.MeshBasicMaterial({ color: '#dceef4', transparent: true, opacity: 0.55, fog: true }),
   gpsBlink: new THREE.MeshBasicMaterial({ color: '#ff4a3a', fog: true }),
 };
 const PB = (w,h,d,mat,x,y,z,parent=playa,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
@@ -863,6 +863,8 @@ let playaHero = null, playaHeroPanel = null;
     const x = -58 + i * 7.5 + (r() - 0.5) * 4, h = 5 + r() * 6.5;
     const m = add(new THREE.ConeGeometry(8 + r() * 5, h, 9), i % 3 ? PM.mount : PM.mountFar, x, h / 2 - 1.4, -56 - r() * 14, playa, { cast: false });
     m.scale.z = 0.55; m.rotation.y = r() * 3;
+    const sh = add(new THREE.ConeGeometry(5 + r() * 3, h * 0.62, 8), PM.mountFar, x + 4.5, h * 0.31 - 1.4, -54 - r() * 10, playa, { cast: false });
+    sh.scale.z = 0.55; sh.rotation.y = r() * 3;
   }
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) {
     const h = 3.5 + r() * 4;
@@ -889,9 +891,9 @@ let playaHero = null, playaHeroPanel = null;
     if (i % 5 !== 4) { // 1 dari 5 jejak tanpa batu
       const st = stoneAt(x, zEnd, 0.28 + r() * 0.34, i % 2 ? PM.stone : PM.stoneBrown);
       if (playaMovers.length < 6 && Math.abs(x) < 11 && zEnd > -12) playaMovers.push({ m: st, z0: zEnd });
-      if (i % 6 === 0) { // unit GPS di atas batu + lampu blink
-        PB(0.3, 0.16, 0.22, toon({ color: '#2e2a26' }), x, 0.62, zEnd, playa, { cast: false });
-        const bl = noNd(add(new THREE.SphereGeometry(0.055, 8, 8), PM.gpsBlink, x + 0.1, 0.74, zEnd, playa, { cast: false }));
+      if (i % 6 === 0) { // unit GPS di atas batu (anak batu, ikut bergerak) + blink
+        PB(0.3, 0.16, 0.22, toon({ color: '#2e2a26' }), 0, 0.52, 0, st, { cast: false });
+        const bl = noNd(add(new THREE.SphereGeometry(0.055, 8, 8), PM.gpsBlink, 0.1, 0.64, 0, st, { cast: false }));
         playaBlinks.push(bl);
       }
     }
@@ -899,8 +901,8 @@ let playaHero = null, playaHeroPanel = null;
   // jejak hero tengah: alur ganda panjang ke kamera + batu hero bergerak
   PB(0.3, 0.03, 15, PM.groove, 0, 0.025, -0.5, playa, { cast: false });
   playaHero = stoneAt(0, 2.2, 0.52, PM.stoneBrown); playaHero.rotation.set(0, 0.4, 0);
-  PB(0.36, 0.18, 0.26, toon({ color: '#2e2a26' }), 0, 0.78, 0, playaHero, { cast: false });
-  const hb = noNd(add(new THREE.SphereGeometry(0.06, 8, 8), PM.gpsBlink, 0.12, 0.92, 0, playaHero, { cast: false }));
+  PB(0.36, 0.18, 0.26, toon({ color: '#2e2a26' }), 0, 0.55, 0, playaHero, { cast: false });
+  const hb = noNd(add(new THREE.SphereGeometry(0.06, 8, 8), PM.gpsBlink, 0.12, 0.68, 0, playaHero, { cast: false }));
   playaBlinks.push(hb);
   // kolam dangkal + lembaran es (opacity dari story) + panel es sebesar pintu
   const pond = noNd(add(new THREE.PlaneGeometry(38, 30), PM.pond, 0, 0.05, -4, playa, { cast: false }));
@@ -914,7 +916,7 @@ let playaHero = null, playaHeroPanel = null;
     pn.rotation.y = (r() - 0.5) * 0.7; pn.renderOrder = 3;
     playaPanels.push({ m: pn, x0: x, z0: z });
   }
-  playaHeroPanel = noNd(PB(2.6, 0.06, 1.9, PM.panel, 0, 0.13, 3.6, playa, { cast: false }));
+  playaHeroPanel = noNd(PB(2.2, 0.06, 1.5, PM.panel, 0, 0.13, 3.5, playa, { cast: false }));
   playaHeroPanel.renderOrder = 3;
   // stasiun cuaca peneliti di tepi kiri
   const ws = new THREE.Group(); ws.position.set(-6.2, 0, -3.5); playa.add(ws);
@@ -1063,12 +1065,12 @@ function worldState(S, f) {
   if (S.playa) {
     const P_ = S.playa, push = P_.push || 0;
     PM.pond.opacity = 0.38 * (P_.pond || 0);
-    PM.ice.opacity = 0.27 * (P_.ice || 0);
+    PM.ice.opacity = 0.2 * (P_.ice || 0);
     const showPanels = (P_.ice || 0) > 0.25;
     for (const pn of playaPanels) { pn.m.visible = showPanels;
       pn.m.position.set(pn.x0 + push * 0.7, 0.12, pn.z0 - push * 3.2); }
     playaHeroPanel.visible = showPanels;
-    playaHeroPanel.position.set(0, 0.13, 3.6 - push * 4.5);
+    playaHeroPanel.position.set(0, 0.13, 3.5 - push * 4.5);
     if (playaHero) playaHero.position.z = 2.2 - push * 4.5;
     for (const mv of playaMovers) mv.m.position.z = mv.z0 - push * 1.6;
     const blinkOn = !!P_.gps && (f % 36) < 7;

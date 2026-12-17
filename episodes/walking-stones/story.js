@@ -156,7 +156,7 @@ export const actorsAt = (f, T) => {
     : { expr: 'smile', L: 'hip', R: 'belly', look: -0.4 };
   const oo2 = { seed: 89, blink: blinkAt(f, 89), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...ppose };
   const wide = ['years', 'sixty', 'apart', 'pond'].includes(S.grp);
-  const leadX = S.grp === 'hook' ? 211.9 : wide ? 206.4 : 208.7;
+  const leadX = ['hook','crack','nudge'].includes(S.grp) ? 211.3 : wide ? 206.4 : 208.7;
   const out = [
     { key: 'dlead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'desertLead', oo),
       x: leadX, y: 0, z: wide ? 3.4 : 2.7, s: wide ? 0.85 : 0.95, tint: '#fff2e2', ground: 0 },
@@ -208,15 +208,8 @@ const drawSpot = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 5
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  out.push(FX('dust' + q((f % 90) / 90, 2), drawDust((f % 90) / 90), [210, 0.9, 2.6], 1.5, { alpha: 0.16, order: 5 }));
-  const cards = {
-    years: ['70', 'YEARS OF TRACKS'], gps: ['15', 'GPS STONES'],
-    pond: ['7 cm', 'OF WATER'], freeze: ['3–6 mm', 'WINDOWPANE ICE'],
-    wind: ['10 mph', 'BARELY A BREEZE'], nudge: ['2–5', 'METRES / MINUTE'],
-    sixty: ['60+', 'STONES MOVED'],
-  };
-  if (cards[S.grp]) out.push(FX('card' + S.grp, drawCard(...cards[S.grp]), [210, 3.35, 2.9], 1.0, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'guess') out.push(FX('qmark', drawQuestion, [210, 3.4, 2.9], 0.95, { alpha: 0.95 }));
+  out.push(FX('dust' + q((f % 90) / 90, 2), drawDust((f % 90) / 90), [210, 0.7, 2.6], 1.4, { alpha: 0.1, order: 5 }));
+  if (S.grp === 'guess') out.push(FX('qmark', drawQuestion, [209.2, 2.95, 2.9], 0.8, { alpha: 0.95 }));
   if (S.grp === 'tomorrow') out.push(FX('spot', drawSpot(0), [210, 2.75, 2.7], 1.2, { alpha: 0.98, order: 7 }));
   return out;
 };
