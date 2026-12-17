@@ -1,0 +1,55 @@
+name: ASMR Blender proof (pipeline terpisah)
+on:
+  workflow_dispatch:
+    inputs:
+      frames: { description: "frames (72=3s@24fps, 1=still)", default: "72" }
+      samples: { description: "Cycles samples", default: "24" }
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender tarball
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.2.9-linux-x64
+      - name: Install Blender headless (CPU Cycles)
+        run: |
+          if [ ! -x ~/blender/blender ]; then
+            mkdir -p ~/blender
+            curl -fsSL https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+          fi
+          ~/blender/blender --version
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libxkbcommon0
+      - name: Render proof scene (Cycles CPU)
+        env:
+          ASMR_ROOT: ${{ github.workspace }}/episodes/asmr-blender-proof }}
+          FRAMES: ${{ inputs.frames }}
+          SAMPLES: ${{ inputs.samples }}
+          RES_PCT: "75"
+        working-directory: episodes/asmr-blender-proof
+        run: |
+          time ~/blender/blender -b --factory-startup --python-exit-code 1 --python src/scene_proof.py
+          ls -lh proof/ proof/frames/ 2>/dev/null | head -20
+      - name: Fetch CC0 SFX (Openverse) + mux
+        if: ${{ inputs.frames != '1' }}
+        working-directory: episodes/asmr-blender-proof
+        run: |
+          python3 scripts/fetch_sfx.py proof/sfx
+          python3 scripts/make_audio.py proof/sfx proof/sfx.wav
+          ffmpeg -y -framerate 24 -i proof/frames/f%04d.png -i proof/sfx.wav \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
+            -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1:LRA=11 \
+            -shortest -movflags +faststart proof/asmr-blender-proof.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 proof/asmr-blender-proof.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asmr-blender-proof
+          path: |
+            episodes/asmr-blender-proof/proof/*.mp4
+            episodes/asmr-blender-proof/proof/*.png
+            episodes/asmr-blender-proof/proof/sfx/MANIFEST.md
+          retention-days: 14
