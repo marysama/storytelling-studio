@@ -179,13 +179,13 @@ torus('spare2',(-0.56,-0.30,0.115),0.062,0.030,RUBBER,rot=(0.06,0.04,0))
 
 
 # --- procedural human hand gripping screwdriver (proof of hand realism limit) ---
-SKIN=mat('skin',(0.55,0.36,0.26),0.55,0,60.0,0.18)
+SKIN=mat('skin',(0.42,0.26,0.18),0.5,0,60.0,0.18)
 sbs=SKIN.node_tree.nodes['Principled BSDF']
 for k,v in [('Subsurface Weight',0.55),('Subsurface Radius',(0.012,0.005,0.003)),('Specular IOR Level',0.35)]:
     if k in sbs.inputs: sbs.inputs[k].default_value=v
 NAIL=mat('nail',(0.72,0.55,0.48),0.32,0,80.0,0.12)
 hand_objs=[]
-def finger(base,dirs,r=0.0115):
+def finger(base,dirs,r=0.014):
     pts=[Vector(base)]; 
     for d in dirs: pts.append(pts[-1]+Vector(d))
     for i in range(len(pts)-1):
@@ -202,7 +202,7 @@ for i in range(6):
     a=i/6*2*math.pi
     sd_objs.append(box('sdgrip',(SDX+math.cos(a)*0.021,SDY+math.sin(a)*0.021,0.43),(0.006,0.006,0.15),DARKMETAL,rot=(0,0,a),bevel=0.002))
 # palm coming from top-right, fingers wrap handle
-palm=sphere('palm',(SDX+0.075,SDY+0.045,0.52),(0.105,0.055,0.15),SKIN); palm.rotation_euler=(0.5,-0.35,-0.5); hand_objs.append(palm)
+palm=sphere('palm',(SDX+0.055,SDY+0.035,0.50),(0.085,0.045,0.11),SKIN); palm.rotation_euler=(0.25,-0.2,-0.35); hand_objs.append(palm)
 wrist=tube('wrist',(SDX+0.10,SDY+0.07,0.56),(SDX+0.24,SDY+0.16,0.78),0.034,SKIN); hand_objs.append(wrist)
 for i,z in enumerate([0.485,0.452,0.419,0.386]):
     a0=math.radians(35+i*7)
@@ -211,7 +211,7 @@ for i,z in enumerate([0.485,0.452,0.419,0.386]):
     for k in range(3):
         a=a0+(k+0.5)*1.05
         dirs.append((-math.sin(a)*0.030,math.cos(a)*0.030,-0.004))
-    finger(base,dirs,0.0115-i*0.0007)
+    finger(base,dirs,0.014-i*0.0008)
 # thumb across front
 finger((SDX+0.045,SDY-0.018,0.50),[(-0.035,-0.012,-0.018),(-0.030,0.004,-0.022),(-0.018,0.014,-0.016)],0.013)
 # left hand holding chassis front-left: two fingers + thumb on chassis edge
@@ -244,8 +244,8 @@ light('rim','AREA',(0.3,0.75,1.25),80,(1,0.8,0.55),rot=(math.radians(125),0,0),s
 
 # --- camera 9:16, shallow DOF like storyboard photo ---
 cam=bpy.data.cameras.new('cam'); cam.lens=42
-cam.dof.use_dof=True; cam.dof.focus_distance=0.95; cam.dof.aperture_fstop=2.4
-co=bpy.data.objects.new('cam',cam); co.location=(0.42,-0.92,0.58)
+cam.dof.use_dof=True; cam.dof.focus_distance=1.12; cam.dof.aperture_fstop=2.4
+co=bpy.data.objects.new('cam',cam); co.location=(0.48,-1.12,0.62)
 scene.collection.objects.link(co); scene.camera=co
 target=Vector((0.10,-0.10,0.24))
 co.rotation_euler=(target-co.location).to_track_quat('-Z','Y').to_euler()
