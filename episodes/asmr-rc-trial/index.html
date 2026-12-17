@@ -112,8 +112,8 @@ shocks.forEach(s=>chassis.add(s));
 function wheel(){const g=new THREE.Group();
  const tire=new THREE.Mesh(new THREE.TorusGeometry(.52,.3,18,36),M(0x15171a,.92,0));
  tire.castShadow=tire.receiveShadow=true;g.add(tire);
- for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const tread=box(.3,.17,.52,0x1e2126,.95,0);
-  tread.position.set(Math.cos(a)*.8,Math.sin(a)*.8,0);tread.rotation.z=a+Math.PI/2;tread.rotation.y=(i%2?.35:-.35);g.add(tread)}
+ for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const tread=box(.22,.12,.46,0x1e2126,.95,0);
+  tread.position.set(Math.cos(a)*.78,Math.sin(a)*.78,0);tread.rotation.z=a+Math.PI/2;tread.rotation.y=(i%2?.35:-.35);g.add(tread)}
  const rimW=cyl(.42,.42,.5,0x2b323a,24,.3,.8);rimW.rotation.x=Math.PI/2;g.add(rimW);
  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const spoke=box(.13,.62,.54,0x9aa6b2,.25,.9);
   spoke.position.set(Math.cos(a)*.2,Math.sin(a)*.2,0);spoke.rotation.z=a;g.add(spoke)}
@@ -147,9 +147,9 @@ function label(text){const c=document.createElement('canvas');c.width=1024;c.hei
  g.fillStyle='#fff';g.font='800 58px Arial';g.textAlign='center';g.fillText(text,512,94);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));
- s.scale.set(5.4,.79,1);return s}
+ s.scale.set(4.6,.67,1);return s}
 const labels=['RC CAR BUILD','UNBOXING','CHASSIS','WHEELS ON','FINE TUNING','FINAL CHECK','READY TO RUN'].map(label);
-labels.forEach(l=>{l.position.set(0,5.15,1.5);l.visible=false;scene.add(l)});
+labels.forEach(l=>{l.position.set(0,4.55,1.5);l.visible=false;scene.add(l)});
 // partikel debu cahaya
 const dustGeo=new THREE.BufferGeometry();const dustPos=[];
 for(let i=0;i<260;i++)dustPos.push((Math.random()-.5)*11,Math.random()*5.5,(Math.random()-.5)*7);
@@ -163,13 +163,13 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const V3=a=>new THREE.Vector3(...a);
 function camPose(t){
  const keys=[ // [time, pos, look]
-  [0,[5.6,3.6,8.6],[0,1.5,0]],[3,[4.2,3.1,7.4],[0,1.5,0]],
-  [3.01,[3.4,5.4,6.4],[0,1.2,.4]],[6,[2.6,4.8,5.8],[0,1.1,.5]],
-  [6.01,[4.8,3.4,6.2],[.4,.9,0]],[10,[3.9,2.8,5.4],[.3,.9,0]],
-  [10.01,[-5.2,2.6,6.4],[0,.9,0]],[15,[-4.4,2.3,5.6],[0,.9,0]],
-  [15.01,[3.2,2.1,4.6],[1.2,.9,.6]],[20,[2.7,1.9,4.1],[1.2,.9,.6]],
-  [20.01,[6.4,3.2,7.6],[0,1,0]],[25,[5.4,2.8,6.8],[0,1,0]],
-  [25.01,[4.6,1.7,5.2],[0,.95,0]],[30,[3.6,1.5,4.4],[0,.95,0]]];
+  [0,[6.8,4.4,11.5],[0,1.5,0]],[3,[5.6,3.9,10.2],[0,1.5,0]],
+  [3.01,[4.6,6.8,9.6],[0,1.2,.4]],[6,[3.8,6.1,8.8],[0,1.1,.5]],
+  [6.01,[6.2,4.4,9.8],[.2,.9,0]],[10,[5.4,3.8,8.8],[.2,.9,0]],
+  [10.01,[-6.8,3.6,9.8],[0,.9,0]],[15,[-6,3.2,9],[0,.9,0]],
+  [15.01,[4.6,3.2,7.6],[.8,.9,.4]],[20,[4.1,2.9,7],[.8,.9,.4]],
+  [20.01,[7.6,4.2,11],[0,1,0]],[25,[6.7,3.8,10.2],[0,1,0]],
+  [25.01,[5.8,2.6,8.6],[0,.95,0]],[30,[5,2.3,7.8],[0,.95,0]]];
  let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;
  const A=keys[i],B=keys[i+1],k=ease(seg(t,A[0],B[0]));
  cam.position.lerpVectors(V3(A[1]),V3(B[1]),k);
