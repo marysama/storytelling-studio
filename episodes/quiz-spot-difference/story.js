@@ -44,7 +44,7 @@ export const lightFor = (S, f) => {
   return out;
 };
 // Kamera ronde: STATIS identik A/mask/B (fairness check brief revisi).
-const WIDE = { pos: [240, 3.45, 10.8], look: [240, 3.35, -1.0], fov: 50 };
+const WIDE = { pos: [240, 3.4, 10.2], look: [240, 3.3, -1.0], fov: 50 };
 const TARGETS = { // pusat objek berubah (x, y) untuk zoom reveal
   1: [240.925, 2.87], 2: [237.225, 4.34], 3: [240, 3.3],
 };
@@ -53,8 +53,8 @@ export const camAt = (f) => {
   let pos, look, fov;
   if (S.grp === 'hook') {
     const t = M.smooth(Math.min(1, f / 89));
-    pos = [241.6 - 1.6 * t, 3.1 + 0.45 * t, 9.6 + 2.0 * t];
-    look = [240.4 - 0.4 * t, 3.2 + 0.25 * t, -1.0]; fov = 52 - 2 * t;
+    pos = [240.3 - 0.3 * t, 3.05 + 0.35 * t, 9.8 + 0.4 * t];
+    look = [239.95 + 0.05 * t, 3.15 + 0.15 * t, -1.0]; fov = 52 - 2 * t;
   } else if (S.grp.endsWith('rev')) {
     const round = +S.grp[1], [tx, ty] = TARGETS[round];
     const t = M.smooth(Math.min(1, (f - S.a) / 26));
@@ -67,8 +67,8 @@ export const camAt = (f) => {
     fov = 50 - (round === 3 ? 2 : 5) * t;
   } else if (S.grp === 'close') {
     const t = M.smooth(Math.min(1, (f - S.a) / 60));
-    pos = [WIDE.pos[0] + 1.3 * t, WIDE.pos[1] - 0.35 * t, WIDE.pos[2] - 1.9 * t];
-    look = [240 + 0.7 * t, 3.45 - 0.55 * t, -1.0]; fov = 50;
+    pos = [WIDE.pos[0] + 0.5 * t, WIDE.pos[1] - 0.3 * t, WIDE.pos[2] - 0.5 * t];
+    look = [240 + 0.1 * t, 3.3 - 0.3 * t, -1.0]; fov = 50;
   } else { pos = [...WIDE.pos]; look = [...WIDE.look]; fov = WIDE.fov; }
   return { pos, look, fov, roll: 0, flash: 0, shadowAt: [240, 3.2, -0.6] };
 };
@@ -108,7 +108,7 @@ export const actorsAt = (f, T) => {
   if (phase === 'A' || phase === 'B' || phase === 'mask') return []; // 16 objek bersih, fairness
   return [{
     key: 'guard' + JSON.stringify(oo), draw: (p) => T.charL(p, 'museumGuard', oo),
-    x: 237.95, y: 0, z: 2.55, s: 0.92, tint: '#ffeeda', ground: 0,
+    x: 238.7, y: 0, z: 2.6, s: 0.9, tint: '#ffeeda', ground: 0,
   }];
 };
 
@@ -147,14 +147,14 @@ const drawDust = (phase) => (p) => { const g = p.g; g.save();
 export const fxAt = (f, T) => {
   const out = [], { round, phase, within } = phaseAt(f);
   if (phase !== 'mask') out.push(FX('dust' + q((f % 120) / 120, 2), drawDust((f % 120) / 120), [240, 3.6, 1.8], 1.7, { alpha: 0.14, order: 5 }));
-  if (phase === 'hook') out.push(FX('lbl16', drawLabel('16 OBJECTS', true), [240, 6.55, 1.2], 0.82, { alpha: 0.98 }));
+  if (phase === 'hook') out.push(FX('lbl16', drawLabel('16 OBJECTS', true), [240, 6.15, 1.2], 1.12, { alpha: 0.98 }));
   if (phase === 'A' && within < 75)
-    out.push(FX('lblR' + round, drawLabel('ROUND ' + round + ' · MEMORIZE', false), [240, 6.55, 1.2], 0.82, { alpha: 0.98 }));
+    out.push(FX('lblR' + round, drawLabel('ROUND ' + round + ' · MEMORIZE', false), [240, 6.15, 1.2], 1.12, { alpha: 0.98 }));
   if (phase === 'mask') out.push(FX('qmark', drawQuestion, [240, 2.85, 5.2], 1.05, { alpha: 0.98, order: 10 }));
   if (phase === 'B') {
     const n = 5 - Math.floor((within - 135) / 30);
-    out.push(FX('cnt' + n, drawCount(n), [242.3, 6.3, 1.2], 0.5, { alpha: 0.98 }));
-    out.push(FX('lblFind', drawLabel('FIND THE CHANGE', true), [239.15, 6.55, 1.2], 0.72, { alpha: 0.95 }));
+    out.push(FX('cnt' + n, drawCount(n), [242.1, 5.95, 1.2], 0.78, { alpha: 0.98 }));
+    out.push(FX('lblFind', drawLabel('FIND THE CHANGE', true), [239.05, 6.15, 1.2], 1.0, { alpha: 0.95 }));
   }
   if (phase === 'reveal') {
     const ph = (f % 20) / 20;
@@ -166,6 +166,6 @@ export const fxAt = (f, T) => {
     }
   }
   if (phase === 'close' && f < 1170)
-    out.push(FX('lblBrain', drawLabel('CHANGE BLINDNESS', true), [239.2, 6.55, 1.2], 0.82, { alpha: 0.98 }));
+    out.push(FX('lblBrain', drawLabel('CHANGE BLINDNESS', true), [239.2, 6.15, 1.2], 1.12, { alpha: 0.98 }));
   return out;
 };
