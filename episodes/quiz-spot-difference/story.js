@@ -44,7 +44,7 @@ export const lightFor = (S, f) => {
   return out;
 };
 // Kamera ronde: STATIS identik A/mask/B (fairness check brief revisi).
-const WIDE = { pos: [240, 3.55, 11.6], look: [240, 3.45, -1.0], fov: 50 };
+const WIDE = { pos: [240, 3.45, 10.8], look: [240, 3.35, -1.0], fov: 50 };
 const TARGETS = { // pusat objek berubah (x, y) untuk zoom reveal
   1: [240.925, 2.87], 2: [237.225, 4.34], 3: [240, 3.3],
 };
@@ -97,19 +97,18 @@ export const worldAt = (f) => {
 export const actorsAt = (f, T) => {
   const { phase } = phaseAt(f), id = idle(f, 83);
   const pose = {
-    hook: { expr: 'grin', L: 'hang', R: 'point', look: -0.4 },
+    hook: { expr: 'grin', L: 'hang', R: 'point', look: 0.45 },
     A: { expr: 'smile', L: 'hang', R: 'point', look: -0.5 },
     mask: { expr: 'shock', L: 'cheek', R: 'cheek', look: 0 },
     B: { expr: 'worried', L: 'cross', R: 'cross', look: -0.3 },
-    reveal: { expr: 'shock', L: 'up', R: 'point', look: -0.4 },
+    reveal: { expr: 'shock', L: 'up', R: 'point', look: 0.45 },
     close: { expr: 'smile', L: 'belly', R: 'wave', wv: f * 0.3, look: 0 },
   }[phase];
   const oo = { seed: 83, blink: blinkAt(f, 83), bob: q(id.bob * 0.5, 3), tilt: q(id.tilt * 0.5, 1), headTilt: q(id.headTilt * 0.5, 1), ...pose };
-  const edge = phase === 'A' || phase === 'B' || phase === 'mask' || phase === 'reveal';
+  if (phase === 'A' || phase === 'B' || phase === 'mask') return []; // 16 objek bersih, fairness
   return [{
     key: 'guard' + JSON.stringify(oo), draw: (p) => T.charL(p, 'museumGuard', oo),
-    x: edge ? 244.35 : 243.35, y: 0, z: edge ? 1.15 : 2.55,
-    s: edge ? 0.8 : 0.95, tint: '#ffeeda', ground: 0,
+    x: 237.95, y: 0, z: 2.55, s: 0.92, tint: '#ffeeda', ground: 0,
   }];
 };
 
@@ -147,26 +146,26 @@ const drawDust = (phase) => (p) => { const g = p.g; g.save();
   g.restore(); };
 export const fxAt = (f, T) => {
   const out = [], { round, phase, within } = phaseAt(f);
-  if (phase !== 'mask') out.push(FX('dust' + q((f % 120) / 120, 2), drawDust((f % 120) / 120), [240, 3.6, 1.8], 1.7, { alpha: 0.26, order: 5 }));
-  if (phase === 'hook') out.push(FX('lbl16', drawLabel('16 OBJECTS', true), [240, 7.45, 1.2], 0.82, { alpha: 0.98 }));
+  if (phase !== 'mask') out.push(FX('dust' + q((f % 120) / 120, 2), drawDust((f % 120) / 120), [240, 3.6, 1.8], 1.7, { alpha: 0.14, order: 5 }));
+  if (phase === 'hook') out.push(FX('lbl16', drawLabel('16 OBJECTS', true), [240, 6.55, 1.2], 0.82, { alpha: 0.98 }));
   if (phase === 'A' && within < 75)
-    out.push(FX('lblR' + round, drawLabel('ROUND ' + round + ' · MEMORIZE', false), [240, 7.45, 1.2], 0.82, { alpha: 0.98 }));
-  if (phase === 'mask') out.push(FX('qmark', drawQuestion, [240, 3.9, 5.2], 1.05, { alpha: 0.98, order: 10 }));
+    out.push(FX('lblR' + round, drawLabel('ROUND ' + round + ' · MEMORIZE', false), [240, 6.55, 1.2], 0.82, { alpha: 0.98 }));
+  if (phase === 'mask') out.push(FX('qmark', drawQuestion, [240, 2.85, 5.2], 1.05, { alpha: 0.98, order: 10 }));
   if (phase === 'B') {
     const n = 5 - Math.floor((within - 135) / 30);
-    out.push(FX('cnt' + n, drawCount(n), [243.55, 7.15, 1.2], 0.52, { alpha: 0.98 }));
-    out.push(FX('lblFind', drawLabel('FIND THE CHANGE', true), [239.1, 7.45, 1.2], 0.72, { alpha: 0.95 }));
+    out.push(FX('cnt' + n, drawCount(n), [242.3, 6.3, 1.2], 0.5, { alpha: 0.98 }));
+    out.push(FX('lblFind', drawLabel('FIND THE CHANGE', true), [239.15, 6.55, 1.2], 0.72, { alpha: 0.95 }));
   }
   if (phase === 'reveal') {
     const ph = (f % 20) / 20;
-    if (round === 1) out.push(FX('ring' + q(ph, 2), drawRing(ph), [240.925, 2.87, -0.35], 0.62, { alpha: 0.98 }));
-    if (round === 2) out.push(FX('ring' + q(ph, 2), drawRing(ph), [237.225, 4.34, -0.35], 0.62, { alpha: 0.98 }));
+    if (round === 1) out.push(FX('ring' + q(ph, 2), drawRing(ph), [240.925, 2.17, -0.35], 0.62, { alpha: 0.98 }));
+    if (round === 2) out.push(FX('ring' + q(ph, 2), drawRing(ph), [237.225, 3.64, -0.35], 0.62, { alpha: 0.98 }));
     if (round === 3) { // dua ring: posisi baru kedua guci sesudah bertukar
-      out.push(FX('ringA' + q(ph, 2), drawRing(ph), [240.925, 1.32, -0.35], 0.55, { alpha: 0.98 }));
-      out.push(FX('ringB' + q(ph, 2), drawRing(ph), [239.075, 4.22, -0.35], 0.55, { alpha: 0.98 }));
+      out.push(FX('ringA' + q(ph, 2), drawRing(ph), [240.925, 0.7, -0.35], 0.55, { alpha: 0.98 }));
+      out.push(FX('ringB' + q(ph, 2), drawRing(ph), [239.075, 3.6, -0.35], 0.55, { alpha: 0.98 }));
     }
   }
   if (phase === 'close' && f < 1170)
-    out.push(FX('lblBrain', drawLabel('CHANGE BLINDNESS', true), [239.2, 7.45, 1.2], 0.82, { alpha: 0.98 }));
+    out.push(FX('lblBrain', drawLabel('CHANGE BLINDNESS', true), [239.2, 6.55, 1.2], 0.82, { alpha: 0.98 }));
   return out;
 };

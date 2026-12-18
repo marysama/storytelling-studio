@@ -5,31 +5,31 @@
   "start_frame": 6,
   "text": "One thing changed. You have five seconds.",
   "who": "narrator",
-  "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像挑战开场，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像挑战开场，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l02",
   "ref": "episodes/walking-stones/ref-narrator.flac",
-  "start_frame": 96,
+  "start_frame": 92,
   "text": "Midnight. The museum archive. Nothing should move.",
   "who": "narrator",
-  "instruct": "请用低沉、神秘的语气说一句话，像午夜博物馆，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用低沉、神秘的语气说一句话，像午夜博物馆，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l03",
   "ref": "episodes/walking-stones/ref-narrator.flac",
   "start_frame": 381,
-  "text": "There. It tilted the other way.",
+  "text": "There. It tilted back.",
   "who": "narrator",
-  "instruct": "请用揭晓时惊喜、带笑意的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用揭晓时惊喜、带笑意的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l04",
   "ref": "episodes/walking-stones/ref-narrator.flac",
   "start_frame": 426,
-  "text": "Round two. Sixteen again. Watch the smallest details.",
+  "text": "Round two. Watch the smallest details.",
   "who": "narrator",
-  "instruct": "请用专注、提醒的语气说一句话，强调细节，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用专注、提醒的语气说一句话，强调细节，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l05",
@@ -37,38 +37,38 @@
   "start_frame": 711,
   "text": "The clock lost a hand.",
   "who": "narrator",
-  "instruct": "请用惊讶、揭晓的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用惊讶、揭晓的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l06",
   "ref": "episodes/walking-stones/ref-narrator.flac",
   "start_frame": 756,
-  "text": "Round three. Two look-alikes. Did they trade places?",
+  "text": "Round three. Did the look-alikes swap?",
   "who": "narrator",
-  "instruct": "请用紧张、好奇的语气说一句话，像最后一轮挑战，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用紧张、好奇的语气说一句话，像最后一轮挑战，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l07",
   "ref": "episodes/walking-stones/ref-narrator.flac",
   "start_frame": 1041,
-  "text": "They swapped. Right in front of you.",
+  "text": "They swapped. In plain sight.",
   "who": "narrator",
-  "instruct": "请用惊奇、带笑意的揭晓语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用惊奇、带笑意的揭晓语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l08",
   "ref": "episodes/walking-stones/ref-narrator.flac",
   "start_frame": 1086,
-  "text": "Your brain keeps a summary, not a photograph. That is change blindness.",
+  "text": "Your brain keeps a summary, not a photograph. Change blindness.",
   "who": "narrator",
-  "instruct": "请用清晰、讲解科学的语气说一句话，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用清晰、讲解科学的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
  {
   "id": "l09",
   "ref": "episodes/walking-stones/ref-narrator.flac",
-  "start_frame": 1212,
+  "start_frame": 1198,
   "text": "Tomorrow: rocks that ring like bells.",
   "who": "narrator",
-  "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速明显加快但吐字清楚，不要拖长停顿。"
+  "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  }
 ]

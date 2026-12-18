@@ -1025,6 +1025,7 @@ const uCell = (name, c, r) => { const g = new THREE.Group(); g.position.set(UCOL
   const hd = add(new THREE.TorusGeometry(0.3, 0.045, 8, 20, Math.PI), UM.woodDark, 0, 0.72, 0, g, { cast: false });
   UCY(0.09, 0.13, 0.16, UM.woodDark, 0, 0.78, 0, g, 10, { cast: false });
   g = uCell('jarPlain', 2, 0); // guci mirip A: krem, leher polos, tanpa knob
+  add(new THREE.SphereGeometry(0.4, 16, 12), UM.cream, 0, 0.42, 0, g).scale.y = 1.05;
   UCY(0.24, 0.4, 0.78, UM.cream, 0, 0.4, 0, g, 16);
   UCY(0.17, 0.24, 0.3, UM.cream, 0, 0.92, 0, g, 14);
   const lip = add(new THREE.TorusGeometry(0.19, 0.035, 8, 20), UM.rust, 0, 1.07, 0, g, { cast: false }); lip.rotation.x = Math.PI / 2;
@@ -1063,6 +1064,7 @@ const uCell = (name, c, r) => { const g = new THREE.Group(); g.position.set(UCOL
   museumClockMinute.rotation.z = 0.35;
   add(new THREE.SphereGeometry(0.06, 10, 8), UM.brass, 0, 0.58, 0.12, g, { cast: false });
   g = uCell('jarBand', 1, 2); // guci mirip B: krem + pita teal + knob tutup
+  add(new THREE.SphereGeometry(0.4, 16, 12), UM.cream, 0, 0.42, 0, g).scale.y = 1.05;
   UCY(0.24, 0.4, 0.78, UM.cream, 0, 0.4, 0, g, 16);
   const jband = add(new THREE.TorusGeometry(0.35, 0.045, 8, 22), UM.teal, 0, 0.52, 0, g, { cast: false }); jband.rotation.x = Math.PI / 2;
   UCY(0.17, 0.24, 0.3, UM.cream, 0, 0.92, 0, g, 14);

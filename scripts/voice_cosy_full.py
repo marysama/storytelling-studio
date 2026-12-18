@@ -61,6 +61,17 @@ for ln in lines:
     wav = torch.cat(chunks, dim=1)
     path = os.path.join(WORK, "lines", ln["id"] + ".wav")
     ta.save(path, wav, SR_V)
+    _tempo = float(_cfg.get("voice_tempo", 1.0))
+    if _tempo != 1.0:
+        # Kuis spot-the-difference: jendela narasi sempit (hook 3 dtk, A 4 dtk,
+        # reveal 1,5 dtk, narator diam fase cari) — CosyVoice3 mentah terlalu
+        # lambat dan bocor ke fase cari. atempo jaga pitch, identitas tetap.
+        _tmp = path + ".tempo.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path,
+                        "-filter:a", f"atempo={_tempo}", _tmp], check=True)
+        os.replace(_tmp, path)
+        wav, _sr = ta.load(path)
+        print(ln["id"], "tempo", _tempo, flush=True)
     dur = wav.shape[1] / SR_V
     start = ln["start_frame"] / FPS
     timings.append({**ln, "gen_s": round(time.time() - t, 1), "dur_s": round(dur, 2),
