@@ -414,6 +414,37 @@ elif _cfg.get("sfx") == "yoro2":
     crowd = lp_fast(noise(6.0),500)*0.10
     place(sfx, crowd.astype(np.float32), fs0)
     print("yoro2 cue ok", flush=True)
+elif _cfg.get("sfx") == "museum":
+    # Kuis spot-the-difference museum (19 Des): narator DIAM fase cari,
+    # tick jam tiap detik countdown 5->1, thump mask, ding reveal ring,
+    # room tone arsip pelan. Tanpa bed melodis. Frame persis story.js:
+    # hook 0-89; ronde A 90/420/750 (4 dtk), mask +120 (0,5 dtk),
+    # B +135 (5 dtk cari), reveal +285 (1,5 dtk); tutup 1080-1259.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    def ding_m(t0, freq=1180, gain=0.16):
+        d = 0.8; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2 * t)) * np.exp(-t * 6) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def whoosh_m(t0, gain=0.30):
+        d = 0.45; n = int(d * SR); t = np.arange(n) / SR
+        sig = lp_fast(noise(d), 1400) * np.sin(np.pi * t / d) ** 2 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # room tone arsip: dengung sangat pelan di bawah dialog
+    room = lp_fast(noise(DUR), 380)
+    room = room / (np.sqrt(np.mean(room ** 2)) + 1e-9) * 0.005
+    place(sfx, room.astype(np.float32), 0)
+    place(sfx, knock(0.5, 92), 0.12)                    # hook: ketuk meja arsip
+    ding_m(T.get("l01", 0.2) + 1.55, 980, 0.13)          # "five seconds"
+    for a in (90, 420, 750):                            # tiap ronde
+        whoosh_m((a + 118) / 30, 0.34)                  # mask masuk
+        place(sfx, thump(), (a + 122) / 30, 0.8)        # mask menutup
+        for k in range(5):                              # countdown 5..1 tick jam
+            place(sfx, tick(), (a + 135 + k * 30) / 30, 0.85 if k == 4 else 0.6)
+        ding_m((a + 285) / 30, 1320, 0.20)              # reveal ring emas
+        place(sfx, knock(0.35, 120), (a + 288) / 30)    # objek ditunjuk
+    ding_m(T.get("l08", 36.2) + 2.6, 880, 0.12)          # "change blindness"
+    place(sfx, rumble(1.6, 0.30), T.get("l09", 40.4) + 0.4)  # janji batu berdering
+    print("museum cue ok", flush=True)
 elif _cfg.get("sfx") == "cups7":
     # Kuis 7 cups Marrakech: gesekan cangkir kuningan persis tiap swap event
     # story.js, clink koin mark/reveal, tick countdown, tanpa bed melodis.

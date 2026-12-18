@@ -934,6 +934,175 @@ let playaHero = null, playaHeroPanel = null;
   PB(0.34, 0.5, 0.34, toon({ color: '#c23a2a' }), -4.5, 0.25, -3.1);
 }
 
+// ---------- Museum archive stage (x=240): spot the difference, 16 objects ----------
+// Rak arsip museum malam 4x4 = 16 objek sekeluarga warna (kuningan/teal/krem/
+// karat), meja arsiparis + lampu hangat di depan, jendela lengkung bulan,
+// tangga rak, peti arsip. Digerakkan story.js lewat worldAt().museum
+// {round:1|2|3, changed:bool, mask:bool}. Satu perubahan halus per ronde:
+// R1 potret miring beda arah, R2 jarum menit jam hilang, R3 dua guci mirip
+// bertukar posisi. Framing A/B identik (story.js), mask = bidang gelap.
+const UX = 240;
+const museum = new THREE.Group(); museum.position.set(UX, 0, 0); world.add(museum);
+const UM = {
+  wall: toon({ color: '#22384a' }), wallDark: toon({ color: '#182a3a' }),
+  wood: texM(P.planks(83), 3, 1), woodDark: toon({ color: '#4a3220' }),
+  shelf: toon({ color: '#5a4030' }), shelfBack: toon({ color: '#2e4a52' }),
+  brass: toon({ color: '#c8922e' }), brassLite: toon({ color: '#e0aa3e' }),
+  teal: toon({ color: '#2a7a7e' }), tealDark: toon({ color: '#1e5a5e' }),
+  cream: toon({ color: '#e8dcc0' }), rust: toon({ color: '#a85a38' }),
+  burg: toon({ color: '#7a3040' }), navy: toon({ color: '#2e3a5e' }),
+  stone: toon({ color: '#9a948a' }), black: toon({ color: '#1c1a22' }),
+  gold: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
+  glow: new THREE.MeshBasicMaterial({ color: '#ffe9a8', fog: true }),
+  moonPane: new THREE.MeshBasicMaterial({ color: '#24365e', fog: true }),
+  mask: new THREE.MeshBasicMaterial({ color: '#0a0e18', fog: false }),
+};
+const UB = (w,h,d,mat,x,y,z,parent=museum,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const UCY = (r0,r1,h,mat,x,y,z,parent=museum,seg=14,opts={}) => add(new THREE.CylinderGeometry(r0,r1,h,seg), mat, x,y,z,parent,opts);
+const museumObjs = {}; // nama -> group (posisi sel), target perubahan diakses worldState
+let museumClockMinute = null, museumMask = null;
+{ const fl = UB(20, 0.12, 16, UM.wood, 0, -0.06, 2.0, museum, { cast: false }); fl.receiveShadow = true;
+  UB(20, 12, 0.4, UM.wall, 0, 6, -3.4, museum, { cast: false });
+  UB(20, 0.5, 0.5, UM.woodDark, 0, 8.9, -3.2, museum, { cast: false });
+  // panel dinding + tiang dekor tersebar logis
+  for (const px of [-7.6, -5.4, 5.4, 7.6]) UB(0.34, 9.4, 0.24, UM.wallDark, px, 4.7, -3.15, museum, { cast: false });
+  // jendela lengkung kiri: bulan + kisi (cahaya malam museum)
+  UB(2.0, 4.6, 0.16, UM.moonPane, -6.5, 5.2, -3.12, museum, { cast: false });
+  const arch = add(new THREE.TorusGeometry(1.0, 0.11, 8, 24, Math.PI), UM.woodDark, -6.5, 7.5, -3.05, museum, { cast: false });
+  const moon = noNd(add(new THREE.CircleGeometry(0.34, 20), UM.glow, -6.85, 6.7, -3.0, museum, { cast: false }));
+  for (let i = 0; i < 3; i++) UB(0.07, 4.6, 0.08, UM.black, -7.15 + i * 0.65, 5.2, -3.02, museum, { cast: false });
+  for (let i = 0; i < 4; i++) UB(2.0, 0.07, 0.08, UM.black, -6.5, 3.6 + i * 1.05, -3.02, museum, { cast: false });
+  // lukisan kecil kanan + label arsip (dinding tidak kosong)
+  for (const [px, py, col] of [[6.5, 6.4, UM.teal], [6.5, 4.7, UM.rust], [-6.5, 2.2, UM.burg]]) {
+    UB(1.7, 1.25, 0.1, UM.woodDark, px, py, -3.1, museum, { cast: false });
+    UB(1.45, 1.0, 0.12, col, px, py, -3.08, museum, { cast: false });
+    UB(0.5, 0.16, 0.13, UM.cream, px, py - 0.85, -3.08, museum, { cast: false });
+  }
+  // rak arsip tengah: 4 kolom x 4 baris, punggung teal gelap
+  UB(7.6, 6.3, 0.18, UM.shelfBack, 0, 3.85, -1.55, museum, { cast: false });
+  for (const vx of [-3.7, -1.85, 0, 1.85, 3.7]) UB(0.16, 6.3, 0.85, UM.shelf, vx, 3.85, -1.15);
+  for (const hy of [0.78, 2.23, 3.68, 5.13, 6.92]) UB(7.6, 0.16, 0.9, UM.shelf, 0, hy, -1.15);
+  UB(7.9, 0.3, 1.0, UM.woodDark, 0, 7.12, -1.15);
+  // tangga rak miring kanan + rel kuningan atas
+  const lad = new THREE.Group(); lad.position.set(4.55, 0, -0.55); lad.rotation.z = -0.16; museum.add(lad);
+  UB(0.1, 6.6, 0.1, UM.woodDark, -0.34, 3.3, 0, lad); UB(0.1, 6.6, 0.1, UM.woodDark, 0.34, 3.3, 0, lad);
+  for (let i = 0; i < 9; i++) { const r = UCY(0.035, 0.035, 0.68, UM.brass, 0, 0.7 + i * 0.66, 0, lad, 8, { cast: false }); r.rotation.z = Math.PI / 2; }
+  const rail = UCY(0.04, 0.04, 7.6, UM.brass, 0, 6.62, -0.45, museum, 8, { cast: false }); rail.rotation.z = Math.PI / 2;
+  // peti arsip bertumpuk di lantai kiri/kanan (tempatnya, bukan ngumpul di rak)
+  for (const [px, py, pz, col] of [[-5.2,0.42,0.4,UM.wood],[-5.15,1.18,0.35,UM.tealDark],[-4.1,0.36,1.15,UM.burg],
+                                   [5.9,0.42,0.9,UM.wood],[5.85,1.16,0.85,UM.navy],[4.9,0.34,1.9,UM.rust]]) {
+    UB(1.35, 0.72, 0.95, col, px, py, pz);
+    UB(0.7, 0.3, 0.06, UM.cream, px, py + 0.08, pz + 0.5, museum, { cast: false });
+  }
+  // meja arsiparis depan bawah + lampu meja hangat + buku besar + kunci
+  UB(6.4, 0.16, 1.5, UM.wood, 0, 0.78, 2.35);
+  for (const [lx, lz] of [[-2.95,1.8],[2.95,1.8],[-2.95,2.9],[2.95,2.9]]) UB(0.16, 0.78, 0.16, UM.woodDark, lx, 0.39, lz);
+  UB(1.25, 0.14, 0.9, UM.burg, -1.5, 0.93, 2.35); UB(1.1, 0.1, 0.78, UM.cream, -1.5, 1.02, 2.35, museum, { cast: false });
+  UCY(0.3, 0.38, 0.1, UM.brass, 2.35, 0.91, 2.3, museum, 14);
+  UCY(0.035, 0.035, 0.75, UM.brass, 2.35, 1.3, 2.3, museum, 8, { cast: false });
+  add(new THREE.ConeGeometry(0.44, 0.42, 16, 1, true), UM.tealDark, 2.35, 1.78, 2.3, museum, { cast: false });
+  add(new THREE.SphereGeometry(0.15, 12, 10), UM.glow, 2.35, 1.62, 2.3, museum, { cast: false });
+  // karpet arsip depan
+  UB(8.2, 0.04, 3.2, UM.burg, 0, 0.02, 2.9, museum, { cast: false });
+  UB(7.7, 0.045, 2.75, UM.navy, 0, 0.025, 2.9, museum, { cast: false });
+  // lampu gantung tengah atas
+  UCY(0.025, 0.025, 1.1, UM.black, 0, 8.35, 0.6, museum, 6, { cast: false });
+  add(new THREE.ConeGeometry(0.62, 0.5, 16, 1, true), UM.brass, 0, 7.72, 0.6, museum, { cast: false });
+  add(new THREE.SphereGeometry(0.2, 12, 10), UM.glow, 0, 7.55, 0.6, museum, { cast: false });
+}
+// 16 objek rak: sel [kolom x, alas y]; semua di z=-1.05, ukuran ~0.85-1.15
+const UCOL = [-2.775, -0.925, 0.925, 2.775], UROW = [0.86, 2.31, 3.76, 5.21];
+const uCell = (name, c, r) => { const g = new THREE.Group(); g.position.set(UCOL[c], UROW[r], -1.05); museum.add(g);
+  g.userData.home = [UCOL[c], UROW[r]]; museumObjs[name] = g; return g; };
+{ // baris bawah: gulungan, teko, guci polos (swap B), patung dada
+  let g = uCell('scrolls', 0, 0);
+  for (let i = 0; i < 3; i++) { const s = UCY(0.13, 0.13, 0.95, i % 2 ? UM.cream : UM.rust, -0.24 + i * 0.24, 0.5, 0, g, 12); s.rotation.z = (i - 1) * 0.1;
+    const band = add(new THREE.TorusGeometry(0.135, 0.03, 6, 16), UM.burg, -0.24 + i * 0.24, 0.5, 0, g, { cast: false }); band.rotation.x = Math.PI / 2; }
+  UCY(0.42, 0.34, 0.18, UM.woodDark, 0, 0.09, 0, g, 14);
+  g = uCell('kettle', 1, 0);
+  add(new THREE.SphereGeometry(0.4, 16, 12), UM.brass, 0, 0.42, 0, g).scale.y = 0.82;
+  const sp = UCY(0.05, 0.1, 0.52, UM.brass, -0.45, 0.52, 0, g, 10); sp.rotation.z = 0.85;
+  const hd = add(new THREE.TorusGeometry(0.3, 0.045, 8, 20, Math.PI), UM.woodDark, 0, 0.72, 0, g, { cast: false });
+  UCY(0.09, 0.13, 0.16, UM.woodDark, 0, 0.78, 0, g, 10, { cast: false });
+  g = uCell('jarPlain', 2, 0); // guci mirip A: krem, leher polos, tanpa knob
+  UCY(0.24, 0.4, 0.78, UM.cream, 0, 0.4, 0, g, 16);
+  UCY(0.17, 0.24, 0.3, UM.cream, 0, 0.92, 0, g, 14);
+  const lip = add(new THREE.TorusGeometry(0.19, 0.035, 8, 20), UM.rust, 0, 1.07, 0, g, { cast: false }); lip.rotation.x = Math.PI / 2;
+  g = uCell('bust', 3, 0);
+  UB(0.62, 0.18, 0.5, UM.stone, 0, 0.09, 0, g); UCY(0.2, 0.3, 0.42, UM.stone, 0, 0.39, 0, g, 12);
+  add(new THREE.SphereGeometry(0.27, 14, 12), UM.stone, 0, 0.82, 0, g).scale.y = 1.12;
+  add(new THREE.ConeGeometry(0.07, 0.2, 8), UM.stone, 0, 0.78, 0.26, g, { cast: false }).rotation.x = 1.2;
+  // baris 2: kunci besar, kaca pembesar, potret miring (R1), jam pasir
+  g = uCell('keys', 0, 1);
+  const ring = add(new THREE.TorusGeometry(0.3, 0.05, 8, 24), UM.brassLite, 0, 0.78, 0, g, { cast: false });
+  for (const dx of [-0.16, 0.16]) { UB(0.09, 0.62, 0.06, UM.brass, dx, 0.32, 0, g, { cast: false });
+    UB(0.2, 0.09, 0.06, UM.brass, dx + 0.08, 0.08, 0, g, { cast: false }); }
+  g = uCell('magnifier', 1, 1);
+  const lens = add(new THREE.TorusGeometry(0.34, 0.055, 8, 28), UM.brass, 0, 0.72, 0, g, { cast: false });
+  const glass = noNd(add(new THREE.CircleGeometry(0.32, 24), new THREE.MeshBasicMaterial({ color: '#bfe0e8', transparent: true, opacity: 0.35, fog: true }), 0, 0.72, 0.01, g, { cast: false }));
+  const mh = UCY(0.05, 0.06, 0.55, UM.woodDark, 0.22, 0.24, 0, g, 10); mh.rotation.z = 0.5;
+  g = uCell('portrait', 2, 1); // R1: miring +0.17 rad (A) -> -0.17 (B)
+  g.rotation.z = 0.17;
+  UB(0.78, 1.02, 0.09, UM.woodDark, 0, 0.56, 0, g);
+  UB(0.62, 0.86, 0.11, UM.teal, 0, 0.56, 0.01, g, { cast: false });
+  add(new THREE.SphereGeometry(0.17, 12, 10), UM.cream, 0, 0.74, 0.08, g, { cast: false });
+  UB(0.44, 0.34, 0.06, UM.burg, 0, 0.34, 0.08, g, { cast: false });
+  g = uCell('hourglass', 3, 1);
+  UCY(0.34, 0.34, 0.09, UM.woodDark, 0, 0.05, 0, g, 14); UCY(0.34, 0.34, 0.09, UM.woodDark, 0, 1.08, 0, g, 14);
+  add(new THREE.ConeGeometry(0.27, 0.48, 14), UM.cream, 0, 0.82, 0, g, { cast: false }).rotation.x = Math.PI;
+  add(new THREE.ConeGeometry(0.27, 0.48, 14), UM.cream, 0, 0.32, 0, g, { cast: false });
+  for (const dx of [-0.3, 0.3]) UCY(0.035, 0.035, 1.05, UM.brass, dx, 0.56, 0, g, 8, { cast: false });
+  // baris 3: jam dinding (R2 jarum menit), guci berpita (swap A), teleskop, tumpukan buku
+  g = uCell('clock', 0, 2);
+  const face = UCY(0.46, 0.46, 0.12, UM.cream, 0, 0.58, 0, g, 24); face.rotation.x = Math.PI / 2;
+  const rim2 = add(new THREE.TorusGeometry(0.46, 0.06, 8, 28), UM.woodDark, 0, 0.58, 0.05, g, { cast: false });
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2;
+    UB(0.045, 0.1, 0.04, UM.black, Math.sin(a) * 0.36, 0.58 + Math.cos(a) * 0.36, 0.09, g, { cast: false }).rotation.z = -a; }
+  const hourH = UB(0.07, 0.3, 0.04, UM.black, 0.08, 0.66, 0.1, g, { cast: false }); hourH.rotation.z = -0.7;
+  museumClockMinute = UB(0.05, 0.42, 0.04, UM.burg, -0.05, 0.76, 0.11, g, { cast: false });
+  museumClockMinute.rotation.z = 0.35;
+  add(new THREE.SphereGeometry(0.06, 10, 8), UM.brass, 0, 0.58, 0.12, g, { cast: false });
+  g = uCell('jarBand', 1, 2); // guci mirip B: krem + pita teal + knob tutup
+  UCY(0.24, 0.4, 0.78, UM.cream, 0, 0.4, 0, g, 16);
+  const jband = add(new THREE.TorusGeometry(0.35, 0.045, 8, 22), UM.teal, 0, 0.52, 0, g, { cast: false }); jband.rotation.x = Math.PI / 2;
+  UCY(0.17, 0.24, 0.3, UM.cream, 0, 0.92, 0, g, 14);
+  add(new THREE.SphereGeometry(0.1, 12, 10), UM.tealDark, 0, 1.13, 0, g, { cast: false });
+  g = uCell('telescope', 2, 2);
+  const tube = UCY(0.11, 0.16, 1.05, UM.brass, 0, 0.72, 0, g, 14); tube.rotation.z = 0.62;
+  const tube2 = UCY(0.07, 0.1, 0.4, UM.tealDark, 0.42, 0.98, 0, g, 12); tube2.rotation.z = 0.62;
+  for (const dx of [-0.3, 0, 0.3]) { const leg = UCY(0.035, 0.035, 0.72, UM.woodDark, dx, 0.32, 0, g, 8); leg.rotation.z = dx * 1.1; }
+  g = uCell('books', 3, 2);
+  const bcols = [UM.burg, UM.teal, UM.navy, UM.rust];
+  for (let i = 0; i < 4; i++) { const b = UB(0.72 - i * 0.06, 0.17, 0.52, bcols[i], (i % 2 ? 0.05 : -0.04), 0.1 + i * 0.18, 0, g);
+    b.rotation.y = (i - 1.5) * 0.09; UB(0.6 - i * 0.06, 0.1, 0.54, UM.cream, (i % 2 ? 0.09 : 0), 0.1 + i * 0.18, 0, g, { cast: false }); }
+  // baris atas: vas tinggi, globe, topeng, lentera
+  g = uCell('vase', 0, 3);
+  UCY(0.16, 0.36, 0.85, UM.teal, 0, 0.44, 0, g, 16);
+  UCY(0.13, 0.17, 0.34, UM.tealDark, 0, 1.0, 0, g, 12);
+  const vband = add(new THREE.TorusGeometry(0.3, 0.04, 8, 22), UM.brassLite, 0, 0.55, 0, g, { cast: false }); vband.rotation.x = Math.PI / 2;
+  g = uCell('globe', 1, 3);
+  add(new THREE.SphereGeometry(0.4, 18, 14), UM.teal, 0, 0.66, 0, g);
+  add(new THREE.SphereGeometry(0.16, 10, 8), UM.rust, -0.18, 0.8, 0.3, g, { cast: false }).scale.set(1.3, 0.8, 0.5);
+  add(new THREE.SphereGeometry(0.13, 10, 8), UM.brassLite, 0.22, 0.5, 0.3, g, { cast: false }).scale.set(1.2, 0.9, 0.5);
+  const gring = add(new THREE.TorusGeometry(0.46, 0.035, 8, 28), UM.brass, 0, 0.66, 0, g, { cast: false }); gring.rotation.x = 0.42;
+  UCY(0.3, 0.38, 0.14, UM.woodDark, 0, 0.07, 0, g, 14); UCY(0.05, 0.05, 0.3, UM.woodDark, 0, 0.26, 0, g, 8, { cast: false });
+  g = uCell('mask', 2, 3);
+  add(new THREE.SphereGeometry(0.38, 16, 12), UM.rust, 0, 0.62, 0, g).scale.set(0.82, 1.08, 0.55);
+  for (const dx of [-0.15, 0.15]) add(new THREE.SphereGeometry(0.07, 10, 8), UM.black, dx, 0.72, 0.18, g, { cast: false }).scale.set(1.3, 0.7, 0.5);
+  add(new THREE.ConeGeometry(0.08, 0.3, 8), UM.brass, 0, 0.52, 0.22, g, { cast: false }).rotation.x = 1.25;
+  UB(0.3, 0.07, 0.05, UM.cream, 0, 0.3, 0.18, g, { cast: false });
+  UCY(0.04, 0.04, 0.34, UM.woodDark, 0, 0.12, 0, g, 8, { cast: false });
+  g = uCell('lantern', 3, 3);
+  UB(0.52, 0.09, 0.52, UM.black, 0, 0.05, 0, g); UB(0.52, 0.09, 0.52, UM.black, 0, 1.0, 0, g);
+  UB(0.4, 0.82, 0.4, UM.glow, 0, 0.53, 0, g, { cast: false });
+  for (const [dx, dz] of [[-0.24,-0.24],[0.24,-0.24],[-0.24,0.24],[0.24,0.24]]) UB(0.07, 0.95, 0.07, UM.black, dx, 0.53, dz, g, { cast: false });
+  const lring = add(new THREE.TorusGeometry(0.14, 0.035, 8, 18), UM.brass, 0, 1.16, 0, g, { cast: false });
+}
+museumMask = noNd(add(new THREE.PlaneGeometry(16, 20), UM.mask, 0, 4.2, 4.6, museum, { cast: false }));
+museumMask.visible = false; museumMask.renderOrder = 9;
+const museumLight = new THREE.PointLight('#ffc06a', 0, 16, 2);
+museumLight.position.set(UX + 2.35, 2.2, 2.6); scene.add(museumLight);
+
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
 {
@@ -1054,14 +1223,32 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
   playa.visible = !!S.playa;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa;
+  museum.visible = !!S.museum;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum;
+  if (S.museum) {
+    const Mu = S.museum, ch = !!Mu.changed;
+    // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
+    if (museumObjs.portrait) museumObjs.portrait.rotation.z = 0.17;
+    if (museumClockMinute) museumClockMinute.visible = true;
+    for (const nm of ['jarBand', 'jarPlain']) { const o = museumObjs[nm];
+      if (o) o.position.set(o.userData.home[0], o.userData.home[1], -1.05); }
+    if (ch && Mu.round === 1 && museumObjs.portrait) museumObjs.portrait.rotation.z = -0.17;
+    if (ch && Mu.round === 2 && museumClockMinute) museumClockMinute.visible = false;
+    if (ch && Mu.round === 3 && museumObjs.jarBand && museumObjs.jarPlain) {
+      const a = museumObjs.jarBand, b = museumObjs.jarPlain;
+      a.position.set(b.userData.home[0], b.userData.home[1], -1.05);
+      b.position.set(a.userData.home[0], a.userData.home[1], -1.05);
+    }
+    if (museumMask) museumMask.visible = !!Mu.mask;
+    museumLight.intensity = 14 * warmF;
+  } else museumLight.intensity = 0;
   if (S.playa) {
     const P_ = S.playa, push = P_.push || 0;
     PM.pond.opacity = 0.38 * (P_.pond || 0);
@@ -1103,7 +1290,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
