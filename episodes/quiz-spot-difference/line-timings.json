@@ -6,11 +6,11 @@
   "text": "One thing changed. You have five seconds.",
   "who": "narrator",
   "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像挑战开场，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 21.7,
-  "dur_s": 1.86,
+  "gen_s": 40.9,
+  "dur_s": 2.15,
   "start_s": 0.2,
-  "end_s": 2.06,
-  "end_frame": 62
+  "end_s": 2.35,
+  "end_frame": 70
  },
  {
   "id": "l02",
@@ -19,11 +19,11 @@
   "text": "Midnight. The museum archive. Nothing should move.",
   "who": "narrator",
   "instruct": "请用低沉、神秘的语气说一句话，像午夜博物馆，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 27.4,
-  "dur_s": 2.81,
+  "gen_s": 49.7,
+  "dur_s": 3.26,
   "start_s": 3.07,
-  "end_s": 5.88,
-  "end_frame": 176
+  "end_s": 6.33,
+  "end_frame": 190
  },
  {
   "id": "l03",
@@ -32,11 +32,11 @@
   "text": "There. It tilted back.",
   "who": "narrator",
   "instruct": "请用揭晓时惊喜、带笑意的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 16.0,
-  "dur_s": 0.77,
+  "gen_s": 31.4,
+  "dur_s": 0.89,
   "start_s": 12.7,
-  "end_s": 13.47,
-  "end_frame": 404
+  "end_s": 13.59,
+  "end_frame": 408
  },
  {
   "id": "l04",
@@ -45,11 +45,11 @@
   "text": "Round two. Watch the smallest details.",
   "who": "narrator",
   "instruct": "请用专注、提醒的语气说一句话，强调细节，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 21.0,
-  "dur_s": 1.76,
+  "gen_s": 40.3,
+  "dur_s": 2.06,
   "start_s": 14.2,
-  "end_s": 15.96,
-  "end_frame": 479
+  "end_s": 16.26,
+  "end_frame": 488
  },
  {
   "id": "l05",
@@ -58,24 +58,24 @@
   "text": "The clock lost a hand.",
   "who": "narrator",
   "instruct": "请用惊讶、揭晓的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 18.3,
-  "dur_s": 1.22,
+  "gen_s": 35.3,
+  "dur_s": 1.41,
   "start_s": 23.7,
-  "end_s": 24.92,
-  "end_frame": 747
+  "end_s": 25.11,
+  "end_frame": 753
  },
  {
   "id": "l06",
   "ref": "episodes/walking-stones/ref-narrator.flac",
-  "start_frame": 756,
+  "start_frame": 761,
   "text": "Round three. Did the look-alikes swap?",
   "who": "narrator",
   "instruct": "请用紧张、好奇的语气说一句话，像最后一轮挑战，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 18.8,
-  "dur_s": 1.37,
-  "start_s": 25.2,
-  "end_s": 26.57,
-  "end_frame": 797
+  "gen_s": 36.8,
+  "dur_s": 1.59,
+  "start_s": 25.36,
+  "end_s": 26.95,
+  "end_frame": 808
  },
  {
   "id": "l07",
@@ -84,24 +84,24 @@
   "text": "They swapped. In plain sight.",
   "who": "narrator",
   "instruct": "请用惊奇、带笑意的揭晓语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 18.6,
-  "dur_s": 1.29,
+  "gen_s": 35.8,
+  "dur_s": 1.5,
   "start_s": 34.7,
-  "end_s": 35.99,
-  "end_frame": 1080
+  "end_s": 36.2,
+  "end_frame": 1086
  },
  {
   "id": "l08",
   "ref": "episodes/walking-stones/ref-narrator.flac",
-  "start_frame": 1087,
+  "start_frame": 1094,
   "text": "Your brain keeps a summary, not a photograph. Change blindness.",
   "who": "narrator",
   "instruct": "请用清晰、讲解科学的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 25.1,
-  "dur_s": 2.45,
-  "start_s": 36.24,
-  "end_s": 38.7,
-  "end_frame": 1161
+  "gen_s": 46.8,
+  "dur_s": 2.85,
+  "start_s": 36.45,
+  "end_s": 39.31,
+  "end_frame": 1179
  },
  {
   "id": "l09",
@@ -110,10 +110,10 @@
   "text": "Tomorrow: rocks that ring like bells.",
   "who": "narrator",
   "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
-  "gen_s": 19.6,
-  "dur_s": 1.49,
+  "gen_s": 36.9,
+  "dur_s": 1.73,
   "start_s": 39.93,
-  "end_s": 41.42,
-  "end_frame": 1243
+  "end_s": 41.66,
+  "end_frame": 1250
  }
 ]
