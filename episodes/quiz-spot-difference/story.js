@@ -118,7 +118,7 @@ const drawLabel = (text, hot) => (p) => { const g = p.g; g.save(); g.translate(3
   g.fillStyle = hot ? 'rgba(122,48,64,0.94)' : 'rgba(24,42,58,0.94)';
   g.strokeStyle = '#ffd76a'; g.lineWidth = 9;
   g.beginPath(); g.roundRect(-265, -82, 530, 164, 36); g.fill(); g.stroke();
-  g.fillStyle = '#ffffff'; g.font = '900 74px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#ffffff'; g.font = '900 ' + (text.length > 13 ? 52 : text.length > 10 ? 62 : 74) + 'px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(text, 0, 6); g.restore(); };
 const drawCount = (n) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
   g.fillStyle = n === 1 ? '#a8232e' : '#182a3a'; g.strokeStyle = '#ffd76a'; g.lineWidth = 12;
@@ -147,14 +147,14 @@ const drawDust = (phase) => (p) => { const g = p.g; g.save();
 export const fxAt = (f, T) => {
   const out = [], { round, phase, within } = phaseAt(f);
   if (phase !== 'mask') out.push(FX('dust' + q((f % 120) / 120, 2), drawDust((f % 120) / 120), [240, 3.6, 1.8], 1.7, { alpha: 0.14, order: 5 }));
-  if (phase === 'hook') out.push(FX('lbl16', drawLabel('16 OBJECTS', true), [240, 6.15, 1.2], 1.12, { alpha: 0.98 }));
+  if (phase === 'hook') out.push(FX('lbl16', drawLabel('16 OBJECTS', true), [240, 5.95, 1.2], 1.12, { alpha: 0.98 }));
   if (phase === 'A' && within < 75)
-    out.push(FX('lblR' + round, drawLabel('ROUND ' + round + ' · MEMORIZE', false), [240, 6.15, 1.2], 1.12, { alpha: 0.98 }));
+    out.push(FX('lblR' + round, drawLabel('ROUND ' + round + ' · MEMORIZE', false), [240, 5.95, 1.2], 1.12, { alpha: 0.98 }));
   if (phase === 'mask') out.push(FX('qmark', drawQuestion, [240, 2.85, 5.2], 1.05, { alpha: 0.98, order: 10 }));
   if (phase === 'B') {
     const n = 5 - Math.floor((within - 135) / 30);
     out.push(FX('cnt' + n, drawCount(n), [242.1, 5.95, 1.2], 0.78, { alpha: 0.98 }));
-    out.push(FX('lblFind', drawLabel('FIND THE CHANGE', true), [239.05, 6.15, 1.2], 1.0, { alpha: 0.95 }));
+    out.push(FX('lblFind', drawLabel('FIND THE CHANGE', true), [239.05, 5.95, 1.2], 1.0, { alpha: 0.95 }));
   }
   if (phase === 'reveal') {
     const ph = (f % 20) / 20;
@@ -166,6 +166,6 @@ export const fxAt = (f, T) => {
     }
   }
   if (phase === 'close' && f < 1170)
-    out.push(FX('lblBrain', drawLabel('CHANGE BLINDNESS', true), [239.2, 6.15, 1.2], 1.12, { alpha: 0.98 }));
+    out.push(FX('lblBrain', drawLabel('CHANGE BLINDNESS', true), [239.2, 5.95, 1.2], 1.12, { alpha: 0.98 }));
   return out;
 };
