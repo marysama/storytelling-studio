@@ -400,6 +400,9 @@ export const CHARL = {
   // Mawsynram galau sample (19 Des 2026): cast Khasi BARU.
   khasiLead:    { skin:'#c98a5a', skinSh:'#a96f42', hair:'#1c120c', style:'girl', shirt:'#146b6e', pants:'#7a3040', pattern:'dots', patternCol:'#f2c230', patternCol2:'#e86a92', faceW:0.94, blush:'#d48a62', boots:'#2e3a2e' },
   khasiElder:   { skin:'#b97a4e', skinSh:'#9c6238', hair:'#8a8078', beard:'#a89e92', style:'cap', cap:'#5a4632', shirt:'#6e563e', pants:'#3e4a3a', faceW:0.92, blush:'#c47a52', boots:'#2e2a22' },
+  // Ringing Rocks Pennsylvania (20 Des 2026): ranger + remaja BARU.
+  rangerLead:   { skin:'#eec39a', skinSh:'#d69a6e', hair:'#8a3a22', style:'ranger', shirt:'#2e6b4e', pants:'#5a4632', vest:'#7a5230', faceW:0.92, blush:'#e89a72', boots:'#4a3424' },
+  visitorTeen:  { skin:'#a8683e', skinSh:'#8a5230', hair:'#1c120c', style:'crop', shirt:'#6e3a8e', pants:'#2e3a4a', glasses:true, faceW:0.94, blush:'#c47a52', boots:'#2a211c' },
   museumGuard:  { skin:'#d9a878', skinSh:'#bc8858', hair:'#8a8078', beard:'#a89e92', style:'guard', shirt:'#26356e', pants:'#1c2438', glasses:true, faceW:0.9, blush:'#d48a62', boots:'#241c16' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
@@ -580,6 +583,14 @@ export const charL=(p,key,opts={})=>{
     poly([[cx-r*0.78,headCy-r*0.55],[cx-r*0.66,headCy-r*1.15],[cx+r*0.66,headCy-r*1.15],[cx+r*0.78,headCy-r*0.55]],'#6e7a52',INK,5);
     ell(cx,headCy-r*0.5,r*1.28,r*0.24,'#7d8a5e',INK,5);
     rr(cx-r*0.72,headCy-r*0.78,r*1.44,r*0.16,7,'#4e5a3a'); }
+  if(O.style==='ranger'){ // kepang auburn samping + topi campaign cokelat
+    for(let i=0;i<5;i++) ell(cx+r*0.88,headCy-r*0.1+i*r*0.34,r*0.2,r*0.19,hair,INK,3.5);
+    g.beginPath();g.ellipse(cx,headCy-r*0.5,r*0.94,r*0.55,0,Math.PI*1.02,Math.PI*1.98);
+    g.strokeStyle=hair;g.lineWidth=r*0.22;g.stroke();
+    ell(cx,headCy-r*0.52,r*1.45,r*0.18,'#8a5f36',INK,5);
+    poly([[cx-r*0.78,headCy-r*0.62],[cx-r*0.6,headCy-r*1.2],[cx+r*0.6,headCy-r*1.2],[cx+r*0.78,headCy-r*0.62]],'#9a6c3e',INK,5);
+    rr(cx-r*0.72,headCy-r*0.82,r*1.44,r*0.2,8,'#4e3420');
+    ell(cx,headCy-r*0.95,r*0.13,r*0.13,'#ffd76a',INK,3); }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){

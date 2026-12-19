@@ -363,6 +363,71 @@ elif _cfg.get("sfx") == "playa":
     place(sfx, rumble(1.8, 0.32), T.get("l16", 75.0) + 0.5)    # janji kuis besok
     beep(W("l16", "spot"), 1180, 0.12)
     print("playa cue ok", flush=True)
+elif _cfg.get("sfx") == "ringing":
+    # Ringing Rocks: dering lonceng inharmonik persis kata + thud + hutan.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def ring_bell(t0, f0=740, gain=0.34):
+        # partial inharmonik batu berdering: fundamental + overtone tak-harmonik
+        d = 2.6; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2*np.pi*f0*t) * np.exp(-t*1.9)
+               + 0.55*np.sin(2*np.pi*f0*2.76*t) * np.exp(-t*2.8)
+               + 0.32*np.sin(2*np.pi*f0*5.4*t) * np.exp(-t*4.2)
+               + 0.18*np.sin(2*np.pi*f0*8.9*t) * np.exp(-t*6.0))
+        strike = hp_fast(noise(0.08), 3000) * np.exp(-np.arange(int(0.08*SR))/SR*60)
+        sig[:len(strike)] += strike * 0.8
+        place(sfx, (sig * gain).astype(np.float32), t0)
+    def thud(t0, gain=0.4):
+        d = 0.35; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2*np.pi*92*t) * np.exp(-t*20)
+               + lp_fast(noise(d), 700) * np.exp(-t*24) * 0.7)
+        place(sfx, (sig * gain).astype(np.float32), t0)
+    def bird(t0, f0=2900, gain=0.04):
+        for k, dt in enumerate([0.0, 0.34]):
+            d = 0.22; n = int(d * SR); t = np.arange(n) / SR
+            chirp = np.sin(2*np.pi*(f0+650*np.sin(2*np.pi*7*t))*t) * np.exp(-t*11) * gain
+            place(sfx, chirp.astype(np.float32), t0 + dt)
+    def leaves(t0, d, gain=0.07):
+        n = int(d * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(d), 4200), 1400) * (0.7+0.3*np.sin(2*np.pi*0.35*t))
+        place(sfx, (sig * np.sin(np.pi*np.minimum(1, t/d))**1.3 * gain).astype(np.float32), t0)
+    def crack_ice(t0, gain=0.28):
+        for k, dt in enumerate([0.0, 0.1, 0.23, 0.4]):
+            d = 0.07; n = int(d * SR); t = np.arange(n) / SR
+            place(sfx, (hp_fast(noise(d), 2600) * np.exp(-t*55) * gain * (1-k*0.18)).astype(np.float32), t0+dt)
+    ring_bell(max(0.0, W("l01", "bell") - 0.15), 740, 0.38)   # hook: dering dulu
+    ring_bell(W("l02", "rings"), 820, 0.34)
+    thud(W("l02", "thud"), 0.45)                              # tetangga: thud
+    ring_bell(W("l03", "sing"), 690, 0.3)
+    for opt in ["hollow", "metal", "tension"]:
+        place(sfx, tick(), W("l04", opt), 0.45)
+    bird(T.get("l05", 20.0) + 0.6); leaves(T.get("l05", 20.0), 5.0)
+    for i in range(8):                                        # tick survei hitung batu
+        place(sfx, tick(), T.get("l06", 26.0) + 0.4 + i*0.42, 0.3)
+    ring_bell(W("l07", "rang"), 780, 0.32)
+    place(sfx, rumble(3.2, 0.36), W("l08", "magma") - 0.3)    # magma purba
+    place(sfx, rumble(2.6, 0.3), W("l09", "tearing"))
+    crack_ice(W("l10", "freeze"), 0.3); crack_ice(W("l10", "cracked"), 0.36)
+    leaves(W("l11", "weathers"), 4.0, 0.06)
+    ring_bell(W("l12", "bell"), 740, 0.36)                    # tension -> lonceng
+    thud(W("l13", "silent"), 0.35)
+    ring_bell(W("l13", "sing"), 860, 0.34)
+    ring_bell(W("l14", "hammer"), 740, 0.4)                   # pukulan terakhir
+    for i in range(6):                                        # teaser count-it: flash beep cepat
+        d = 0.09; n = int(d * SR); t = np.arange(n) / SR
+        place(sfx, (np.sin(2*np.pi*(1100+i*160)*t) * np.exp(-t*24) * 0.1).astype(np.float32),
+              T.get("l15", 74.0) + 0.3 + i*0.3)
+    print("ringing cue ok", flush=True)
 elif _cfg.get("sfx") == "yoro2":
     # Yoro v2 storyboard disetujui: pagi sesudah badai, takjub bukan horor.
     # Ambience alami: burung pagi + tetes atap; hujan CC0 hanya legenda;

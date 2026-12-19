@@ -1105,6 +1105,95 @@ museumMask.visible = false; museumMask.renderOrder = 9;
 const museumLight = new THREE.PointLight('#ffc06a', 0, 16, 2);
 museumLight.position.set(UX + 2.35, 2.2, 2.6); scene.add(museumLight);
 
+
+// ---------- Ringing Rocks stage (x=330): sound mystery, Pennsylvania ----------
+// Ladang bongkahan diabase gelap di clearing hutan (pohon hanya di tepi,
+// sesuai aslinya), batu hero + cincin gelombang bunyi, bendera survei,
+// retak magma, frost, garis tension emas. worldAt().ringing
+// {ring, survey, magma, frost, tension}.
+const KX = 330;
+const ringing = new THREE.Group(); ringing.position.set(KX, 0, 0); world.add(ringing);
+const KM = {
+  ground: toon({ color: '#5a6b46' }), leaf: toon({ color: '#4e5f3a' }),
+  rock: toon({ color: '#4c4a4e' }), rockLite: toon({ color: '#625e5a' }),
+  rockBrown: toon({ color: '#6b5644' }), trunk: toon({ color: '#5a4030' }),
+  pine: toon({ color: '#2e5a3e' }), pineFar: toon({ color: '#3e6e52' }),
+  wood: toon({ color: '#6e5236' }), flag: toon({ color: '#e86a1e' }),
+  gold: new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0, fog: true }),
+  magma: new THREE.MeshBasicMaterial({ color: '#ff7a2a', transparent: true, opacity: 0, fog: true }),
+  frost: new THREE.MeshBasicMaterial({ color: '#eef6fa', transparent: true, opacity: 0, fog: true }),
+  tension: new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0, fog: true }),
+};
+const KB = (w,h,d,mat,x,y,z,parent=ringing,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const ringWaves = [], surveyFlags = [], frostCaps = [];
+let ringHero = null;
+{ const g = add(new THREE.CircleGeometry(70, 40), KM.ground, 0, -0.03, -8, ringing, { cast: false });
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
+  const r = P.rng(149);
+  for (let i = 0; i < 40; i++) { // serasah daun tersebar logis
+    const x = (r() - 0.5) * 40, z = 8 - r() * 34, sc = 1.0 + r() * 2.4;
+    const q = noNd(add(new THREE.CircleGeometry(sc, 16), KM.leaf, x, 0.005, z, ringing, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.6 + r() * 0.4;
+  }
+  // hutan pinus hanya di tepi clearing (tengah ladang gundul, sesuai asli)
+  const tree = (x, z, h, mat) => {
+    KB(0.28, h * 0.45, 0.28, KM.trunk, x, h * 0.22, z, ringing, { cast: false });
+    const c1 = add(new THREE.ConeGeometry(h * 0.3, h * 0.75, 9), mat, x, h * 0.68, z, ringing, { cast: false });
+    const c2 = add(new THREE.ConeGeometry(h * 0.2, h * 0.5, 9), mat, x, h * 0.95, z, ringing, { cast: false });
+  };
+  for (let i = 0; i < 26; i++) tree(-42 + i * 3.4 + (r() - 0.5) * 2, -26 - r() * 14, 6 + r() * 5, i % 3 ? KM.pine : KM.pineFar);
+  for (const sd of [-1, 1]) for (let i = 0; i < 12; i++)
+    tree(sd * (19 + r() * 9), 7 - i * 3.2 - r() * 2, 5.5 + r() * 4.5, i % 2 ? KM.pineFar : KM.pine);
+  // bongkahan diabase: puluhan, menyebar seluruh ladang, ukuran bervariasi
+  const boulder = (x, z, sc, mat) => {
+    const b = add(new THREE.DodecahedronGeometry(sc, 0), mat, x, sc * 0.52, z, ringing);
+    b.scale.y = 0.78; b.rotation.set(r() * 0.7, r() * 3, r() * 0.7); return b;
+  };
+  for (let i = 0; i < 64; i++) {
+    const x = (r() - 0.5) * 36, z = 7 - r() * 30;
+    if (Math.abs(x) < 2.6 && z > -6) continue; // koridor hero bersih
+    const sc = 0.35 + r() * 0.95;
+    const b = boulder(x, z, sc, i % 3 === 0 ? KM.rockBrown : (i % 2 ? KM.rock : KM.rockLite));
+    if (i % 4 === 0) { // frost cap (muncul shot frost)
+      const cap = noNd(add(new THREE.SphereGeometry(sc * 0.82, 12, 8), KM.frost, x, sc * 0.95, z, ringing, { cast: false }));
+      cap.scale.y = 0.32; frostCaps.push(cap);
+    }
+    if (i % 5 === 0) { // bendera survei oranye (shot survey/third)
+      const fg = new THREE.Group(); fg.position.set(x + sc * 0.7, sc * 0.9, z); ringing.add(fg);
+      KB(0.04, 0.85, 0.04, KM.wood, 0, 0.42, 0, fg, { cast: false });
+      KB(0.42, 0.26, 0.03, KM.flag, 0.22, 0.72, 0, fg, { cast: false });
+      fg.visible = false; surveyFlags.push(fg);
+    }
+  }
+  // batu hero tengah bertengger di atas batu lain (yang berdering) + tetangga diam
+  boulder(0, 0.4, 0.85, KM.rockLite);
+  ringHero = boulder(0, 0.2, 0.78, KM.rock); ringHero.position.y = 1.05; ringHero.rotation.set(0.2, 0.5, 0.1);
+  boulder(2.3, 0.9, 0.7, KM.rockBrown); boulder(-2.4, 1.1, 0.62, KM.rockLite);
+  // cincin gelombang bunyi dari batu hero (skala+opacity dari story)
+  for (let i = 0; i < 3; i++) {
+    const w = noNd(add(new THREE.TorusGeometry(1.0, 0.045, 8, 48), KM.gold.clone(), 0, 1.15, 0.2, ringing, { cast: false }));
+    w.rotation.x = Math.PI / 2.6; w.visible = false; ringWaves.push(w);
+  }
+  // garis tension emas di permukaan hero + retak magma di tanah
+  for (let i = 0; i < 7; i++) {
+    const t = noNd(KB(0.5 + r() * 0.5, 0.035, 0.035, KM.tension, (r() - 0.5) * 0.9, 1.15 + (r() - 0.5) * 0.7, 0.85, ringing, { cast: false }));
+    t.rotation.z = (r() - 0.5) * 1.6;
+  }
+  for (let i = 0; i < 16; i++) {
+    const m = noNd(KB(1.2 + r() * 2.2, 0.03, 0.09, KM.magma, (r() - 0.5) * 22, 0.03, 2 - r() * 16, ringing, { cast: false }));
+    m.rotation.y = r() * Math.PI;
+  }
+  // papan tanda taman + palu bersandar di batu hero
+  KB(0.12, 1.5, 0.12, KM.wood, -4.6, 0.75, 2.6); KB(0.12, 1.5, 0.12, KM.wood, -3.4, 0.75, 2.6);
+  KB(1.7, 0.85, 0.09, KM.wood, -4.0, 1.35, 2.6);
+  KB(1.45, 0.6, 0.1, toon({ color: '#2e5a3e' }), -4.0, 1.35, 2.62, ringing, { cast: false });
+  const ham = new THREE.Group(); ham.position.set(1.05, 0.55, 1.15); ham.rotation.z = -0.7; ringing.add(ham);
+  KB(0.07, 0.85, 0.07, KM.wood, 0, 0, 0, ham);
+  KB(0.34, 0.16, 0.16, toon({ color: '#3a3a42' }), 0, 0.48, 0, ham);
+}
+const ringingLight = new THREE.PointLight('#ffd76a', 0, 14, 2);
+ringingLight.position.set(KX, 2.4, 2.4); scene.add(ringingLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -1324,18 +1413,19 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
   playa.visible = !!S.playa;
   museum.visible = !!S.museum;
+  ringing.visible = !!S.ringing;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -1367,6 +1457,20 @@ function worldState(S, f) {
     const blinkOn = !!P_.gps && (f % 36) < 7;
     for (const bl of playaBlinks) bl.visible = blinkOn;
   }
+  if (S.ringing) {
+    const R_ = S.ringing, rp = R_.ring || 0;
+    ringWaves.forEach((w, i) => {
+      const ph = (rp + i / 3) % 1;
+      w.visible = rp > 0;
+      w.scale.setScalar(0.7 + ph * 3.2);
+      w.material.opacity = rp > 0 ? (1 - ph) * 0.85 : 0;
+    });
+    for (const fg of surveyFlags) fg.visible = !!R_.survey;
+    KM.magma.opacity = 0.9 * (R_.magma || 0);
+    KM.frost.opacity = 0.85 * (R_.frost || 0);
+    KM.tension.opacity = 0.9 * (R_.tension || 0);
+    ringingLight.intensity = rp > 0 ? 10 * warmF * (1 - rp * 0.5) : 4 * warmF;
+  } else ringingLight.intensity = 0;
   if (S.marrakech) {
     if (S.cups7) S.cups7.forEach((c, i) => { const g = cupMeshes[i]; if (!g) return;
       g.visible = true; g.position.set(c.x - MX, 1.5 + (c.lift || 0), c.z); });
@@ -1394,7 +1498,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
