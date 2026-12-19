@@ -9,12 +9,38 @@ const G = [
   ['survey','day'],['third','day'],['magma','dusk'],['tear','dusk'],['frost','dawn'],
   ['weather','day'],['tension','day'],['perched','day'],['stress','dusk'],['tomorrow','teaser'],
 ];
-export const SHOTS = [];
-G.forEach(([grp, light], i) => {
-  const a = i * 160;
-  SHOTS.push({ id: grp + '1', grp, a, b: a + 79, light });
-  SHOTS.push({ id: grp + '2', grp, a: a + 80, b: Math.min(a + 159, TOTAL - 1), light });
-});
+export const SHOTS = [
+  { id: 'hook1', grp: 'hook', a: 0, b: 79, light: 'day' },
+  { id: 'hook2', grp: 'hook', a: 80, b: 159, light: 'day' },
+  { id: 'tap1', grp: 'tap', a: 160, b: 239, light: 'day' },
+  { id: 'tap2', grp: 'tap', a: 240, b: 319, light: 'day' },
+  { id: 'why1', grp: 'why', a: 320, b: 399, light: 'day' },
+  { id: 'why2', grp: 'why', a: 400, b: 479, light: 'day' },
+  { id: 'guess1', grp: 'guess', a: 480, b: 559, light: 'day' },
+  { id: 'guess2', grp: 'guess', a: 560, b: 639, light: 'day' },
+  { id: 'park1', grp: 'park', a: 640, b: 719, light: 'day' },
+  { id: 'park2', grp: 'park', a: 720, b: 799, light: 'day' },
+  { id: 'survey1', grp: 'survey', a: 800, b: 879, light: 'day' },
+  { id: 'survey2', grp: 'survey', a: 880, b: 959, light: 'day' },
+  { id: 'third1', grp: 'third', a: 960, b: 1039, light: 'day' },
+  { id: 'third2', grp: 'third', a: 1040, b: 1119, light: 'day' },
+  { id: 'magma1', grp: 'magma', a: 1120, b: 1199, light: 'dusk' },
+  { id: 'magma2', grp: 'magma', a: 1200, b: 1279, light: 'dusk' },
+  { id: 'tear1', grp: 'tear', a: 1280, b: 1359, light: 'dusk' },
+  { id: 'tear2', grp: 'tear', a: 1360, b: 1439, light: 'dusk' },
+  { id: 'frost1', grp: 'frost', a: 1440, b: 1519, light: 'dawn' },
+  { id: 'frost2', grp: 'frost', a: 1520, b: 1599, light: 'dawn' },
+  { id: 'weather1', grp: 'weather', a: 1600, b: 1679, light: 'day' },
+  { id: 'weather2', grp: 'weather', a: 1680, b: 1759, light: 'day' },
+  { id: 'tension1', grp: 'tension', a: 1760, b: 1839, light: 'day' },
+  { id: 'tension2', grp: 'tension', a: 1840, b: 1919, light: 'day' },
+  { id: 'perched1', grp: 'perched', a: 1920, b: 1999, light: 'day' },
+  { id: 'perched2', grp: 'perched', a: 2000, b: 2079, light: 'day' },
+  { id: 'stress1', grp: 'stress', a: 2080, b: 2159, light: 'dusk' },
+  { id: 'stress2', grp: 'stress', a: 2160, b: 2239, light: 'dusk' },
+  { id: 'tomorrow1', grp: 'tomorrow', a: 2240, b: 2319, light: 'teaser' },
+  { id: 'tomorrow2', grp: 'tomorrow', a: 2320, b: 2399, light: 'teaser' },
+];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const GRP = {}; for (const s of SHOTS) { const g = GRP[s.grp] || (GRP[s.grp] = { a: s.a, b: s.b });
   g.a = Math.min(g.a, s.a); g.b = Math.max(g.b, s.b); }
