@@ -1154,9 +1154,9 @@ const RB = (w,h,d,mat,x,y,z,parent=rainStage,opts={}) => add(tbox(w,h,d,2), mat,
   for (const [x,z] of [[-2.6,1.5],[3.1,-0.5],[-3.4,-6],[4.2,-8]]){
     add(new THREE.ConeGeometry(0.95,1.15,12,1,true), RM.bamboo, x, 1.15, z, rainStage);
     RB(0.07,1.0,0.07,RM.wood,x,0.5,z); }
-  RB(0.08,1.9,0.08,RM.wood,-3.8,0.95,4.6); RB(0.08,1.9,0.08,RM.wood,-1.2,0.95,4.6);
-  const line=RB(2.7,0.03,0.03,RM.dark,-2.5,1.85,4.6,rainStage,{cast:false});
-  for (let i=0;i<3;i++) RB(0.62,0.85,0.05,toon({color:['#e86a92','#f2c230','#40b2b8'][i]}),-3.3+i*0.8,1.38,4.6,rainStage,{cast:false});
+  RB(0.08,1.9,0.08,RM.wood,-6.4,0.95,4.6); RB(0.08,1.9,0.08,RM.wood,-3.8,0.95,4.6);
+  const line=RB(2.7,0.03,0.03,RM.dark,-5.1,1.85,4.6,rainStage,{cast:false});
+  for (let i=0;i<3;i++) RB(0.62,0.85,0.05,toon({color:['#e86a92','#f2c230','#40b2b8'][i]}),-5.9+i*0.8,1.38,4.6,rainStage,{cast:false});
   for (let i=0;i<16;i++){ const s=i%2?1:-1, x=s*(9+r()*9), z=5-r()*22;
     RB(0.14,1.6,0.14,RM.wood,x,0.8,z);
     for (let j=0;j<5;j++){ const lf=add(new THREE.ConeGeometry(0.32,1.7,6), RM.hillFar, x+Math.cos(j*1.26)*0.55, 1.95, z+Math.sin(j*1.26)*0.55, rainStage,{cast:false});
@@ -1181,9 +1181,9 @@ const RB = (w,h,d,mat,x,y,z,parent=rainStage,opts={}) => add(tbox(w,h,d,2), mat,
   // meja kecil tengah + HP menyala (chat kosong) + lampu hangat redup
   GB(2.6,0.14,1.2,RM.wood,0.1,0.82,1.15);
   for (const [lx,lz] of [[-1.05,0.7],[1.25,0.7],[-1.05,1.6],[1.25,1.6]]) GB(0.13,0.82,0.13,RM.wood,lx,0.41,lz);
-  const ph=GB(0.52,0.95,0.07,RM.dark,0.75,1.35,1.05); ph.rotation.x=-0.35;
-  const scr=GB(0.44,0.84,0.08,RM.phone,0.75,1.36,1.07,{cast:false}); scr.rotation.x=-0.35;
-  GB(0.3,0.12,0.09,toon({color:'#ffffff'}),0.68,1.55,1.1,{cast:false}).rotation.x=-0.35;
+  const ph=GB(0.34,0.62,0.07,RM.dark,0.75,1.2,1.05); ph.rotation.x=-0.35;
+  const scr=GB(0.28,0.54,0.08,RM.phone,0.75,1.21,1.07,{cast:false}); scr.rotation.x=-0.35;
+  GB(0.2,0.09,0.09,toon({color:'#ffffff'}),0.7,1.36,1.1,{cast:false}).rotation.x=-0.35;
   add(new THREE.CylinderGeometry(0.3,0.38,0.1,14), RM.bamboo, -0.75,0.94,1.15,galauStage);
   add(new THREE.ConeGeometry(0.44,0.42,16,1,true), toon({color:'#e8a86a'}), -0.75,1.55,1.15,galauStage,{cast:false});
   add(new THREE.SphereGeometry(0.14,12,10), RM.warm, -0.75,1.42,1.15,galauStage,{cast:false});

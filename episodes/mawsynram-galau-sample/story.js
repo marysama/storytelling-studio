@@ -41,8 +41,8 @@ export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SH
 const GRP = {}; for (const s of SHOTS) { const g = GRP[s.grp] || (GRP[s.grp] = { a: s.a, b: s.b });
   g.a = Math.min(g.a, s.a); g.b = Math.max(g.b, s.b); }
 export const LIGHTS = {
-  storm: { az: 80, el: 38, sky: '#8aa4b4', ground: '#3e5a44', hemi: 0.78, sun: '#c8d8e2', sunI: 1.1, fog: '#7e99a8', fogNear: 18, fogFar: 130, skyTop: '#3c5a72', skyHor: '#9ab4be', sunDisc: '#d8e6ec', sunSize: 0.002, sat: 0.96, gain: '#e6eef2', waterDeep: '#1e4256', waterShal: '#5e8aa4', glint: '#cfe2ec', vig: 0.3, shadowExt: 20 },
-  galau: { az: 250, el: 30, sky: '#3a4662', ground: '#2e2a34', hemi: 0.52, sun: '#8aa4cc', sunI: 0.7, fog: '#2c364c', fogNear: 14, fogFar: 90, skyTop: '#101a30', skyHor: '#34425e', sunDisc: '#dfe8f2', sunSize: 0.002, sat: 0.9, gain: '#dfe6f2', waterDeep: '#16283e', waterShal: '#3c5a76', glint: '#bcd2e6', vig: 0.36, shadowExt: 16 },
+  storm: { az: 80, el: 38, sky: '#8aa4b4', ground: '#3e5a44', hemi: 0.98, sun: '#c8d8e2', sunI: 1.1, fog: '#7e99a8', fogNear: 18, fogFar: 130, skyTop: '#3c5a72', skyHor: '#9ab4be', sunDisc: '#d8e6ec', sunSize: 0.002, sat: 0.96, gain: '#e6eef2', waterDeep: '#1e4256', waterShal: '#5e8aa4', glint: '#cfe2ec', vig: 0.3, shadowExt: 20 },
+  galau: { az: 250, el: 30, sky: '#3a4662', ground: '#2e2a34', hemi: 0.66, sun: '#8aa4cc', sunI: 0.7, fog: '#2c364c', fogNear: 14, fogFar: 90, skyTop: '#101a30', skyHor: '#34425e', sunDisc: '#dfe8f2', sunSize: 0.002, sat: 0.9, gain: '#dfe6f2', waterDeep: '#16283e', waterShal: '#3c5a76', glint: '#bcd2e6', vig: 0.36, shadowExt: 16 },
   dusk:  { az: 262, el: 14, sky: '#8a7a8c', ground: '#4a5a44', hemi: 0.72, sun: '#ffb98a', sunI: 1.35, fog: '#9a8a96', fogNear: 22, fogFar: 160, skyTop: '#44557e', skyHor: '#f0b98e', sunDisc: '#ffd9a8', sunSize: 0.003, sat: 1.02, gain: '#ffeedd', waterDeep: '#24465e', waterShal: '#6a94ac', glint: '#ffd9a8', vig: 0.26, shadowExt: 20 },
   teaser:{ az: 90, el: 42, sky: '#ffe0b8', ground: '#5a6a4c', hemi: 1.0, sun: '#ffd9a0', sunI: 1.9, fog: '#c8bca4', fogNear: 26, fogFar: 200, skyTop: '#2a6e8e', skyHor: '#f2ddba', sunDisc: '#fff3d0', sunSize: 0.003, sat: 1.08, gain: '#fff2dd', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.18, shadowExt: 18 },
 };
@@ -135,8 +135,8 @@ const drawCard = (big, small) => (p) => { const g=p.g; g.save(); g.translate(300
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [], galau = S.light === 'galau';
-  out.push(FX('rain'+q((f%45)/45,2)+(galau?'g':''), drawRain((f%45)/45, galau?0.35:0.75),
-    [galau?300:270, 1.6, 2.2], 1.6, { alpha: galau?0.5:0.85, order:5 }));
+  if (!galau) out.push(FX('rain'+q((f%45)/45,2), drawRain((f%45)/45, 0.75),
+    [270, 1.6, 2.2], 1.6, { alpha: 0.85, order:5 }));
   if (S.grp==='metres') out.push(FX('card12', drawCard('12 m','of rain a year'), [270,3.1,2.4], 1.05, {alpha:0.97, order:7}));
   if (S.grp==='bells') out.push(FX('cardbell', drawCard('🔔','tomorrow'), [270,3.0,2.4], 1.0, {alpha:0.97, order:7}));
   return out;
