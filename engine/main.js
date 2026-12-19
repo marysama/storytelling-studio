@@ -1105,6 +1105,105 @@ museumMask.visible = false; museumMask.renderOrder = 9;
 const museumLight = new THREE.PointLight('#ffc06a', 0, 16, 2);
 museumLight.position.set(UX + 2.35, 2.2, 2.6); scene.add(museumLight);
 
+// ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
+const RX = 270, GX = 300;
+const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
+const galauStage = new THREE.Group(); galauStage.position.set(GX, 0, 0); world.add(galauStage);
+const RM = {
+  hill: toon({ color: '#2e5a3e' }), hillFar: toon({ color: '#3e6e52' }),
+  ground: toon({ color: '#3a5c42' }), mud: toon({ color: '#5a4632' }),
+  wall: toon({ color: '#e8dcc0' }), wall2: toon({ color: '#c8d8d2' }),
+  roof: toon({ color: '#7a8a94' }), roofRust: toon({ color: '#9a5a3a' }),
+  wood: toon({ color: '#5a4030' }), bamboo: toon({ color: '#c8a86a' }),
+  puddle: new THREE.MeshBasicMaterial({ color: '#7fb8cc', transparent: true, opacity: 0.55, fog: true }),
+  falls: new THREE.MeshBasicMaterial({ color: '#cfe8f2', transparent: true, opacity: 0.75, fog: true }),
+  warm: new THREE.MeshBasicMaterial({ color: '#ffd9a8', fog: true }),
+  gwall: toon({ color: '#3a4258' }), gfloor: toon({ color: '#4a3a30' }),
+  bed: toon({ color: '#5a6a8e' }), blanket: toon({ color: '#7a3040' }),
+  phone: new THREE.MeshBasicMaterial({ color: '#bfe0ff', fog: true }),
+  dark: toon({ color: '#1c1e28' }),
+};
+const RB = (w,h,d,mat,x,y,z,parent=rainStage,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+{ const r = P.rng(131);
+  const g = add(new THREE.CircleGeometry(60, 36), RM.ground, 0, -0.03, -8, rainStage, { cast:false });
+  g.rotation.x = -Math.PI/2; g.receiveShadow = true;
+  // bukit Khasi hijau berlapis + air terjun
+  for (let i=0;i<14;i++){ const x=-46+i*7+(r()-0.5)*3, h=7+r()*8;
+    const m=add(new THREE.ConeGeometry(9+r()*5,h,9), i%3?RM.hill:RM.hillFar, x, h/2-1.6, -42-r()*12, rainStage,{cast:false});
+    m.scale.z=0.55; }
+  for (const s of [-1,1]) for (let i=0;i<5;i++){ const h=4+r()*4;
+    const m=add(new THREE.ConeGeometry(6+r()*4,h,9), i%2?RM.hillFar:RM.hill, s*(24+i*5), h/2-1.2, -10-i*8, rainStage,{cast:false});
+    m.scale.z=0.6; }
+  for (const fx of [-13, 15]) { const wf = RB(1.1, 9, 0.15, RM.falls, fx, 3.2, -30, rainStage, {cast:false}); wf.rotation.z = fx<0?0.12:-0.1; }
+  // jalan lumpur + genangan menyebar logis
+  RB(3.2, 0.04, 30, RM.mud, 0, 0.01, -4, rainStage, {cast:false});
+  for (let i=0;i<22;i++){ const x=(r()-0.5)*26, z=6-r()*24, s=0.7+r()*1.5;
+    const p=noNd(add(new THREE.CircleGeometry(s,16), RM.puddle, x, 0.03, z, rainStage,{cast:false}));
+    p.rotation.x=-Math.PI/2; p.scale.y=0.55+r()*0.3; p.renderOrder=1; }
+  // rumah atap seng miring dua sisi jalan, jendela hangat
+  const house=(x,z,wall,roof,s=1)=>{ const h=new THREE.Group(); h.position.set(x,0,z); h.scale.setScalar(s); rainStage.add(h);
+    RB(3.2,2.1,2.6,wall,0,1.05,0,h); const rf=RB(3.8,0.14,3.1,roof,0,2.45,0,h); rf.rotation.z=0.16;
+    RB(0.8,1.4,0.1,RM.wood,0.6,0.7,1.32,h,{cast:false});
+    RB(0.7,0.7,0.1,RM.warm,-0.8,1.35,1.32,h,{cast:false});
+    RB(0.08,1.5,0.08,RM.wood,-1.5,0.75,1.6,h); RB(0.08,1.5,0.08,RM.wood,1.5,0.75,1.6,h);
+    RB(3.4,0.1,0.9,roof,0,1.62,1.65,h).rotation.x=0.25; };
+  house(-5.6,-2,RM.wall,RM.roof); house(5.8,-3.5,RM.wall2,RM.roofRust,1.1);
+  house(-7.5,-9,RM.wall2,RM.roof,1.2); house(8,-11,RM.wall,RM.roof,1.25);
+  house(-4.8,3.8,RM.wall,RM.roofRust,0.85); house(5.2,3.2,RM.wall2,RM.roof,0.9);
+  // knup payung bambu kerucut di tepi jalan + jemuran basah + pohon pisang
+  for (const [x,z] of [[-2.6,1.5],[3.1,-0.5],[-3.4,-6],[4.2,-8]]){
+    add(new THREE.ConeGeometry(0.95,1.15,12,1,true), RM.bamboo, x, 1.15, z, rainStage);
+    RB(0.07,1.0,0.07,RM.wood,x,0.5,z); }
+  RB(0.08,1.9,0.08,RM.wood,-3.8,0.95,4.6); RB(0.08,1.9,0.08,RM.wood,-1.2,0.95,4.6);
+  const line=RB(2.7,0.03,0.03,RM.dark,-2.5,1.85,4.6,rainStage,{cast:false});
+  for (let i=0;i<3;i++) RB(0.62,0.85,0.05,toon({color:['#e86a92','#f2c230','#40b2b8'][i]}),-3.3+i*0.8,1.38,4.6,rainStage,{cast:false});
+  for (let i=0;i<16;i++){ const s=i%2?1:-1, x=s*(9+r()*9), z=5-r()*22;
+    RB(0.14,1.6,0.14,RM.wood,x,0.8,z);
+    for (let j=0;j<5;j++){ const lf=add(new THREE.ConeGeometry(0.32,1.7,6), RM.hillFar, x+Math.cos(j*1.26)*0.55, 1.95, z+Math.sin(j*1.26)*0.55, rainStage,{cast:false});
+      lf.rotation.set(Math.sin(j*1.26)*0.9,0,Math.cos(j*1.26)*0.9); } }
+  // lonceng batu teaser di kanan jalan
+  const bell=add(new THREE.DodecahedronGeometry(0.85,0), toon({color:'#6e6258'}), 3.4,0.62,-5.5,rainStage);
+  bell.scale.y=0.85;
+}
+{ // kamar galau: dinding, jendela hujan, kasur, meja HP menyala, jam, foto
+  const GB=(w,h,d,mat,x,y,z,opts={})=>RB(w,h,d,mat,x,y,z,galauStage,opts);
+  GB(18,0.12,14,RM.gfloor,0,-0.06,1.5,{cast:false});
+  GB(18,11,0.4,RM.gwall,0,5.5,-3.2,{cast:false});
+  // jendela besar kiri: kaca biru malam + tetes hujan garis
+  GB(3.4,4.6,0.16,new THREE.MeshBasicMaterial({color:'#24365e',fog:true}),-3.6,4.4,-2.95,{cast:false});
+  for (let i=0;i<4;i++) GB(0.09,4.6,0.08,RM.dark,-4.9+i*0.87,4.4,-2.85,{cast:false});
+  GB(3.4,0.09,0.08,RM.dark,-3.6,4.4,-2.85,{cast:false});
+  const moon=noNd(add(new THREE.CircleGeometry(0.34,20), RM.warm, -4.5,6.1,-2.82,galauStage,{cast:false}));
+  // kasur + selimut + bantal kanan
+  GB(4.6,0.55,2.2,RM.bed,3.6,0.45,-1.2); GB(4.7,0.22,2.3,RM.blanket,3.55,0.82,-1.2);
+  GB(1.1,0.3,1.5,toon({color:'#e8dcc0'}),5.2,0.95,-1.2);
+  GB(4.8,1.5,0.18,RM.wood,3.6,0.95,-2.4);
+  // meja kecil tengah + HP menyala (chat kosong) + lampu hangat redup
+  GB(2.6,0.14,1.2,RM.wood,0.1,0.82,1.15);
+  for (const [lx,lz] of [[-1.05,0.7],[1.25,0.7],[-1.05,1.6],[1.25,1.6]]) GB(0.13,0.82,0.13,RM.wood,lx,0.41,lz);
+  const ph=GB(0.52,0.95,0.07,RM.dark,0.75,1.35,1.05); ph.rotation.x=-0.35;
+  const scr=GB(0.44,0.84,0.08,RM.phone,0.75,1.36,1.07,{cast:false}); scr.rotation.x=-0.35;
+  GB(0.3,0.12,0.09,toon({color:'#ffffff'}),0.68,1.55,1.1,{cast:false}).rotation.x=-0.35;
+  add(new THREE.CylinderGeometry(0.3,0.38,0.1,14), RM.bamboo, -0.75,0.94,1.15,galauStage);
+  add(new THREE.ConeGeometry(0.44,0.42,16,1,true), toon({color:'#e8a86a'}), -0.75,1.55,1.15,galauStage,{cast:false});
+  add(new THREE.SphereGeometry(0.14,12,10), RM.warm, -0.75,1.42,1.15,galauStage,{cast:false});
+  // jam dinding + foto berdua miring + karpet
+  const face=add(new THREE.CylinderGeometry(0.62,0.62,0.12,24), toon({color:'#e8dcc0'}), 3.9,5.6,-2.9,galauStage,{cast:false});
+  face.rotation.x=Math.PI/2;
+  GB(0.07,0.42,0.05,RM.dark,3.9,5.82,-2.8,{cast:false});
+  GB(0.05,0.52,0.05,toon({color:'#c23a2a'}),4.08,5.48,-2.8,{cast:false}).rotation.z=0.9;
+  const fr=GB(1.5,1.1,0.09,RM.wood,0.6,5.2,-2.92); fr.rotation.z=-0.07;
+  GB(1.28,0.9,0.1,toon({color:'#8aa4b4'}),0.6,5.2,-2.9,{cast:false}).rotation.z=-0.07;
+  add(new THREE.SphereGeometry(0.2,12,10), toon({color:'#c98a5a'}), 0.35,5.32,-2.82,galauStage,{cast:false});
+  add(new THREE.SphereGeometry(0.2,12,10), toon({color:'#e8b088'}), 0.85,5.32,-2.82,galauStage,{cast:false});
+  GB(7.5,0.04,3.0,toon({color:'#34425e'}),0.4,0.02,2.6,{cast:false});
+  // kursi kosong seberang meja (yang ditunggu tidak datang)
+  GB(0.95,0.12,0.95,RM.wood,-2.3,0.72,1.9); GB(0.95,1.15,0.12,RM.wood,-2.3,1.35,2.32);
+  for (const [lx,lz] of [[-2.7,1.55],[-1.9,1.55],[-2.7,2.25],[-1.9,2.25]]) GB(0.11,0.72,0.11,RM.wood,lx,0.36,lz);
+}
+const galauLight = new THREE.PointLight('#ffb98a', 0, 15, 2);
+galauLight.position.set(GX - 0.75, 1.9, 1.6); scene.add(galauLight);
+
 // ---------- helmet prop (3D) ----------
 const helmet = new THREE.Group(); scene.add(helmet); helmet.visible = false;
 {
@@ -1231,9 +1330,12 @@ function worldState(S, f) {
   marrakech.visible = !!S.marrakech;
   playa.visible = !!S.playa;
   museum.visible = !!S.museum;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum;
+  rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
+  galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
+  galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -1292,7 +1394,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.rainGalau;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);

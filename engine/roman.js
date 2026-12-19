@@ -397,6 +397,9 @@ export const CHARL = {
   desertPartner:{ skin:'#c98a5a', skinSh:'#a96f42', hair:'#3a2e26', beard:'#8a8078', style:'bucket', shirt:'#7a8a5e', pants:'#5a4a38', pack:'#8a4a32', vest:'#c9b890', faceW:0.94, blush:'#d48a62', boots:'#4a3626' },
   // Museum archive spot-the-difference (19 Des 2026): penjaga malam BARU.
   // Topi peaked navy + badge emas, janggut abu rapi, kacamata, seragam navy.
+  // Mawsynram galau sample (19 Des 2026): cast Khasi BARU.
+  khasiLead:    { skin:'#c98a5a', skinSh:'#a96f42', hair:'#1c120c', style:'girl', shirt:'#146b6e', pants:'#7a3040', pattern:'dots', patternCol:'#f2c230', patternCol2:'#e86a92', faceW:0.94, blush:'#d48a62', boots:'#2e3a2e' },
+  khasiElder:   { skin:'#b97a4e', skinSh:'#9c6238', hair:'#8a8078', beard:'#a89e92', style:'cap', cap:'#5a4632', shirt:'#6e563e', pants:'#3e4a3a', faceW:0.92, blush:'#c47a52', boots:'#2e2a22' },
   museumGuard:  { skin:'#d9a878', skinSh:'#bc8858', hair:'#8a8078', beard:'#a89e92', style:'guard', shirt:'#26356e', pants:'#1c2438', glasses:true, faceW:0.9, blush:'#d48a62', boots:'#241c16' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
