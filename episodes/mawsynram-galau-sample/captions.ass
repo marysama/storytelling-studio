@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,36,&H0000FFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3,0,2,40,40,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:00.93,Default,,0,0,0,,Every year.
+Dialogue: 0,0:00:00.93,0:00:01.65,Default,,0,0,0,,Mawsynram,
+Dialogue: 0,0:00:01.65,0:00:02.07,Default,,0,0,0,,India.
+Dialogue: 0,0:00:02.07,0:00:04.07,Default,,0,0,0,,The sky almost never closes.
+Dialogue: 0,0:00:05.48,0:00:08.62,Default,,0,0,0,,This village gets nearly twelve metres of rain a year.
+Dialogue: 0,0:00:08.62,0:00:09.67,Default,,0,0,0,,The most on Earth.
+Dialogue: 0,0:00:10.82,0:00:11.96,Default,,0,0,0,,Clothes never dry.
+Dialogue: 0,0:00:11.96,0:00:13.60,Default,,0,0,0,,Roofs never stop drumming.
+Dialogue: 0,0:00:13.60,0:00:14.87,Default,,0,0,0,,The sun is a rumour.
+Dialogue: 0,0:00:16.15,0:00:17.02,Default,,0,0,0,,And still,
+Dialogue: 0,0:00:17.02,0:00:18.24,Default,,0,0,0,,every morning,
+Dialogue: 0,0:00:18.24,0:00:19.37,Default,,0,0,0,,they look up.
+Dialogue: 0,0:00:19.37,0:00:20.07,Default,,0,0,0,,waiting.
+Dialogue: 0,0:00:21.48,0:00:22.49,Default,,0,0,0,,Just like you.
+Dialogue: 0,0:00:22.49,0:00:25.67,Default,,0,0,0,,Waiting for someone who may never come back.
+Dialogue: 0,0:00:26.82,0:00:29.26,Default,,0,0,0,,You stayed in the same place.
+Dialogue: 0,0:00:29.26,0:00:30.10,Default,,0,0,0,,Same hope.
+Dialogue: 0,0:00:30.10,0:00:31.44,Default,,0,0,0,,Same empty chat.
+Dialogue: 0,0:00:32.15,0:00:33.37,Default,,0,0,0,,You told yourself,
+Dialogue: 0,0:00:33.37,0:00:35.33,Default,,0,0,0,,maybe they still think of me.
+Dialogue: 0,0:00:35.33,0:00:36.34,Default,,0,0,0,,Maybe tomorrow.
+Dialogue: 0,0:00:37.48,0:00:39.11,Default,,0,0,0,,But tomorrow kept raining.
+Dialogue: 0,0:00:39.11,0:00:40.61,Default,,0,0,0,,And they never answered.
+Dialogue: 0,0:00:42.82,0:00:44.88,Default,,0,0,0,,You were not waiting for love.
+Dialogue: 0,0:00:44.88,0:00:47.69,Default,,0,0,0,,You were waiting for permission to leave.
+Dialogue: 0,0:00:48.15,0:00:49.15,Default,,0,0,0,,In Mawsynram,
+Dialogue: 0,0:00:49.15,0:00:50.84,Default,,0,0,0,,the rain has a reason.
+Dialogue: 0,0:00:50.84,0:00:53.69,Default,,0,0,0,,Monsoon winds carry ocean air inland.
+Dialogue: 0,0:00:53.91,0:00:56.84,Default,,0,0,0,,The Khasi Hills force it upward.
+Dialogue: 0,0:00:56.84,0:00:57.66,Default,,0,0,0,,It cools,
+Dialogue: 0,0:00:57.66,0:00:58.57,Default,,0,0,0,,condenses,
+Dialogue: 0,0:00:58.57,0:00:59.49,Default,,0,0,0,,and falls.
+Dialogue: 0,0:00:59.49,0:01:00.95,Default,,0,0,0,,Again and again.
+Dialogue: 0,0:01:01.17,0:01:03.16,Default,,0,0,0,,The village cannot move the hills.
+Dialogue: 0,0:01:03.16,0:01:04.15,Default,,0,0,0,,But you can move.
+Dialogue: 0,0:01:04.37,0:01:07.33,Default,,0,0,0,,So stop waiting for a dry season in someone else's heart.
+Dialogue: 0,0:01:09.48,0:01:12.58,Default,,0,0,0,,Tomorrow: rocks that ring like bells.

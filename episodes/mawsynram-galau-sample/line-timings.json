@@ -1,0 +1,156 @@
+[
+ {
+  "slug": "l01",
+  "ref": "V7_-_Neutral",
+  "style": "calm narrator, steady pace",
+  "text": "Every year. Mawsynram, India. The sky almost never closes.",
+  "dur_s": 4.64,
+  "start_s": 0.15,
+  "end_s": 4.07,
+  "start_frame": 4,
+  "end_frame": 122
+ },
+ {
+  "slug": "l02",
+  "ref": "V5_-_Surprised",
+  "style": "amazed narrator, clear numbers",
+  "text": "This village gets nearly twelve metres of rain a year. The most on Earth.",
+  "dur_s": 4.96,
+  "start_s": 5.48,
+  "end_s": 9.67,
+  "start_frame": 164,
+  "end_frame": 290
+ },
+ {
+  "slug": "l03",
+  "ref": "V7_-_Neutral",
+  "style": "calm narrator, slightly weary",
+  "text": "Clothes never dry. Roofs never stop drumming. The sun is a rumour.",
+  "dur_s": 4.8,
+  "start_s": 10.82,
+  "end_s": 14.87,
+  "start_frame": 324,
+  "end_frame": 446
+ },
+ {
+  "slug": "l04",
+  "ref": "V2_-_Sad",
+  "style": "sad, slow, soft, heartbroken",
+  "text": "And still, every morning, they look up... waiting.",
+  "dur_s": 4.64,
+  "start_s": 16.15,
+  "end_s": 20.07,
+  "start_frame": 484,
+  "end_frame": 602
+ },
+ {
+  "slug": "l05",
+  "ref": "V2_-_Sad",
+  "style": "deeply sad, heartbroken, slow, voice about to cry",
+  "text": "Just like you. Waiting for someone who may never come back.",
+  "dur_s": 4.96,
+  "start_s": 21.48,
+  "end_s": 25.67,
+  "start_frame": 644,
+  "end_frame": 770
+ },
+ {
+  "slug": "l06",
+  "ref": "V2_-_Sad",
+  "style": "deeply sad, slow, soft",
+  "text": "You stayed in the same place. Same hope. Same empty chat.",
+  "dur_s": 5.44,
+  "start_s": 26.82,
+  "end_s": 31.44,
+  "start_frame": 804,
+  "end_frame": 943
+ },
+ {
+  "slug": "l07",
+  "ref": "V2_-_Sad",
+  "style": "sad, fragile hope, slow",
+  "text": "You told yourself, maybe they still think of me. Maybe tomorrow.",
+  "dur_s": 4.96,
+  "start_s": 32.15,
+  "end_s": 36.34,
+  "start_frame": 964,
+  "end_frame": 1090
+ },
+ {
+  "slug": "l08",
+  "ref": "V2_-_Sad",
+  "style": "deeply sad, resigned, slow",
+  "text": "But tomorrow kept raining. And they never answered.",
+  "dur_s": 3.68,
+  "start_s": 37.48,
+  "end_s": 40.61,
+  "start_frame": 1124,
+  "end_frame": 1218
+ },
+ {
+  "slug": "l09",
+  "ref": "V2_-_Sad",
+  "style": "sad but gentle, quiet realization",
+  "text": "You were not waiting for love. You were waiting for permission to leave.",
+  "dur_s": 5.76,
+  "start_s": 42.82,
+  "end_s": 47.69,
+  "start_frame": 1284,
+  "end_frame": 1431
+ },
+ {
+  "slug": "l10",
+  "ref": "V7_-_Neutral",
+  "style": "calm clear narrator",
+  "text": "In Mawsynram, the rain has a reason. Monsoon winds carry ocean air inland.",
+  "dur_s": 6.56,
+  "start_s": 48.15,
+  "end_s": 53.69,
+  "start_frame": 1444,
+  "end_frame": 1611
+ },
+ {
+  "slug": "l11",
+  "ref": "V7_-_Neutral",
+  "style": "calm clear narrator",
+  "text": "The Khasi Hills force it upward. It cools, condenses, and falls. Again and again.",
+  "dur_s": 8.32,
+  "start_s": 53.91,
+  "end_s": 60.95,
+  "start_frame": 1617,
+  "end_frame": 1828
+ },
+ {
+  "slug": "l12",
+  "ref": "V7_-_Neutral",
+  "style": "warm, gentle, hopeful narrator",
+  "text": "The village cannot move the hills. But you can move.",
+  "dur_s": 3.52,
+  "start_s": 61.17,
+  "end_s": 64.15,
+  "start_frame": 1835,
+  "end_frame": 1924
+ },
+ {
+  "slug": "l13",
+  "ref": "V2_-_Sad",
+  "style": "sad turning hopeful, soft",
+  "text": "So stop waiting for a dry season in someone else's heart.",
+  "dur_s": 3.52,
+  "start_s": 64.37,
+  "end_s": 67.33,
+  "start_frame": 1931,
+  "end_frame": 2020
+ },
+ {
+  "slug": "l14",
+  "ref": "V7_-_Neutral",
+  "style": "bright, playful narrator",
+  "text": "Tomorrow: rocks that ring like bells.",
+  "dur_s": 3.68,
+  "start_s": 69.48,
+  "end_s": 72.58,
+  "start_frame": 2084,
+  "end_frame": 2177
+ }
+]
