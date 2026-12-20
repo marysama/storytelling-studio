@@ -10,10 +10,11 @@
  {
   "id": "l02",
   "ref": "episodes/quiz-count-it/ref-narrator.flac",
-  "start_frame": 96,
-  "text": "Midnight. Atacama Desert. Falling stars only.",
+  "start_frame": 84,
+  "text": "Midnight. A desert in Chile. Falling stars only.",
   "who": "narrator",
-  "instruct": "请用低沉、神秘的语气说一句话，像午夜沙漠天文台，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+  "instruct": "请用低沉、神秘的语气说一句话，像午夜沙漠天文台，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。",
+  "tempo": 1.45
  },
  {
   "id": "l03",
@@ -35,7 +36,7 @@
   "id": "l05",
   "ref": "episodes/quiz-count-it/ref-narrator.flac",
   "start_frame": 666,
-  "text": "Six gold. White ones don't count.",
+  "text": "Six gold ones.",
   "who": "narrator",
   "instruct": "请用惊讶、揭晓的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },
@@ -43,7 +44,7 @@
   "id": "l06",
   "ref": "episodes/quiz-count-it/ref-narrator.flac",
   "start_frame": 726,
-  "text": "Final round. Count every star.",
+  "text": "Final round. Count them all.",
   "who": "narrator",
   "instruct": "请用紧张、好奇的语气说一句话，像最后一轮挑战，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
  },

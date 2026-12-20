@@ -61,7 +61,7 @@ for ln in lines:
     wav = torch.cat(chunks, dim=1)
     path = os.path.join(WORK, "lines", ln["id"] + ".wav")
     ta.save(path, wav, SR_V)
-    _tempo = float(_cfg.get("voice_tempo", 1.0))
+    _tempo = float(ln.get("tempo", _cfg.get("voice_tempo", 1.0)))
     if _tempo != 1.0:
         # Kuis spot-the-difference: jendela narasi sempit (hook 3 dtk, A 4 dtk,
         # reveal 1,5 dtk, narator diam fase cari) — CosyVoice3 mentah terlalu
