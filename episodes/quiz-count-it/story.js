@@ -60,7 +60,7 @@ export const camAt = (f) => {
     look = [360, 4.7 + 0.4 * t, -8]; fov = 54;
   } else if (S.grp === 'science' || S.grp === 'tomorrow') {
     const t = M.smooth(Math.min(1, (f - S.a) / 70));
-    pos = [SKY.pos[0] + 0.25 * t, SKY.pos[1] - 0.3 * t, SKY.pos[2] - 0.9 * t];
+    pos = [SKY.pos[0] + 0.05 * t, SKY.pos[1] - 0.3 * t, SKY.pos[2] - 0.9 * t];
     look = [360, SKY.look[1] - 0.5 * t, -8]; fov = 53;
   } else { pos = [...SKY.pos]; look = [...SKY.look]; fov = SKY.fov; }
   return { pos, look, fov, roll: 0, flash: 0, shadowAt: [360, 1.5, -3] };
@@ -227,7 +227,7 @@ export const fxAt = (f, T) => {
   if (S.grp === 'r3intro') out.push(FX('cardr3', drawCard('FINAL', 'count every star'), [360, 6.7, 2.5], 1.55, { alpha: 0.97, order: 7 }));
   const rc = revealCountAt(f);
   if (rc) out.push(FX('count' + rc.n, drawCounter(rc.n), [360, 7.0, 2.5], 1.05, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'science') out.push(FX('cardsub', drawCard('4 AT A GLANCE', 'then one by one'), [360, 6.7, 2.5], 1.55, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'science') out.push(FX('cardsub', drawCard('4 AT A GLANCE', 'then one by one'), [360, 6.4, 2.5], 1.02, { alpha: 0.97, order: 7 }));
   if (S.grp === 'tomorrow') out.push(FX('steam', drawSteam((f % 60) / 60), [360, 6.4, 2.7], 1.05, { alpha: 0.98, order: 7 }));
   return out;
 };
