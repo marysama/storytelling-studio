@@ -32,7 +32,7 @@ export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SH
 export const LIGHTS = {
   night: { az: 300, el: 38, sky: '#33456e', ground: '#241c20', hemi: 0.62, sun: '#bcd2ff', sunI: 1.05, fog: '#101a30', fogNear: 30, fogFar: 130, skyTop: '#060d24', skyHor: '#1c2c4e', sunDisc: '#fff3d0', sunSize: 0, sat: 1.08, gain: '#e8ecff', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.26, shadowExt: 16 },
   nightWarm: { az: 285, el: 34, sky: '#4a4468', ground: '#2a201e', hemi: 0.68, sun: '#ffd0a0', sunI: 1.2, fog: '#181426', fogNear: 30, fogFar: 130, skyTop: '#0a122c', skyHor: '#33284a', sunDisc: '#fff3d0', sunSize: 0, sat: 1.12, gain: '#ffeeda', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffffff', vig: 0.24, shadowExt: 16 },
-  teaser: { az: 90, el: 30, sky: '#7a5a4e', ground: '#2e2420', hemi: 0.78, sun: '#ffb45e', sunI: 1.5, fog: '#2a1e22', fogNear: 28, fogFar: 120, skyTop: '#14203e', skyHor: '#8a5a3a', sunDisc: '#ffd9a8', sunSize: 0.002, sat: 1.12, gain: '#fff0dd', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.22, shadowExt: 16 },
+  teaser: { az: 90, el: 30, sky: '#7a5a4e', ground: '#2e2420', hemi: 0.78, sun: '#ffb45e', sunI: 1.5, fog: '#2a1e22', fogNear: 28, fogFar: 120, skyTop: '#14203e', skyHor: '#4a3a44', sunDisc: '#ffd9a8', sunSize: 0.002, sat: 1.12, gain: '#f2e4d8', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.22, shadowExt: 16 },
 };
 const GRADE_SEG = [[0, 'night'], [1125, 'nightWarm'], [1260, 'teaser']];
 const _hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -60,7 +60,7 @@ export const camAt = (f) => {
     look = [360, 4.7 + 0.4 * t, -8]; fov = 54;
   } else if (S.grp === 'science' || S.grp === 'tomorrow') {
     const t = M.smooth(Math.min(1, (f - S.a) / 70));
-    pos = [SKY.pos[0] + 0.6 * t, SKY.pos[1] - 0.35 * t, SKY.pos[2] - 1.1 * t];
+    pos = [SKY.pos[0] + 0.25 * t, SKY.pos[1] - 0.3 * t, SKY.pos[2] - 0.9 * t];
     look = [360, SKY.look[1] - 0.5 * t, -8]; fov = 53;
   } else { pos = [...SKY.pos]; look = [...SKY.look]; fov = SKY.fov; }
   return { pos, look, fov, roll: 0, flash: 0, shadowAt: [360, 1.5, -3] };
@@ -183,12 +183,12 @@ export const actorsAt = (f, T) => {
   const oo2 = { seed: 213, blink: blinkAt(f, 213), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1),
     expr: flash ? 'shock' : 'smile', L: 'hip', R: flash ? 'point' : 'belly', look: -0.45 };
   // flash: cast kecil pojok bawah, langit bersih untuk menghitung
-  const sc = flash ? 0.62 : 0.88;
+  const sc = flash ? 0.6 : 0.82;
   return [
     { key: 'alead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'astroLead', oo),
-      x: flash ? 356.9 : 357.6, y: 0, z: 3.4, s: sc, tint: '#e8ecff', ground: 0 },
+      x: flash ? 357.4 : 358.0, y: 0, z: 3.4, s: sc, tint: '#e8ecff', ground: 0 },
     { key: 'apart' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'astroPartner', oo2),
-      x: flash ? 363.1 : 362.5, y: 0, z: 3.2, s: sc * 0.94, tint: '#dde4ff', ground: 0 },
+      x: flash ? 362.6 : 362.0, y: 0, z: 3.2, s: sc * 0.94, tint: '#dde4ff', ground: 0 },
   ];
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 6, ...extra });
@@ -222,12 +222,12 @@ const drawSteam = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.grp === 'open') out.push(FX('cardopen', drawCard('COUNT', 'falling stars only'), [360, 8.9, 2.5], 0.95, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'r2intro') out.push(FX('cardr2', drawCard('ROUND 2', 'gold stars only'), [360, 8.9, 2.5], 0.95, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'r3intro') out.push(FX('cardr3', drawCard('FINAL', 'count every star'), [360, 8.9, 2.5], 0.95, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'open') out.push(FX('cardopen', drawCard('COUNT', 'falling stars only'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'r2intro') out.push(FX('cardr2', drawCard('ROUND 2', 'gold stars only'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'r3intro') out.push(FX('cardr3', drawCard('FINAL', 'count every star'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
   const rc = revealCountAt(f);
-  if (rc) out.push(FX('count' + rc.n, drawCounter(rc.n), [360, 9.3, 2.5], 0.72, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'science') out.push(FX('cardsub', drawCard('4 AT A GLANCE', 'then one by one'), [360, 8.9, 2.5], 0.95, { alpha: 0.97, order: 7 }));
+  if (rc) out.push(FX('count' + rc.n, drawCounter(rc.n), [360, 7.0, 2.5], 0.65, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'science') out.push(FX('cardsub', drawCard('4 AT A GLANCE', 'then one by one'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
   if (S.grp === 'tomorrow') out.push(FX('steam', drawSteam((f % 60) / 60), [360, 6.4, 2.7], 1.05, { alpha: 0.98, order: 7 }));
   return out;
 };

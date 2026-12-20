@@ -1205,7 +1205,7 @@ const countit = new THREE.Group(); countit.position.set(AX, 0, 0); world.add(cou
 const AM = {
   ground: toon({ color: '#4a3830' }), groundLite: toon({ color: '#5c463a' }),
   rock: toon({ color: '#5a4a42' }), rockDark: toon({ color: '#42342e' }),
-  andes: toon({ color: '#2c3450' }), andesFar: toon({ color: '#232c46' }),
+  andes: toon({ color: '#38425e' }), andesFar: toon({ color: '#2c3550' }),
   snow: toon({ color: '#c8d4e8' }), dome: toon({ color: '#d8dce2' }),
   domeShade: toon({ color: '#aeb6c2' }), dark: toon({ color: '#1c1a22' }),
   tube: toon({ color: '#26356e' }), brass: toon({ color: '#c8922e' }),
@@ -1215,7 +1215,7 @@ const AM = {
   redLamp: new THREE.MeshBasicMaterial({ color: '#ff4a3a', fog: true }),
   moon: new THREE.MeshBasicMaterial({ color: '#f4ecd8', fog: false }),
   moonCut: new THREE.MeshBasicMaterial({ color: '#0a1428', fog: false }),
-  milky: new THREE.MeshBasicMaterial({ color: '#aebfe0', transparent: true, opacity: 0.13, fog: false }),
+  milky: new THREE.MeshBasicMaterial({ color: '#aebfe0', transparent: true, opacity: 0.05, fog: false }),
 };
 const AB = (w,h,d,mat,x,y,z,parent=countit,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
 const meteorPool = [];
@@ -1229,9 +1229,9 @@ const meteorPool = [];
   }
   // Andes jauh: kerucut lebar berlapis + tutup salju, membentang penuh
   for (let i = 0; i < 9; i++) {
-    const x = -34 + i * 8.5 + (r() - 0.5) * 3, h = 6.5 + r() * 4.5, rad = 7 + r() * 4;
-    add(new THREE.ConeGeometry(rad, h, 7), i % 2 ? AM.andes : AM.andesFar, x, h / 2 - 0.4, -24 - r() * 6, countit, { cast: false });
-    add(new THREE.ConeGeometry(rad * 0.34, h * 0.34, 7), AM.snow, x, h - h * 0.17 - 0.4, -24 - r() * 6, countit, { cast: false });
+    const x = -34 + i * 8.5 + (r() - 0.5) * 3, h = 6.5 + r() * 4.5, rad = 7 + r() * 4, zz = -24 - r() * 6;
+    add(new THREE.ConeGeometry(rad, h, 7), i % 2 ? AM.andes : AM.andesFar, x, h / 2 - 0.4, zz, countit, { cast: false });
+    add(new THREE.ConeGeometry(rad * 0.34, h * 0.34, 7), AM.snow, x, h - h * 0.17 - 0.4, zz, countit, { cast: false });
   }
   // bintang: Points tersebar di kubah langit + pita Bima Sakti diagonal
   const starPos = [];
@@ -1241,8 +1241,8 @@ const meteorPool = [];
   const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#e8eefc', size: 2.6, sizeAttenuation: false, fog: false }));
   countit.add(stars);
   for (let i = 0; i < 46; i++) {
-    const t = i / 45, x = -20 + t * 38, y = 21 - t * 11 + (r() - 0.5) * 2.6;
-    const m = noNd(add(new THREE.CircleGeometry(1.4 + r() * 2.2, 14), AM.milky, x, y, -27, countit, { cast: false }));
+    const t = i / 45, x = -20 + t * 38, y = 23 - t * 12 + (r() - 0.5) * 2.2;
+    const m = noNd(add(new THREE.CircleGeometry(0.9 + r() * 1.5, 14), AM.milky, x, y, -27, countit, { cast: false }));
   }
   // bulan sabit kanan atas
   noNd(add(new THREE.CircleGeometry(1.15, 24), AM.moon, 13.5, 16.5, -26, countit, { cast: false }));
@@ -1292,6 +1292,15 @@ const meteorPool = [];
     }
   };
   cactus(-8.6, -3.5, 2.3); cactus(9.2, -4.5, 2.7); cactus(-11.5, -8, 3.1); cactus(12, -9, 2.4); cactus(7.8, 1.5, 1.7);
+  AB(1.1, 0.7, 0.8, AM.roof, 2.6, 0.35, -1.6);
+  AB(0.9, 0.55, 0.7, AM.wall, 2.55, 0.98, -1.6);
+  AB(0.34, 0.5, 0.34, AM.dark, -2.2, 0.25, 0.6, countit, { cast: false });
+  AB(0.24, 0.3, 0.24, AM.redLamp, -2.2, 0.32, 0.6, countit, { cast: false });
+  for (let i = 0; i < 9; i++) {
+    const st = noNd(add(new THREE.CircleGeometry(0.42 + r() * 0.3, 12), AM.groundLite,
+      -1.6 + i * 0.42 + (r() - 0.5) * 0.5, 0.012, 3.4 - i * 0.85, countit, { cast: false }));
+    st.rotation.x = -Math.PI / 2; st.scale.y = 0.62;
+  }
   // pool meteor: kepala terang + ekor memudar; plane = titik merah berkedip
   for (let i = 0; i < 24; i++) {
     const grp = new THREE.Group(); grp.visible = false; countit.add(grp);
