@@ -1215,7 +1215,7 @@ const AM = {
   redLamp: new THREE.MeshBasicMaterial({ color: '#ff4a3a', fog: true }),
   moon: new THREE.MeshBasicMaterial({ color: '#f4ecd8', fog: false }),
   moonCut: new THREE.MeshBasicMaterial({ color: '#0a1428', fog: false }),
-  milky: new THREE.MeshBasicMaterial({ color: '#aebfe0', transparent: true, opacity: 0.05, fog: false }),
+  milky: new THREE.MeshBasicMaterial({ color: '#aebfe0', transparent: true, opacity: 0.03, fog: false }),
 };
 const AB = (w,h,d,mat,x,y,z,parent=countit,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
 const meteorPool = [];
@@ -1238,11 +1238,11 @@ const meteorPool = [];
   for (let i = 0; i < 420; i++) starPos.push((r() - 0.5) * 64, 4.5 + r() * 24, -26 - r() * 8);
   const sg = new THREE.BufferGeometry();
   sg.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
-  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#e8eefc', size: 2.6, sizeAttenuation: false, fog: false }));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#e8eefc', size: 3.2, sizeAttenuation: false, fog: false }));
   countit.add(stars);
   for (let i = 0; i < 46; i++) {
     const t = i / 45, x = -20 + t * 38, y = 23 - t * 12 + (r() - 0.5) * 2.2;
-    const m = noNd(add(new THREE.CircleGeometry(0.9 + r() * 1.5, 14), AM.milky, x, y, -27, countit, { cast: false }));
+    const m = noNd(add(new THREE.CircleGeometry(0.9 + r() * 1.5, 14), AM.milky, x, y, -27, countit, { cast: false })); m.scale.y = 0.45;
   }
   // bulan sabit kanan atas
   noNd(add(new THREE.CircleGeometry(1.15, 24), AM.moon, 13.5, 16.5, -26, countit, { cast: false }));

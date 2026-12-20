@@ -186,9 +186,9 @@ export const actorsAt = (f, T) => {
   const sc = flash ? 0.6 : 0.82;
   return [
     { key: 'alead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'astroLead', oo),
-      x: flash ? 357.4 : 358.0, y: 0, z: 3.4, s: sc, tint: '#e8ecff', ground: 0 },
+      x: flash ? 358.2 : 358.0, y: 0, z: 3.4, s: sc, tint: '#e8ecff', ground: 0 },
     { key: 'apart' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'astroPartner', oo2),
-      x: flash ? 362.6 : 362.0, y: 0, z: 3.2, s: sc * 0.94, tint: '#dde4ff', ground: 0 },
+      x: flash ? 361.8 : 362.0, y: 0, z: 3.2, s: sc * 0.94, tint: '#dde4ff', ground: 0 },
   ];
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 6, ...extra });
@@ -222,12 +222,12 @@ const drawSteam = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.grp === 'open') out.push(FX('cardopen', drawCard('COUNT', 'falling stars only'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'r2intro') out.push(FX('cardr2', drawCard('ROUND 2', 'gold stars only'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'r3intro') out.push(FX('cardr3', drawCard('FINAL', 'count every star'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'open') out.push(FX('cardopen', drawCard('COUNT', 'falling stars only'), [360, 6.7, 2.5], 1.55, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'r2intro') out.push(FX('cardr2', drawCard('ROUND 2', 'gold stars only'), [360, 6.7, 2.5], 1.55, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'r3intro') out.push(FX('cardr3', drawCard('FINAL', 'count every star'), [360, 6.7, 2.5], 1.55, { alpha: 0.97, order: 7 }));
   const rc = revealCountAt(f);
-  if (rc) out.push(FX('count' + rc.n, drawCounter(rc.n), [360, 7.0, 2.5], 0.65, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'science') out.push(FX('cardsub', drawCard('4 AT A GLANCE', 'then one by one'), [360, 6.7, 2.5], 0.95, { alpha: 0.97, order: 7 }));
+  if (rc) out.push(FX('count' + rc.n, drawCounter(rc.n), [360, 7.0, 2.5], 1.05, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'science') out.push(FX('cardsub', drawCard('4 AT A GLANCE', 'then one by one'), [360, 6.7, 2.5], 1.55, { alpha: 0.97, order: 7 }));
   if (S.grp === 'tomorrow') out.push(FX('steam', drawSteam((f % 60) / 60), [360, 6.4, 2.7], 1.05, { alpha: 0.98, order: 7 }));
   return out;
 };
