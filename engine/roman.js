@@ -403,6 +403,10 @@ export const CHARL = {
   // Ringing Rocks Pennsylvania (20 Des 2026): ranger + remaja BARU.
   rangerLead:   { skin:'#eec39a', skinSh:'#d69a6e', hair:'#8a3a22', style:'ranger', shirt:'#2e6b4e', pants:'#5a4632', vest:'#7a5230', faceW:0.92, blush:'#e89a72', boots:'#4a3424' },
   visitorTeen:  { skin:'#a8683e', skinSh:'#8a5230', hair:'#1c120c', style:'crop', shirt:'#6e3a8e', pants:'#2e3a4a', glasses:true, faceW:0.94, blush:'#c47a52', boots:'#2a211c' },
+  // Count-it Atacama (21 Des 2026): astronom Chili BARU. Beanie teal +
+  // rambut keriting hitam + parka mustard + syal merah; partner topi oranye.
+  astroLead:    { skin:'#b97a4e', skinSh:'#9c6238', hair:'#171008', style:'astro', shirt:'#d9a02e', pants:'#2e3a4a', faceW:0.94, blush:'#c47a52', boots:'#3a2a1e' },
+  astroPartner: { skin:'#8a5a36', skinSh:'#71482a', hair:'#2a1c12', beard:'#4a3a2c', style:'cap', cap:'#e86a1e', shirt:'#7a3040', pants:'#33302e', glasses:true, faceW:0.92, blush:'#a86844', boots:'#2a211c' },
   museumGuard:  { skin:'#d9a878', skinSh:'#bc8858', hair:'#8a8078', beard:'#a89e92', style:'guard', shirt:'#26356e', pants:'#1c2438', glasses:true, faceW:0.9, blush:'#d48a62', boots:'#241c16' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
@@ -457,6 +461,13 @@ export const charL=(p,key,opts={})=>{
     poly([[cx+bw*0.82,shoY],[cx+bw*0.18,shoY],[cx+bw*0.3,hipY],[cx+bw,hipY]],_shade(O.vest,0.92),_shade(O.vest,0.7),4);
     rr(cx-bw*0.72,hipY-hgt*0.09,bw*0.4,hgt*0.06,8,_shade(O.vest,0.85),INK,3);
     rr(cx+bw*0.32,hipY-hgt*0.09,bw*0.4,hgt*0.06,8,_shade(O.vest,0.85),INK,3); }
+  if(O.style==='astro'){ // parka astronom: syal merah + resleting + saku
+    rr(cx-bw*0.62,shoY-hgt*0.015,bw*1.24,hgt*0.075,18,'#b83a2e',INK,4);
+    rr(cx-bw*0.1,shoY+hgt*0.05,bw*0.2,hgt*0.16,8,'#9c2e24',INK,3);
+    g.strokeStyle=_shade(O.shirt,0.55); g.lineWidth=6; g.beginPath();
+    g.moveTo(cx,shoY+hgt*0.06); g.lineTo(cx,hipY); g.stroke();
+    rr(cx-bw*0.72,hipY-hgt*0.1,bw*0.42,hgt*0.065,8,_shade(O.shirt,0.85),INK,3);
+    rr(cx+bw*0.3,hipY-hgt*0.1,bw*0.42,hgt*0.065,8,_shade(O.shirt,0.85),INK,3); }
   if(O.style==='guard'){ // seragam penjaga: kancing emas, badge dada, sabuk + gesper
     for(let i=0;i<3;i++) ell(cx,shoY+hgt*0.07+i*hgt*0.085,9,9,'#ffd76a',INK,2.5);
     ell(cx-bw*0.48,shoY+hgt*0.09,17,17,'#ffd76a',INK,3.5);
@@ -591,6 +602,14 @@ export const charL=(p,key,opts={})=>{
     poly([[cx-r*0.78,headCy-r*0.62],[cx-r*0.6,headCy-r*1.2],[cx+r*0.6,headCy-r*1.2],[cx+r*0.78,headCy-r*0.62]],'#9a6c3e',INK,5);
     rr(cx-r*0.72,headCy-r*0.82,r*1.44,r*0.2,8,'#4e3420');
     ell(cx,headCy-r*0.95,r*0.13,r*0.13,'#ffd76a',INK,3); }
+  if(O.style==='astro'){ // rambut keriting keluar dari beanie teal + pompom
+    for(const sgn of [-1,1]) for(let i=0;i<4;i++)
+      ell(cx+sgn*r*0.88,headCy-r*0.28+i*r*0.3,r*0.24,r*0.22,hair,INK,3.5);
+    g.beginPath();g.ellipse(cx,headCy-r*0.55,r*0.96,r*0.62,0,Math.PI*1.02,Math.PI*1.98);
+    g.closePath(); g.fillStyle='#146b6e'; g.fill(); g.strokeStyle=INK; g.lineWidth=5; g.stroke();
+    rr(cx-r*0.96,headCy-r*0.66,r*1.92,r*0.24,10,'#0e5457',INK,4);
+    ell(cx,headCy-r*1.22,r*0.2,r*0.2,'#f2c230',INK,3.5);
+    ell(cx,headCy-r*0.54,r*0.13,r*0.13,'#ffd76a',INK,3); }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){

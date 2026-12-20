@@ -1194,6 +1194,117 @@ let ringHero = null;
 const ringingLight = new THREE.PointLight('#ffd76a', 0, 14, 2);
 ringingLight.position.set(KX, 2.4, 2.4); scene.add(ringingLight);
 
+
+// ---------- Count-it stage (x=360): observatorium Atacama, kuis hitung ----------
+// Langit malam gurun Chili: kubah observatorium + teleskop, Andes jauh,
+// bintang + Bima Sakti, bulan sabit, lampu merah astronom. Meteor/plane
+// digerakkan story.js lewat worldAt().countit {events:[{x,y,ang,len,col,
+// alpha,plane}]} — pool 24 streak (kepala + ekor), posisi relatif stage.
+const AX = 360;
+const countit = new THREE.Group(); countit.position.set(AX, 0, 0); world.add(countit);
+const AM = {
+  ground: toon({ color: '#4a3830' }), groundLite: toon({ color: '#5c463a' }),
+  rock: toon({ color: '#5a4a42' }), rockDark: toon({ color: '#42342e' }),
+  andes: toon({ color: '#2c3450' }), andesFar: toon({ color: '#232c46' }),
+  snow: toon({ color: '#c8d4e8' }), dome: toon({ color: '#d8dce2' }),
+  domeShade: toon({ color: '#aeb6c2' }), dark: toon({ color: '#1c1a22' }),
+  tube: toon({ color: '#26356e' }), brass: toon({ color: '#c8922e' }),
+  cactus: toon({ color: '#2e5a44' }), wall: toon({ color: '#8a6a52' }),
+  roof: toon({ color: '#5a3a2e' }),
+  warmWin: new THREE.MeshBasicMaterial({ color: '#ffb45e', fog: true }),
+  redLamp: new THREE.MeshBasicMaterial({ color: '#ff4a3a', fog: true }),
+  moon: new THREE.MeshBasicMaterial({ color: '#f4ecd8', fog: false }),
+  moonCut: new THREE.MeshBasicMaterial({ color: '#0a1428', fog: false }),
+  milky: new THREE.MeshBasicMaterial({ color: '#aebfe0', transparent: true, opacity: 0.13, fog: false }),
+};
+const AB = (w,h,d,mat,x,y,z,parent=countit,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const meteorPool = [];
+{ const g = add(new THREE.CircleGeometry(70, 40), AM.ground, 0, -0.03, -8, countit, { cast: false });
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
+  const r = P.rng(211);
+  for (let i = 0; i < 34; i++) { // bercak tanah gurun tersebar
+    const x = (r() - 0.5) * 44, z = 8 - r() * 32, sc = 1.0 + r() * 2.6;
+    const q = noNd(add(new THREE.CircleGeometry(sc, 16), AM.groundLite, x, 0.005, z, countit, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.55 + r() * 0.4;
+  }
+  // Andes jauh: kerucut lebar berlapis + tutup salju, membentang penuh
+  for (let i = 0; i < 9; i++) {
+    const x = -34 + i * 8.5 + (r() - 0.5) * 3, h = 6.5 + r() * 4.5, rad = 7 + r() * 4;
+    add(new THREE.ConeGeometry(rad, h, 7), i % 2 ? AM.andes : AM.andesFar, x, h / 2 - 0.4, -24 - r() * 6, countit, { cast: false });
+    add(new THREE.ConeGeometry(rad * 0.34, h * 0.34, 7), AM.snow, x, h - h * 0.17 - 0.4, -24 - r() * 6, countit, { cast: false });
+  }
+  // bintang: Points tersebar di kubah langit + pita Bima Sakti diagonal
+  const starPos = [];
+  for (let i = 0; i < 420; i++) starPos.push((r() - 0.5) * 64, 4.5 + r() * 24, -26 - r() * 8);
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#e8eefc', size: 2.6, sizeAttenuation: false, fog: false }));
+  countit.add(stars);
+  for (let i = 0; i < 46; i++) {
+    const t = i / 45, x = -20 + t * 38, y = 21 - t * 11 + (r() - 0.5) * 2.6;
+    const m = noNd(add(new THREE.CircleGeometry(1.4 + r() * 2.2, 14), AM.milky, x, y, -27, countit, { cast: false }));
+  }
+  // bulan sabit kanan atas
+  noNd(add(new THREE.CircleGeometry(1.15, 24), AM.moon, 13.5, 16.5, -26, countit, { cast: false }));
+  noNd(add(new THREE.CircleGeometry(1.0, 24), AM.moonCut, 14.05, 16.85, -25.9, countit, { cast: false }));
+  // kubah observatorium kiri: silinder + kubah setengah bola + celah gelap
+  const domeBase = add(new THREE.CylinderGeometry(2.3, 2.45, 2.6, 20), AM.domeShade, -4.7, 1.3, -5.5, countit);
+  add(new THREE.SphereGeometry(2.35, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), AM.dome, -4.7, 2.6, -5.5, countit);
+  const slit = AB(0.85, 2.5, 0.3, AM.dark, -3.55, 3.6, -4.6, countit, { cast: false });
+  slit.rotation.z = -0.62;
+  AB(0.8, 1.3, 0.14, AM.dark, -4.7, 0.65, -3.02, countit, { cast: false }); // pintu
+  AB(0.55, 0.55, 0.12, AM.redLamp, -3.35, 1.7, -3.35, countit, { cast: false }); // lampu merah astronom
+  // teleskop tripod tengah-kiri mengarah ke langit
+  const tele = new THREE.Group(); tele.position.set(-0.9, 0, -2.6); countit.add(tele);
+  for (const a of [0, 2.1, 4.2]) {
+    const leg = add(new THREE.CylinderGeometry(0.05, 0.05, 1.7, 8), AM.dark,
+      Math.sin(a) * 0.42, 0.8, Math.cos(a) * 0.42, tele);
+    leg.rotation.z = Math.sin(a) * 0.45; leg.rotation.x = -Math.cos(a) * 0.45;
+  }
+  const tube = add(new THREE.CylinderGeometry(0.34, 0.4, 2.5, 16), AM.tube, 0.35, 2.15, 0, tele);
+  tube.rotation.z = -0.85;
+  const tubeRim = add(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 16), AM.brass, 1.28, 2.95, 0, tele);
+  tubeRim.rotation.z = -0.85;
+  const eye = add(new THREE.CylinderGeometry(0.09, 0.12, 0.5, 10), AM.dark, -0.72, 1.28, 0, tele);
+  eye.rotation.z = -0.85;
+  // bangunan kecil kanan + jendela hangat + antena
+  AB(3.4, 1.9, 2.2, AM.wall, 5.6, 0.95, -6.5);
+  const rf = AB(3.8, 0.24, 2.6, AM.roof, 5.6, 2.02, -6.5); rf.rotation.z = 0.06;
+  AB(0.7, 0.7, 0.12, AM.warmWin, 4.9, 1.15, -5.38, countit, { cast: false });
+  AB(0.7, 0.7, 0.12, AM.warmWin, 6.3, 1.15, -5.38, countit, { cast: false });
+  AB(0.06, 2.6, 0.06, AM.dark, 7.1, 3.1, -6.8, countit, { cast: false });
+  add(new THREE.SphereGeometry(0.13, 10, 8), AM.redLamp, 7.1, 4.45, -6.8, countit, { cast: false });
+  // batu + kaktus tersebar logis di gurun (tepi, koridor tengah bersih)
+  for (let i = 0; i < 42; i++) {
+    const x = (r() - 0.5) * 34, z = 6 - r() * 24;
+    if (Math.abs(x) < 3.4 && z > -7) continue;
+    const sc = 0.22 + r() * 0.65;
+    const b = add(new THREE.DodecahedronGeometry(sc, 0), i % 2 ? AM.rock : AM.rockDark, x, sc * 0.5, z, countit);
+    b.scale.y = 0.75; b.rotation.set(r() * 0.7, r() * 3, r() * 0.7);
+  }
+  const cactus = (x, z, h) => {
+    add(new THREE.CylinderGeometry(0.21, 0.25, h, 10), AM.cactus, x, h / 2, z, countit);
+    add(new THREE.SphereGeometry(0.21, 10, 8), AM.cactus, x, h, z, countit);
+    for (const sd of [-1, 1]) {
+      const arm = add(new THREE.CylinderGeometry(0.13, 0.13, h * 0.42, 8), AM.cactus, x + sd * 0.48, h * 0.68, z, countit);
+      const el = add(new THREE.CylinderGeometry(0.13, 0.13, 0.55, 8), AM.cactus, x + sd * 0.3, h * 0.5, z, countit);
+      el.rotation.z = Math.PI / 2;
+    }
+  };
+  cactus(-8.6, -3.5, 2.3); cactus(9.2, -4.5, 2.7); cactus(-11.5, -8, 3.1); cactus(12, -9, 2.4); cactus(7.8, 1.5, 1.7);
+  // pool meteor: kepala terang + ekor memudar; plane = titik merah berkedip
+  for (let i = 0; i < 24; i++) {
+    const grp = new THREE.Group(); grp.visible = false; countit.add(grp);
+    const headMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, fog: false });
+    const tailMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, fog: false });
+    const head = noNd(add(new THREE.SphereGeometry(0.17, 12, 10), headMat, 0, 0, 0, grp, { cast: false }));
+    const tail = noNd(add(new THREE.BoxGeometry(1, 0.11, 0.11), tailMat, -0.5, 0, 0, grp, { cast: false }));
+    meteorPool.push({ grp, head, tail, headMat, tailMat });
+  }
+}
+const countitLight = new THREE.PointLight('#ff5a44', 0, 15, 2);
+countitLight.position.set(AX - 3.2, 2.2, -1.5); scene.add(countitLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -1413,19 +1524,20 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
   playa.visible = !!S.playa;
   museum.visible = !!S.museum;
   ringing.visible = !!S.ringing;
+  countit.visible = !!S.countit;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -1471,6 +1583,24 @@ function worldState(S, f) {
     KM.tension.opacity = 0.9 * (R_.tension || 0);
     ringingLight.intensity = rp > 0 ? 10 * warmF * (1 - rp * 0.5) : 4 * warmF;
   } else ringingLight.intensity = 0;
+  if (S.countit) {
+    const evs = S.countit.events || [];
+    meteorPool.forEach((mp, i) => {
+      const e = evs[i];
+      if (!e) { mp.grp.visible = false; return; }
+      mp.grp.visible = true;
+      mp.grp.position.set(e.x, e.y, -12);
+      mp.grp.rotation.z = e.ang;
+      const col = e.col === 'gold' ? '#ffd76a' : e.col === 'red' ? '#ff4a3a' : '#f4f8ff';
+      mp.headMat.color.set(col); mp.tailMat.color.set(col);
+      mp.headMat.opacity = e.alpha;
+      mp.tailMat.opacity = e.plane ? 0 : e.alpha * 0.55;
+      mp.tail.scale.x = e.len; mp.tail.position.x = -e.len / 2;
+      const hs = e.plane ? 0.8 : 1 + e.alpha * 0.5;
+      mp.head.scale.setScalar(hs);
+    });
+    countitLight.intensity = 7 * warmF;
+  } else countitLight.intensity = 0;
   if (S.marrakech) {
     if (S.cups7) S.cups7.forEach((c, i) => { const g = cupMeshes[i]; if (!g) return;
       g.visible = true; g.position.set(c.x - MX, 1.5 + (c.lift || 0), c.z); });
@@ -1498,7 +1628,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.rainGalau;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "l01",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 6,
+  "text": "Count what flashes past. Blink, and you lose.",
+  "who": "narrator",
+  "instruct": "请用明亮、兴奋、带悬念的语气说一句话，像挑战开场，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l02",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 96,
+  "text": "Midnight. The Atacama Desert. Falling stars only.",
+  "who": "narrator",
+  "instruct": "请用低沉、神秘的语气说一句话，像午夜沙漠天文台，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l03",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 351,
+  "text": "Eight. The red lights were planes.",
+  "who": "narrator",
+  "instruct": "请用揭晓时惊喜、带笑意的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l04",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 411,
+  "text": "Round two. Faster. Gold stars only.",
+  "who": "narrator",
+  "instruct": "请用专注、提醒的语气说一句话，强调金色，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l05",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 666,
+  "text": "Six gold. The white ones don't count.",
+  "who": "narrator",
+  "instruct": "请用惊讶、揭晓的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l06",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 726,
+  "text": "Final round. Count every falling star.",
+  "who": "narrator",
+  "instruct": "请用紧张、好奇的语气说一句话，像最后一轮挑战，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l07",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 1011,
+  "text": "Seventeen. Two fell together. Twice.",
+  "who": "narrator",
+  "instruct": "请用惊奇、带笑意的揭晓语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l08",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 1131,
+  "text": "Four at a glance. Past that, one by one. That's subitizing.",
+  "who": "narrator",
+  "instruct": "请用清晰、讲解科学的语气说一句话，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ },
+ {
+  "id": "l09",
+  "ref": "episodes/quiz-count-it/ref-narrator.flac",
+  "start_frame": 1266,
+  "text": "Tomorrow: a river that boils, no volcano near it.",
+  "who": "narrator",
+  "instruct": "请用神秘、预告明天的语气说一句话，结尾留悬念，语速非常快、句子之间几乎不停顿但吐字清楚，不要拖长停顿。"
+ }
+]

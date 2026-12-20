@@ -490,6 +490,54 @@ elif _cfg.get("sfx") == "yoro2":
     crowd = lp_fast(noise(6.0),500)*0.10
     place(sfx, crowd.astype(np.float32), fs0)
     print("yoro2 cue ok", flush=True)
+elif _cfg.get("sfx") == "countit":
+    # Kuis count-it Atacama (21 Des): narator DIAM fase flash, whoosh persis
+    # tiap meteor (frame event story.js), blip pelan lampu merah pesawat,
+    # tick counter tiap angka reveal akumulasi, ding jawaban, desis uap
+    # janji sungai mendidih. Tanpa bed melodis.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    def whoosh_c(t0, gain=0.26, dur=0.42):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 5200), 900) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def ding_c(t0, freq=1320, gain=0.18):
+        d = 0.8; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2 * t)) * np.exp(-t * 6) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def blip_c(t0, gain=0.07):
+        d = 0.16; n = int(d * SR); t = np.arange(n) / SR
+        place(sfx, (np.sin(2 * np.pi * 880 * t) * np.exp(-t * 22) * gain).astype(np.float32), t0)
+    # angin gurun malam pelan di bawah dialog
+    wind = lp_fast(noise(DUR), 420)
+    wind = wind / (np.sqrt(np.mean(wind ** 2)) + 1e-9) * 0.006
+    place(sfx, wind.astype(np.float32), 0)
+    # hook: 3 whoosh meteor demo frame 0
+    for fr in (0, 22, 48):
+        whoosh_c(fr / 30, 0.30)
+    ding_c(T.get("l01", 0.2) + 1.5, 980, 0.12)            # "Blink, and you lose"
+    # flash ronde: (frame awal fase, offset event, tipe) persis story.js
+    R1 = [(6,'w'),(21,'g'),(36,'w'),(51,'r'),(66,'g'),(81,'w'),(96,'r'),(111,'w'),(126,'g'),(141,'w'),(156,'r')]
+    R2 = [(5,'g'),(17,'w'),(29,'w'),(38,'r'),(50,'g'),(62,'w'),(71,'g'),(83,'w'),(95,'r'),(104,'w'),(116,'g'),(128,'w'),(137,'g'),(149,'r'),(161,'w'),(170,'g')]
+    R3 = [(5,'w'),(16,'g'),(27,'r'),(38,'w'),(49,'g'),(49,'w'),(60,'g'),(71,'r'),(82,'w'),(93,'g'),(104,'w'),(115,'r'),(126,'g'),(137,'w'),(137,'g'),(148,'w'),(159,'r'),(170,'g'),(181,'w'),(192,'g'),(203,'w')]
+    for base, evs in ((165, R1), (465, R2), (780, R3)):
+        for off, typ in evs:
+            if typ == 'r':
+                blip_c((base + off) / 30)
+            else:
+                whoosh_c((base + off) / 30, 0.30 if typ == 'g' else 0.24)
+    # reveal akumulasi: tick tiap slot counter + ding jawaban di awal
+    for a, b, total in ((345, 404, 8), (660, 719, 6), (1005, 1124, 17)):
+        ding_c(a / 30, 1320, 0.18)
+        slot = (b - a + 1) / total
+        for i in range(total):
+            place(sfx, tick(), (a + i * slot) / 30, 0.5)
+    ding_c(T.get("l08", 37.7) + 2.4, 880, 0.12)           # "subitizing"
+    # janji besok: desis uap sungai mendidih
+    _st = T.get("l09", 42.2) + 0.9
+    d = 1.8; n = int(d * SR); t = np.arange(n) / SR
+    steam = hp_fast(noise(d), 3000) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.4 * 0.13
+    place(sfx, steam.astype(np.float32), _st)
+    print("countit cue ok", flush=True)
 elif _cfg.get("sfx") == "museum":
     # Kuis spot-the-difference museum (19 Des): narator DIAM fase cari,
     # tick jam tiap detik countdown 5->1, thump mask, ding reveal ring,
