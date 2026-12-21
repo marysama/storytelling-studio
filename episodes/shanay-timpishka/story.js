@@ -67,17 +67,17 @@ export const lightFor = (S, f) => {
 };
 const CAMS = {
   hook:     [[389.2, 1.9, 13.2], [390.0, 1.05, -1.0], 53],
-  novolcano:[[390.8, 2.5, 13.4], [390.0, 1.0, -2.0], 54],
+  novolcano:[[390.4, 2.5, 13.4], [390.0, 1.0, -2.0], 54],
   name:     [[390.0, 9.5, 16.5], [390.0, 0.2, -10.0], 58],
   guess:    [[389.4, 2.1, 13.0], [390.0, 1.1, -0.5], 52],
-  upstream: [[391.0, 3.0, 13.6], [390.0, 0.8, -3.0], 55],
+  upstream: [[390.5, 3.0, 13.6], [390.0, 0.8, -3.0], 55],
   springs:  [[388.9, 2.3, 12.8], [390.1, 0.8, -2.0], 53],
   hottest:  [[389.3, 1.8, 12.6], [389.9, 1.0, 0.0], 52],
-  legend:   [[391.0, 2.7, 13.4], [390.0, 1.0, -2.0], 54],
+  legend:   [[390.5, 2.7, 13.4], [390.0, 1.0, -2.0], 54],
   real:     [[390.0, 7.5, 15.5], [390.0, 0.3, -8.0], 57],
   rain:     [[390.0, 11.0, 17.0], [390.0, 0.2, -9.0], 58],
   deepheat: [[389.0, 2.5, 13.2], [390.0, 0.8, -3.0], 54],
-  rise:     [[391.0, 3.4, 14.0], [390.0, 0.9, -3.0], 55],
+  rise:     [[390.5, 3.4, 14.0], [390.0, 0.9, -3.0], 55],
   answer:   [[390.0, 6.0, 14.5], [390.0, 0.4, -6.0], 56],
   respect:  [[389.2, 2.1, 13.2], [390.0, 1.05, -1.0], 53],
   tomorrow: [[390.0, 3.4, 12.6], [390.0, 1.4, -1.0], 55],
@@ -146,11 +146,11 @@ export const actorsAt = (f, T) => {
   const wide = ['name', 'real', 'rain', 'answer', 'upstream', 'rise'].includes(S.grp);
   const out = [
     { key: 'slead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'shanayLead', oo),
-      x: 388.05, y: 0, z: 5.0, s: wide ? 0.85 : 0.9, tint: '#fff4e6', ground: 0 },
+      x: 388.2, y: 0, z: 5.0, s: wide ? 0.85 : 0.9, tint: '#fff4e6', ground: 0 },
   ];
   if (!['hook', 'hottest'].includes(S.grp))
     out.push({ key: 'sguide' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'shanayGuide', oo2),
-      x: 391.95, y: 0, z: 4.7, s: wide ? 0.82 : 0.86, tint: '#ffeedd', ground: 0 });
+      x: 391.8, y: 0, z: 4.7, s: wide ? 0.82 : 0.86, tint: '#ffeedd', ground: 0 });
   return out;
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 6, ...extra });
