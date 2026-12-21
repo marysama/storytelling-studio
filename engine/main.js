@@ -1328,11 +1328,11 @@ const SM = {
   mud: toon({ color: '#b89a6e' }), mudDark: toon({ color: '#9a7c54' }),
   mineral: toon({ color: '#e07a2e' }), mineralLite: toon({ color: '#f2c230' }),
   river: new THREE.MeshBasicMaterial({ color: '#5fc4b8', fog: true }),
-  riverLite: new THREE.MeshBasicMaterial({ color: '#9fe0d4', transparent: true, opacity: 0.55, fog: true }),
+  riverLite: new THREE.MeshBasicMaterial({ color: '#9fe0d4', transparent: true, opacity: 0.35, fog: true }),
   pool: new THREE.MeshBasicMaterial({ color: '#7fd8cc', fog: true }),
   rock: toon({ color: '#6b625a' }), rockLite: toon({ color: '#857a6e' }),
-  trunk: toon({ color: '#5a4030' }), canopy: toon({ color: '#2e6b3e' }),
-  canopyLite: toon({ color: '#3e8550' }), canopyFar: toon({ color: '#4a7a58' }),
+  trunk: toon({ color: '#5a4030' }), canopy: toon({ color: '#256034' }),
+  canopyLite: toon({ color: '#2e7040' }), canopyFar: toon({ color: '#35684a' }),
   palm: toon({ color: '#3a8a4e' }), wood: toon({ color: '#7a5434' }),
   steam: new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, fog: true, depthWrite: false }),
   bubble: new THREE.MeshBasicMaterial({ color: '#eafffa', transparent: true, opacity: 0.8, fog: true }),
@@ -1349,30 +1349,37 @@ let probeNeedle = null;
   const r = P.rng(307);
   for (let i = 0; i < 46; i++) { // serasah/belukar tanah hutan tersebar
     const sd = r() < 0.5 ? -1 : 1;
-    const x = sd * (6.5 + r() * 20), z = 8 - r() * 40, sc = 1.0 + r() * 2.6;
+    const x = sd * (5.4 + r() * 20), z = 8 - r() * 40, sc = 1.0 + r() * 2.6;
     const q = noNd(add(new THREE.CircleGeometry(sc, 16), SM.leafPatch, x, 0.005, z, shanay, { cast: false }));
     q.rotation.x = -Math.PI / 2; q.scale.y = 0.55 + r() * 0.4;
   }
   // sungai: strip panjang menjauh, sedikit berkelok via segmen miring
   for (let i = 0; i < 9; i++) {
-    const z = 7 - i * 6.2, xo = Math.sin(i * 0.9) * 1.1;
-    const seg = noNd(add(new THREE.PlaneGeometry(7.2, 6.8), SM.river, xo, 0.02, z - 3, shanay, { cast: false }));
+    const z = 4.2 - i * 6.2, xo = Math.sin(i * 0.9) * 0.8;
+    const seg = noNd(add(new THREE.PlaneGeometry(5.4, 6.8), SM.river, xo, 0.02, z - 3, shanay, { cast: false }));
     seg.rotation.x = -Math.PI / 2; seg.rotation.z = Math.cos(i * 0.9) * 0.07;
-    const lite = noNd(add(new THREE.PlaneGeometry(2.6, 6.6), SM.riverLite, xo - 1.2, 0.035, z - 3, shanay, { cast: false }));
+    const lite = noNd(add(new THREE.PlaneGeometry(2.0, 6.6), SM.riverLite, xo - 1.2, 0.035, z - 3, shanay, { cast: false }));
     lite.rotation.x = -Math.PI / 2; lite.rotation.z = seg.rotation.z;
+  }
+  const apron = noNd(add(new THREE.PlaneGeometry(17, 4.6), SM.mud, 0, 0.014, 6.4, shanay, { cast: false }));
+  apron.rotation.x = -Math.PI / 2;
+  for (let i = 0; i < 16; i++) {
+    const q = noNd(add(new THREE.CircleGeometry(0.3 + r() * 0.7, 14), i % 3 ? SM.mineral : SM.mudDark,
+      (r() - 0.5) * 13, 0.028, 4.8 + r() * 3.4, shanay, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.5;
   }
   // mudflat mineral kedua tepi sungai + bercak oranye/kuning belerang
   for (const sd of [-1, 1]) {
-    const mf = noNd(add(new THREE.PlaneGeometry(3.4, 58), SM.mud, sd * 5.2, 0.012, -18, shanay, { cast: false }));
+    const mf = noNd(add(new THREE.PlaneGeometry(2.8, 58), SM.mud, sd * 4.0, 0.012, -18, shanay, { cast: false }));
     mf.rotation.x = -Math.PI / 2;
     for (let i = 0; i < 22; i++) {
-      const x = sd * (3.9 + r() * 2.8), z = 6 - r() * 48, sc = 0.35 + r() * 0.9;
+      const x = sd * (2.9 + r() * 2.2), z = 5 - r() * 48, sc = 0.35 + r() * 0.9;
       const q = noNd(add(new THREE.CircleGeometry(sc, 14), i % 3 ? SM.mineral : SM.mineralLite, x, 0.025, z, shanay, { cast: false }));
       q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.5;
     }
     // kolam hot spring di mudflat: cakram milky + cincin mineral
     for (const pz of [-4.5, -13, -24]) {
-      const px = sd * (5.0 + r() * 0.8);
+      const px = sd * (3.9 + r() * 0.7);
       const ring = noNd(add(new THREE.CircleGeometry(1.25, 22), SM.mineral, px, 0.03, pz, shanay, { cast: false }));
       ring.rotation.x = -Math.PI / 2;
       const pool = noNd(add(new THREE.CircleGeometry(0.95, 22), SM.pool, px, 0.045, pz, shanay, { cast: false }));
@@ -1383,8 +1390,8 @@ let probeNeedle = null;
   for (let i = 0; i < 52; i++) {
     const sd = r() < 0.5 ? -1 : 1;
     const inWater = r() < 0.3;
-    const x = inWater ? (r() - 0.5) * 5.4 : sd * (3.8 + r() * 3.4);
-    const z = 6.5 - r() * 46, sc = 0.22 + r() * 0.62;
+    const x = inWater ? (r() - 0.5) * 4.2 : sd * (2.9 + r() * 2.6);
+    const z = 3.8 - r() * 44, sc = inWater ? 0.16 + r() * 0.34 : 0.2 + r() * 0.45;
     const b = add(new THREE.DodecahedronGeometry(sc, 0), i % 2 ? SM.rock : SM.rockLite, x, sc * 0.45, z, shanay);
     b.scale.y = 0.72; b.rotation.set(r() * 0.6, r() * 3, r() * 0.6);
   }
@@ -1402,11 +1409,11 @@ let probeNeedle = null;
   for (const sd of [-1, 1]) {
     for (let i = 0; i < 30; i++) {
       const z = 8 - i * 1.9 - r() * 1.4;
-      const x = sd * (8.6 + (i % 3) * 3.4 + r() * 2.4);
+      const x = sd * (6.6 + (i % 3) * 3.2 + r() * 2.2);
       tree(x, z, 5.5 + r() * 4.5, i % 3 === 0 ? SM.canopyLite : (i % 3 === 1 ? SM.canopy : SM.canopyFar));
     }
     for (let i = 0; i < 9; i++) { // palem dekat tepi
-      const x = sd * (7.4 + r() * 1.6), z = 5 - i * 5.2 - r() * 2, h = 3.6 + r() * 1.6;
+      const x = sd * (5.7 + r() * 1.4), z = 4 - i * 5.2 - r() * 2, h = 3.6 + r() * 1.6;
       const tr = SB(0.16, h, 0.16, SM.trunk, x, h / 2, z, shanay, { cast: false });
       tr.rotation.z = sd * 0.1;
       for (let k = 0; k < 6; k++) {
@@ -1423,30 +1430,30 @@ let probeNeedle = null;
     const mat = SM.steam.clone();
     const m = noNd(add(new THREE.SphereGeometry(1, 12, 10), mat, 0, 1, 0, shanay, { cast: false }));
     m.scale.set(1.4, 0.55, 1.0); m.visible = false;
-    steamPuffs.push({ m, mat, x: (r() - 0.5) * 5.6, z: 5.5 - r() * 40, ph: r(), sp: 0.5 + r() * 0.7, sc: 0.8 + r() * 1.5 });
+    steamPuffs.push({ m, mat, x: (r() - 0.5) * 4.2, z: 3.8 - r() * 38, ph: r(), sp: 0.5 + r() * 0.7, sc: 0.55 + r() * 0.95 });
   }
   // gelembung hot spring di permukaan sungai/kolam (pulse skala)
   for (let i = 0; i < 30; i++) {
     const inPool = i % 3 === 0;
-    const x = inPool ? (i % 2 ? 5.1 : -5.1) + (r() - 0.5) * 1.1 : (r() - 0.5) * 5.8;
-    const z = inPool ? [-4.5, -13, -24][i % 3] + (r() - 0.5) * 1.1 : 5 - r() * 34;
+    const x = inPool ? (i % 2 ? 3.95 : -3.95) + (r() - 0.5) * 1.1 : (r() - 0.5) * 4.4;
+    const z = inPool ? [-4.5, -13, -24][i % 3] + (r() - 0.5) * 1.1 : 3.5 - r() * 32;
     const m = noNd(add(new THREE.SphereGeometry(0.13, 10, 8), SM.bubble, x, 0.06, z, shanay, { cast: false }));
     m.scale.y = 0.55;
     bubblePool.push({ m, ph: r() });
   }
   // retak fault oranye menyala melintasi mudflat/sungai (shot penjelasan)
   for (let i = 0; i < 18; i++) {
-    const m = noNd(SB(1.4 + r() * 2.6, 0.035, 0.13, SM.fault, (r() - 0.5) * 13, 0.05, 3 - r() * 30, shanay, { cast: false }));
+    const m = noNd(SB(1.4 + r() * 2.6, 0.04, 0.22, SM.fault, (r() - 0.5) * 11, 0.05, 3 - r() * 30, shanay, { cast: false }));
     m.rotation.y = (r() - 0.5) * 0.9;
   }
   // streak hujan miring (shot rain): pool jatuh berputar
   for (let i = 0; i < 60; i++) {
-    const m = noNd(add(new THREE.BoxGeometry(0.035, 0.85, 0.035), SM.rain, 0, 4, 0, shanay, { cast: false }));
+    const m = noNd(add(new THREE.BoxGeometry(0.06, 1.15, 0.06), SM.rain, 0, 4, 0, shanay, { cast: false }));
     m.rotation.z = 0.22; m.visible = false;
     rainStreaks.push({ m, x: (r() - 0.5) * 22, z: 6 - r() * 26, ph: r() });
   }
   // anchor: probe termometer di tepi depan kiri — tiang masuk air + dial bulat
-  const probe = new THREE.Group(); probe.position.set(-3.1, 0, 3.1); shanay.add(probe);
+  const probe = new THREE.Group(); probe.position.set(-2.45, 0, 4.35); shanay.add(probe);
   SB(0.09, 1.9, 0.09, SM.probeMetal, 0, 0.75, 0, probe);
   SB(0.5, 0.09, 0.09, SM.wood, 0, 1.62, 0, probe);
   const dial = add(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 24), SM.dial, 0, 1.95, 0, probe);
@@ -1456,9 +1463,9 @@ let probeNeedle = null;
   const nd = noNd(add(new THREE.BoxGeometry(0.05, 0.34, 0.03), SM.needle, 0, 0.14, 0, probeNeedle, { cast: false }));
   add(new THREE.SphereGeometry(0.07, 10, 8), SM.needle, 0, 0, 0, probeNeedle, { cast: false });
   // papan kayu kecil tepi sungai (tanpa teks — teks di kartu FX)
-  SB(0.12, 1.3, 0.12, SM.wood, 4.4, 0.65, 2.9); SB(0.12, 1.3, 0.12, SM.wood, 5.5, 0.65, 2.9);
-  SB(1.5, 0.75, 0.09, SM.wood, 4.95, 1.15, 2.9);
-  SB(1.28, 0.52, 0.1, toon({ color: '#1e5a4e' }), 4.95, 1.15, 2.92, shanay, { cast: false });
+  SB(0.12, 1.3, 0.12, SM.wood, 3.3, 0.65, 3.6); SB(0.12, 1.3, 0.12, SM.wood, 4.4, 0.65, 3.6);
+  SB(1.5, 0.75, 0.09, SM.wood, 3.85, 1.15, 3.6);
+  SB(1.28, 0.52, 0.1, toon({ color: '#1e5a4e' }), 3.85, 1.15, 3.62, shanay, { cast: false });
 }
 const shanayLight = new THREE.PointLight('#ffd9a0', 0, 16, 2);
 shanayLight.position.set(SX, 2.6, 3.2); scene.add(shanayLight);
@@ -1765,10 +1772,10 @@ function worldState(S, f) {
     for (const pf of steamPuffs) {
       const cyc = (f / 30 * 0.14 * pf.sp + pf.ph) % 1;
       pf.m.visible = steamI > 0.03;
-      pf.m.position.set(pf.x + Math.sin(f * 0.02 + pf.ph * 9) * 0.35, 0.35 + cyc * 2.6, pf.z);
+      pf.m.position.set(pf.x + Math.sin(f * 0.02 + pf.ph * 9) * 0.3, 0.3 + cyc * 2.1, pf.z);
       const sc = pf.sc * (0.55 + cyc * 1.15);
       pf.m.scale.set(sc * 1.5, sc * 0.55, sc);
-      pf.mat.opacity = Math.sin(cyc * Math.PI) * 0.34 * steamI;
+      pf.mat.opacity = Math.sin(cyc * Math.PI) * 0.17 * steamI;
     }
     for (const bb of bubblePool) {
       const cyc = (f / 30 * 0.9 + bb.ph) % 1;
@@ -1776,7 +1783,7 @@ function worldState(S, f) {
       bb.m.scale.set(sc, sc * 0.55, sc);
     }
     SM.fault.opacity = 0.9 * (Sh.fault || 0);
-    SM.rain.opacity = 0.55 * (Sh.rain || 0);
+    SM.rain.opacity = 0.85 * (Sh.rain || 0);
     for (const rs of rainStreaks) {
       rs.m.visible = (Sh.rain || 0) > 0.03;
       const cyc = (f / 30 * 0.85 + rs.ph) % 1;
