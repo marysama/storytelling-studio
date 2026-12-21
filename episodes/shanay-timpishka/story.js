@@ -66,21 +66,21 @@ export const lightFor = (S, f) => {
   return out;
 };
 const CAMS = {
-  hook:     [[388.4, 1.7, 10.6], [390.0, 1.0, -1.0], 53],
-  novolcano:[[391.8, 2.4, 10.8], [390.0, 1.0, -2.0], 54],
-  name:     [[390.0, 9.5, 16.0], [390.0, 0.2, -10.0], 58],
-  guess:    [[388.2, 2.0, 10.4], [390.0, 1.1, -0.5], 52],
-  upstream: [[392.0, 3.0, 11.5], [390.0, 0.7, -4.0], 55],
-  springs:  [[387.6, 2.2, 10.2], [390.2, 0.7, -2.0], 53],
-  hottest:  [[388.6, 1.6, 9.6], [389.6, 1.0, 0.5], 52],
-  legend:   [[392.2, 2.6, 11.0], [390.0, 1.0, -2.0], 54],
-  real:     [[390.0, 7.5, 15.0], [390.0, 0.3, -8.0], 57],
-  rain:     [[390.0, 11.0, 16.5], [390.0, 0.2, -9.0], 58],
-  deepheat: [[387.8, 2.4, 10.8], [390.0, 0.7, -3.0], 54],
-  rise:     [[392.0, 3.4, 11.8], [390.0, 0.8, -4.0], 55],
-  answer:   [[390.0, 6.0, 14.0], [390.0, 0.4, -6.0], 56],
-  respect:  [[388.4, 2.0, 10.6], [390.0, 1.0, -1.0], 53],
-  tomorrow: [[390.0, 3.4, 11.8], [390.0, 1.4, -1.0], 55],
+  hook:     [[389.2, 1.9, 13.2], [390.0, 1.05, -1.0], 53],
+  novolcano:[[390.8, 2.5, 13.4], [390.0, 1.0, -2.0], 54],
+  name:     [[390.0, 9.5, 16.5], [390.0, 0.2, -10.0], 58],
+  guess:    [[389.4, 2.1, 13.0], [390.0, 1.1, -0.5], 52],
+  upstream: [[391.0, 3.0, 13.6], [390.0, 0.8, -3.0], 55],
+  springs:  [[388.9, 2.3, 12.8], [390.1, 0.8, -2.0], 53],
+  hottest:  [[389.3, 1.8, 12.6], [389.9, 1.0, 0.0], 52],
+  legend:   [[391.0, 2.7, 13.4], [390.0, 1.0, -2.0], 54],
+  real:     [[390.0, 7.5, 15.5], [390.0, 0.3, -8.0], 57],
+  rain:     [[390.0, 11.0, 17.0], [390.0, 0.2, -9.0], 58],
+  deepheat: [[389.0, 2.5, 13.2], [390.0, 0.8, -3.0], 54],
+  rise:     [[391.0, 3.4, 14.0], [390.0, 0.9, -3.0], 55],
+  answer:   [[390.0, 6.0, 14.5], [390.0, 0.4, -6.0], 56],
+  respect:  [[389.2, 2.1, 13.2], [390.0, 1.05, -1.0], 53],
+  tomorrow: [[390.0, 3.4, 12.6], [390.0, 1.4, -1.0], 55],
 };
 const SUBV = [[0, 0, 0, 0], [0.5, 0.45, -0.7, -3], [-0.5, 0.35, -0.8, -4]];
 export const camAt = (f) => {
@@ -146,11 +146,11 @@ export const actorsAt = (f, T) => {
   const wide = ['name', 'real', 'rain', 'answer', 'upstream', 'rise'].includes(S.grp);
   const out = [
     { key: 'slead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'shanayLead', oo),
-      x: wide ? 385.2 : 385.6, y: 0, z: wide ? 3.8 : 3.4, s: wide ? 0.82 : 0.92, tint: '#fff4e6', ground: 0 },
+      x: 388.05, y: 0, z: 5.0, s: wide ? 0.85 : 0.9, tint: '#fff4e6', ground: 0 },
   ];
   if (!['hook', 'hottest'].includes(S.grp))
     out.push({ key: 'sguide' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'shanayGuide', oo2),
-      x: wide ? 394.9 : 394.6, y: 0, z: wide ? 3.6 : 3.1, s: wide ? 0.8 : 0.88, tint: '#ffeedd', ground: 0 });
+      x: 391.95, y: 0, z: 4.7, s: wide ? 0.82 : 0.86, tint: '#ffeedd', ground: 0 });
   return out;
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 6, ...extra });
@@ -190,11 +190,11 @@ const drawOdd = (phase) => (p) => { const g = p.g; g.save(); g.translate(300, 50
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.grp === 'hook') out.push(FX('card86', drawCard('86°C', 'near boiling'), [390, 3.15, 2.2], 1.05, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'novolcano') out.push(FX('card700', drawCard('700 km', 'no volcano'), [390, 3.15, 2.2], 1.05, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'guess') out.push(FX('qmark', drawQuestion, [389.4, 3.0, 2.9], 0.8, { alpha: 0.95 }));
-  if (S.grp === 'upstream') out.push(FX('card27', drawCard('27°C', 'upstream'), [390, 3.15, 2.2], 1.05, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'hottest') out.push(FX('card99', drawCard('99.1°C', 'hottest spring'), [390, 3.15, 2.2], 1.05, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'tomorrow') out.push(FX('odd', drawOdd((f % 60) / 60), [390, 2.75, 2.7], 1.2, { alpha: 0.98, order: 7 }));
+  if (S.grp === 'hook') out.push(FX('card86', drawCard('86°C', 'near boiling'), [390, 2.95, 3.4], 1.3, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'novolcano') out.push(FX('card700', drawCard('700 km', 'no volcano'), [390, 2.95, 3.4], 1.3, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'guess') out.push(FX('qmark', drawQuestion, [390, 3.0, 3.6], 0.95, { alpha: 0.95 }));
+  if (S.grp === 'upstream') out.push(FX('card27', drawCard('27°C', 'upstream'), [390, 2.95, 3.4], 1.3, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'hottest') out.push(FX('card99', drawCard('99.1°C', 'hottest spring'), [390, 2.95, 3.4], 1.3, { alpha: 0.97, order: 7 }));
+  if (S.grp === 'tomorrow') out.push(FX('odd', drawOdd((f % 60) / 60), [390, 2.8, 3.4], 1.35, { alpha: 0.98, order: 7 }));
   return out;
 };
