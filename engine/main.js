@@ -1314,6 +1314,155 @@ const meteorPool = [];
 const countitLight = new THREE.PointLight('#ff5a44', 0, 15, 2);
 countitLight.position.set(AX - 3.2, 2.2, -1.5); scene.add(countitLight);
 
+
+// ---------- Shanay-Timpishka stage (x=390): sungai beruap Amazon Peru ----------
+// Sungai termal milky-turquoise membujur menjauh (z), hutan lebat kedua tepi,
+// mudflat mineral + batu tersebar, kolam hot spring, uap naik di sepanjang
+// sungai, probe termometer anchor di tepi depan, retak fault oranye (shot
+// penjelasan), streak hujan (shot rain). worldAt().shanay
+// {steam 0..1, fault 0..1, rain 0..1, temp 0..1 jarum probe}.
+const SX = 390;
+const shanay = new THREE.Group(); shanay.position.set(SX, 0, 0); world.add(shanay);
+const SM = {
+  ground: toon({ color: '#3d5a34' }), leafPatch: toon({ color: '#4a6b3a' }),
+  mud: toon({ color: '#b89a6e' }), mudDark: toon({ color: '#9a7c54' }),
+  mineral: toon({ color: '#e07a2e' }), mineralLite: toon({ color: '#f2c230' }),
+  river: new THREE.MeshBasicMaterial({ color: '#5fc4b8', fog: true }),
+  riverLite: new THREE.MeshBasicMaterial({ color: '#9fe0d4', transparent: true, opacity: 0.55, fog: true }),
+  pool: new THREE.MeshBasicMaterial({ color: '#7fd8cc', fog: true }),
+  rock: toon({ color: '#6b625a' }), rockLite: toon({ color: '#857a6e' }),
+  trunk: toon({ color: '#5a4030' }), canopy: toon({ color: '#2e6b3e' }),
+  canopyLite: toon({ color: '#3e8550' }), canopyFar: toon({ color: '#4a7a58' }),
+  palm: toon({ color: '#3a8a4e' }), wood: toon({ color: '#7a5434' }),
+  steam: new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+  bubble: new THREE.MeshBasicMaterial({ color: '#eafffa', transparent: true, opacity: 0.8, fog: true }),
+  fault: new THREE.MeshBasicMaterial({ color: '#ff7a2a', transparent: true, opacity: 0, fog: true }),
+  rain: new THREE.MeshBasicMaterial({ color: '#bcd8f0', transparent: true, opacity: 0, fog: true }),
+  dial: toon({ color: '#f4ecd8' }), needle: new THREE.MeshBasicMaterial({ color: '#d83a2a', fog: true }),
+  probeMetal: toon({ color: '#8a929c' }),
+};
+const SB = (w,h,d,mat,x,y,z,parent=shanay,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const steamPuffs = [], bubblePool = [], rainStreaks = [];
+let probeNeedle = null;
+{ const g = add(new THREE.CircleGeometry(75, 40), SM.ground, 0, -0.04, -10, shanay, { cast: false });
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
+  const r = P.rng(307);
+  for (let i = 0; i < 46; i++) { // serasah/belukar tanah hutan tersebar
+    const sd = r() < 0.5 ? -1 : 1;
+    const x = sd * (6.5 + r() * 20), z = 8 - r() * 40, sc = 1.0 + r() * 2.6;
+    const q = noNd(add(new THREE.CircleGeometry(sc, 16), SM.leafPatch, x, 0.005, z, shanay, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.55 + r() * 0.4;
+  }
+  // sungai: strip panjang menjauh, sedikit berkelok via segmen miring
+  for (let i = 0; i < 9; i++) {
+    const z = 7 - i * 6.2, xo = Math.sin(i * 0.9) * 1.1;
+    const seg = noNd(add(new THREE.PlaneGeometry(7.2, 6.8), SM.river, xo, 0.02, z - 3, shanay, { cast: false }));
+    seg.rotation.x = -Math.PI / 2; seg.rotation.z = Math.cos(i * 0.9) * 0.07;
+    const lite = noNd(add(new THREE.PlaneGeometry(2.6, 6.6), SM.riverLite, xo - 1.2, 0.035, z - 3, shanay, { cast: false }));
+    lite.rotation.x = -Math.PI / 2; lite.rotation.z = seg.rotation.z;
+  }
+  // mudflat mineral kedua tepi sungai + bercak oranye/kuning belerang
+  for (const sd of [-1, 1]) {
+    const mf = noNd(add(new THREE.PlaneGeometry(3.4, 58), SM.mud, sd * 5.2, 0.012, -18, shanay, { cast: false }));
+    mf.rotation.x = -Math.PI / 2;
+    for (let i = 0; i < 22; i++) {
+      const x = sd * (3.9 + r() * 2.8), z = 6 - r() * 48, sc = 0.35 + r() * 0.9;
+      const q = noNd(add(new THREE.CircleGeometry(sc, 14), i % 3 ? SM.mineral : SM.mineralLite, x, 0.025, z, shanay, { cast: false }));
+      q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.5;
+    }
+    // kolam hot spring di mudflat: cakram milky + cincin mineral
+    for (const pz of [-4.5, -13, -24]) {
+      const px = sd * (5.0 + r() * 0.8);
+      const ring = noNd(add(new THREE.CircleGeometry(1.25, 22), SM.mineral, px, 0.03, pz, shanay, { cast: false }));
+      ring.rotation.x = -Math.PI / 2;
+      const pool = noNd(add(new THREE.CircleGeometry(0.95, 22), SM.pool, px, 0.045, pz, shanay, { cast: false }));
+      pool.rotation.x = -Math.PI / 2;
+    }
+  }
+  // batu sungai tersebar di tepi + sebagian di air dangkal
+  for (let i = 0; i < 52; i++) {
+    const sd = r() < 0.5 ? -1 : 1;
+    const inWater = r() < 0.3;
+    const x = inWater ? (r() - 0.5) * 5.4 : sd * (3.8 + r() * 3.4);
+    const z = 6.5 - r() * 46, sc = 0.22 + r() * 0.62;
+    const b = add(new THREE.DodecahedronGeometry(sc, 0), i % 2 ? SM.rock : SM.rockLite, x, sc * 0.45, z, shanay);
+    b.scale.y = 0.72; b.rotation.set(r() * 0.6, r() * 3, r() * 0.6);
+  }
+  // hutan Amazon lebat: pohon kanopi bola berlapis kedua tepi + latar jauh,
+  // palem daun kipas di dekat tepi. Mapping menyebar, sungai tetap terbuka.
+  const tree = (x, z, h, mat) => {
+    SB(0.3, h * 0.55, 0.3, SM.trunk, x, h * 0.27, z, shanay, { cast: false });
+    const c1 = add(new THREE.SphereGeometry(h * 0.34, 12, 10), mat, x, h * 0.78, z, shanay, { cast: false });
+    c1.scale.y = 0.78;
+    const c2 = add(new THREE.SphereGeometry(h * 0.24, 11, 9), mat, x + h * 0.2, h * 0.95, z + 0.3, shanay, { cast: false });
+    c2.scale.y = 0.75;
+    const c3 = add(new THREE.SphereGeometry(h * 0.2, 10, 8), mat, x - h * 0.22, h * 0.66, z - 0.2, shanay, { cast: false });
+    c3.scale.y = 0.8;
+  };
+  for (const sd of [-1, 1]) {
+    for (let i = 0; i < 30; i++) {
+      const z = 8 - i * 1.9 - r() * 1.4;
+      const x = sd * (8.6 + (i % 3) * 3.4 + r() * 2.4);
+      tree(x, z, 5.5 + r() * 4.5, i % 3 === 0 ? SM.canopyLite : (i % 3 === 1 ? SM.canopy : SM.canopyFar));
+    }
+    for (let i = 0; i < 9; i++) { // palem dekat tepi
+      const x = sd * (7.4 + r() * 1.6), z = 5 - i * 5.2 - r() * 2, h = 3.6 + r() * 1.6;
+      const tr = SB(0.16, h, 0.16, SM.trunk, x, h / 2, z, shanay, { cast: false });
+      tr.rotation.z = sd * 0.1;
+      for (let k = 0; k < 6; k++) {
+        const fr = add(new THREE.ConeGeometry(0.32, 2.0, 6), SM.palm, x, h + 0.25, z, shanay, { cast: false });
+        fr.scale.z = 0.28;
+        fr.rotation.set(Math.sin(k * 1.05) * 1.15, k * 1.05, Math.cos(k * 1.05) * 1.15);
+        fr.position.x += Math.cos(k * 1.05) * 0.75; fr.position.z += Math.sin(k * 1.05) * 0.75;
+      }
+    }
+  }
+  for (let i = 0; i < 22; i++) tree(-40 + i * 3.8 + (r() - 0.5) * 2, -46 - r() * 12, 7 + r() * 5, i % 2 ? SM.canopyFar : SM.canopy);
+  // uap: pool puff putih gepeng naik berputar di sepanjang sungai (animasi f)
+  for (let i = 0; i < 42; i++) {
+    const mat = SM.steam.clone();
+    const m = noNd(add(new THREE.SphereGeometry(1, 12, 10), mat, 0, 1, 0, shanay, { cast: false }));
+    m.scale.set(1.4, 0.55, 1.0); m.visible = false;
+    steamPuffs.push({ m, mat, x: (r() - 0.5) * 5.6, z: 5.5 - r() * 40, ph: r(), sp: 0.5 + r() * 0.7, sc: 0.8 + r() * 1.5 });
+  }
+  // gelembung hot spring di permukaan sungai/kolam (pulse skala)
+  for (let i = 0; i < 30; i++) {
+    const inPool = i % 3 === 0;
+    const x = inPool ? (i % 2 ? 5.1 : -5.1) + (r() - 0.5) * 1.1 : (r() - 0.5) * 5.8;
+    const z = inPool ? [-4.5, -13, -24][i % 3] + (r() - 0.5) * 1.1 : 5 - r() * 34;
+    const m = noNd(add(new THREE.SphereGeometry(0.13, 10, 8), SM.bubble, x, 0.06, z, shanay, { cast: false }));
+    m.scale.y = 0.55;
+    bubblePool.push({ m, ph: r() });
+  }
+  // retak fault oranye menyala melintasi mudflat/sungai (shot penjelasan)
+  for (let i = 0; i < 18; i++) {
+    const m = noNd(SB(1.4 + r() * 2.6, 0.035, 0.13, SM.fault, (r() - 0.5) * 13, 0.05, 3 - r() * 30, shanay, { cast: false }));
+    m.rotation.y = (r() - 0.5) * 0.9;
+  }
+  // streak hujan miring (shot rain): pool jatuh berputar
+  for (let i = 0; i < 60; i++) {
+    const m = noNd(add(new THREE.BoxGeometry(0.035, 0.85, 0.035), SM.rain, 0, 4, 0, shanay, { cast: false }));
+    m.rotation.z = 0.22; m.visible = false;
+    rainStreaks.push({ m, x: (r() - 0.5) * 22, z: 6 - r() * 26, ph: r() });
+  }
+  // anchor: probe termometer di tepi depan kiri — tiang masuk air + dial bulat
+  const probe = new THREE.Group(); probe.position.set(-3.1, 0, 3.1); shanay.add(probe);
+  SB(0.09, 1.9, 0.09, SM.probeMetal, 0, 0.75, 0, probe);
+  SB(0.5, 0.09, 0.09, SM.wood, 0, 1.62, 0, probe);
+  const dial = add(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 24), SM.dial, 0, 1.95, 0, probe);
+  dial.rotation.x = Math.PI / 2;
+  const rim = add(new THREE.TorusGeometry(0.42, 0.05, 8, 28), SM.mineral, 0, 1.95, 0.05, probe, { cast: false });
+  probeNeedle = new THREE.Group(); probeNeedle.position.set(0, 1.95, 0.09); probe.add(probeNeedle);
+  const nd = noNd(add(new THREE.BoxGeometry(0.05, 0.34, 0.03), SM.needle, 0, 0.14, 0, probeNeedle, { cast: false }));
+  add(new THREE.SphereGeometry(0.07, 10, 8), SM.needle, 0, 0, 0, probeNeedle, { cast: false });
+  // papan kayu kecil tepi sungai (tanpa teks — teks di kartu FX)
+  SB(0.12, 1.3, 0.12, SM.wood, 4.4, 0.65, 2.9); SB(0.12, 1.3, 0.12, SM.wood, 5.5, 0.65, 2.9);
+  SB(1.5, 0.75, 0.09, SM.wood, 4.95, 1.15, 2.9);
+  SB(1.28, 0.52, 0.1, toon({ color: '#1e5a4e' }), 4.95, 1.15, 2.92, shanay, { cast: false });
+}
+const shanayLight = new THREE.PointLight('#ffd9a0', 0, 16, 2);
+shanayLight.position.set(SX, 2.6, 3.2); scene.add(shanayLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -1533,7 +1682,7 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
@@ -1541,12 +1690,13 @@ function worldState(S, f) {
   museum.visible = !!S.museum;
   ringing.visible = !!S.ringing;
   countit.visible = !!S.countit;
+  shanay.visible = !!S.shanay;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.rainGalau;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.rainGalau;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.rainGalau;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -1610,6 +1760,31 @@ function worldState(S, f) {
     });
     countitLight.intensity = 7 * warmF;
   } else countitLight.intensity = 0;
+  if (S.shanay) {
+    const Sh = S.shanay, steamI = Sh.steam ?? 0.7;
+    for (const pf of steamPuffs) {
+      const cyc = (f / 30 * 0.14 * pf.sp + pf.ph) % 1;
+      pf.m.visible = steamI > 0.03;
+      pf.m.position.set(pf.x + Math.sin(f * 0.02 + pf.ph * 9) * 0.35, 0.35 + cyc * 2.6, pf.z);
+      const sc = pf.sc * (0.55 + cyc * 1.15);
+      pf.m.scale.set(sc * 1.5, sc * 0.55, sc);
+      pf.mat.opacity = Math.sin(cyc * Math.PI) * 0.34 * steamI;
+    }
+    for (const bb of bubblePool) {
+      const cyc = (f / 30 * 0.9 + bb.ph) % 1;
+      const sc = 0.5 + Math.sin(cyc * Math.PI) * 1.1 * (0.4 + steamI * 0.6);
+      bb.m.scale.set(sc, sc * 0.55, sc);
+    }
+    SM.fault.opacity = 0.9 * (Sh.fault || 0);
+    SM.rain.opacity = 0.55 * (Sh.rain || 0);
+    for (const rs of rainStreaks) {
+      rs.m.visible = (Sh.rain || 0) > 0.03;
+      const cyc = (f / 30 * 0.85 + rs.ph) % 1;
+      rs.m.position.set(rs.x + cyc * 1.4, 6.5 - cyc * 6.5, rs.z);
+    }
+    if (probeNeedle) probeNeedle.rotation.z = 2.25 - (Sh.temp ?? 0.86) * 4.5;
+    shanayLight.intensity = 5 * warmF + 6 * (Sh.fault || 0);
+  } else shanayLight.intensity = 0;
   if (S.marrakech) {
     if (S.cups7) S.cups7.forEach((c, i) => { const g = cupMeshes[i]; if (!g) return;
       g.visible = true; g.position.set(c.x - MX, 1.5 + (c.lift || 0), c.z); });
@@ -1637,7 +1812,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.rainGalau;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.rainGalau;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);

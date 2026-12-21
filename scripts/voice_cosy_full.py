@@ -538,6 +538,88 @@ elif _cfg.get("sfx") == "countit":
     steam = hp_fast(noise(d), 3000) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.4 * 0.13
     place(sfx, steam.astype(np.float32), _st)
     print("countit cue ok", flush=True)
+elif _cfg.get("sfx") == "shanay":
+    # Shanay-Timpishka (22 Des): hutan Amazon + desis uap + gelembung hot
+    # spring persis kata bernama, hujan persis "Rain", rumble panas bumi,
+    # whoosh air naik. Tanpa bed melodis.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def hiss(t0, d=1.8, gain=0.13):
+        n = int(d * SR); t = np.arange(n) / SR
+        sig = hp_fast(noise(d), 3000) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.4 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def bubbling(t0, d=3.5, gain=0.16):
+        rng = np.random.default_rng(41)
+        for _ in range(int(d * 7)):
+            bt = t0 + rng.random() * d
+            f0 = 300 + rng.random() * 700
+            bd = 0.09 + rng.random() * 0.08
+            n = int(bd * SR); t = np.arange(n) / SR
+            sig = np.sin(2 * np.pi * (f0 + 500 * t / bd) * t) * np.exp(-t * 26) * gain
+            place(sfx, sig.astype(np.float32), bt)
+    def bird(t0, f0=2900, gain=0.04):
+        for k, dt in enumerate([0.0, 0.32]):
+            d = 0.2; n = int(d * SR); t = np.arange(n) / SR
+            chirp = np.sin(2*np.pi*(f0+600*np.sin(2*np.pi*7*t))*t) * np.exp(-t*11) * gain
+            place(sfx, chirp.astype(np.float32), t0 + dt)
+    def insects(t0, d, gain=0.028):
+        n = int(d * SR); t = np.arange(n) / SR
+        s_ = np.sin(2*np.pi*4300*t) * (0.5 + 0.5*np.sin(2*np.pi*13*t)) ** 2
+        place(sfx, (s_ * np.sin(np.pi*np.minimum(1, t/d))**1.2 * gain).astype(np.float32), t0)
+    def stream(t0, d=4.5, gain=0.09):
+        n = int(d * SR); t = np.arange(n) / SR
+        sig = lp_fast(noise(d), 1600) * np.sin(np.pi*np.minimum(1, t/d))**1.2 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def beep(t0, freq=1560, gain=0.09):
+        d = 0.14; n = int(d * SR); t = np.arange(n) / SR
+        place(sfx, (np.sin(2*np.pi*freq*t) * np.exp(-t*20) * gain).astype(np.float32), t0)
+    def whoosh(t0, gain=0.22, dur=0.7):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 4200), 700) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # ambience hutan pelan di bawah dialog (burung + serangga, bukan musik)
+    for tt in [0.8, 6.5, 12.0, 22.5, 33.0, 44.0, 55.0, 66.0, 74.5]:
+        bird(tt, 2400 + (int(tt * 10) % 5) * 220)
+    insects(1.0, 9.0); insects(28.0, 9.0); insects(58.0, 9.0)
+    hiss(max(0.0, W("l01", "eighty-six") - 0.2), 2.2, 0.15)   # hook: desis uap
+    bubbling(W("l01", "river"), 3.0, 0.12)
+    hiss(W("l02", "boiling"), 2.0, 0.14)
+    bubbling(W("l03", "boiled"), 2.5, 0.11)
+    for opt in ["volcano", "sun", "faults"]:
+        place(sfx, tick(), W("l04", opt), 0.45)
+    stream(W("l05", "stream"), 4.5, 0.10)                     # hulu 27C tenang
+    bubbling(W("l06", "springs"), 4.0, 0.17)                  # hot spring masuk
+    hiss(W("l06", "dangerous"), 1.6, 0.12)
+    beep(W("l07", "ninety-nine"), 1560, 0.10)                 # probe 99,1C
+    beep(W("l07", "ninety-nine") + 0.22, 1560, 0.08)
+    bubbling(W("l07", "spring"), 3.5, 0.15)
+    bird(W("l08", "legend"), 2100, 0.045)
+    whoosh(W("l09", "real"), 0.2, 0.8); hiss(W("l09", "real") + 0.3, 1.8, 0.12)
+    # hujan persis kata Rain: patter noise highpass
+    _rt = W("l10", "Rain"); d = 4.2; n = int(d * SR); t = np.arange(n) / SR
+    rain_sig = hp_fast(noise(d), 2400) * np.sin(np.pi*np.minimum(1, t/d))**1.3 * 0.11
+    place(sfx, rain_sig.astype(np.float32), _rt)
+    place(sfx, rumble(3.4, 0.34), W("l11", "underground") - 0.2)  # panas bumi
+    whoosh(W("l12", "rises"), 0.24, 0.9)                      # air naik lagi
+    bubbling(W("l12", "springs"), 3.5, 0.15); hiss(W("l12", "river"), 1.8, 0.12)
+    place(sfx, tick(), W("l13", "magma"), 0.4)
+    place(sfx, tick(), W("l13", "volcano"), 0.4)
+    hiss(W("l13", "rising"), 2.0, 0.13)
+    hiss(W("l14", "touch"), 1.6, 0.11)                        # peringatan panas
+    # teaser odd-one-out: 3 kicau sama + 1 beda nada (yang berbohong)
+    for i, fq in enumerate([2600, 2600, 2600, 1750]):
+        bird(T.get("l15", 74.0) + 0.4 + i * 0.55, fq, 0.05)
+    print("shanay cue ok", flush=True)
 elif _cfg.get("sfx") == "museum":
     # Kuis spot-the-difference museum (19 Des): narator DIAM fase cari,
     # tick jam tiap detik countdown 5->1, thump mask, ding reveal ring,
