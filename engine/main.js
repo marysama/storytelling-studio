@@ -1453,7 +1453,7 @@ let probeNeedle = null;
     rainStreaks.push({ m, x: (r() - 0.5) * 22, z: 6 - r() * 26, ph: r() });
   }
   // anchor: probe termometer di tepi depan kiri — tiang masuk air + dial bulat
-  const probe = new THREE.Group(); probe.position.set(-2.45, 0, 4.35); shanay.add(probe);
+  const probe = new THREE.Group(); probe.position.set(-2.12, 0, 4.35); shanay.add(probe);
   SB(0.09, 1.9, 0.09, SM.probeMetal, 0, 0.75, 0, probe);
   SB(0.5, 0.09, 0.09, SM.wood, 0, 1.62, 0, probe);
   const dial = add(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 24), SM.dial, 0, 1.95, 0, probe);
