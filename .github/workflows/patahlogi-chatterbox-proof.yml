@@ -17,7 +17,7 @@ jobs:
       - name: Install
         run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers==4.46.3 diffusers==0.29.0 conformer==0.3.2 resemble-perth==1.0.1 safetensors==0.5.3 pykakasi==2.3.0 omegaconf pyloudnorm spacy-pkuseg soundfile librosa==0.11.0 huggingface_hub
+          pip install -q transformers==4.46.3 diffusers==0.29.0 conformer==0.3.2 resemble-perth==1.0.1 safetensors==0.5.3 pykakasi==2.3.0 omegaconf pyloudnorm spacy-pkuseg soundfile librosa==0.11.0 onnx==1.16.2 huggingface_hub
           pip install -q --no-deps s3tokenizer==0.2.0 chatterbox-tts==0.1.4
       - name: Render proof
         run: python scripts/patahlogi_chatterbox_el_proof.py
