@@ -1477,10 +1477,10 @@ shanayLight.position.set(SX, 2.6, 3.2); scene.add(shanayLight);
 const OX = 420;
 const oddone = new THREE.Group(); oddone.position.set(OX, 0, 0); world.add(oddone);
 const OM = {
-  ground: toon({ color: '#b8894a' }), groundLite: toon({ color: '#c99a58' }),
-  grass: toon({ color: '#d9a84e' }), grassDry: toon({ color: '#e8c476' }),
-  trunk: toon({ color: '#5a4030' }), canopy: toon({ color: '#5e7a3a' }),
-  canopyLite: toon({ color: '#72924a' }), hill: toon({ color: '#8a6a52' }),
+  ground: toon({ color: '#c99a58' }), groundLite: toon({ color: '#dda868' }),
+  grass: toon({ color: '#a89a4a' }), grassDry: toon({ color: '#c4b45e' }),
+  trunk: toon({ color: '#5a4030' }), canopy: toon({ color: '#72924a' }),
+  canopyLite: toon({ color: '#8aa85e' }), hill: toon({ color: '#8a6a52' }),
   hillFar: toon({ color: '#a07a5e' }), wall: toon({ color: '#f0e2c4' }),
   roof: toon({ color: '#9a5a3a' }), wood: toon({ color: '#6b4a2f' }),
   dark: toon({ color: '#2e2118' }), rock: toon({ color: '#8a7a68' }),
@@ -1524,7 +1524,7 @@ const OB = (w,h,d,mat,x,y,z,parent=oddone,opts={}) => add(tbox(w,h,d,2), mat, x,
   for (let i = 0; i < 150; i++) {
     const x = (r() - 0.5) * 40, z = 7 - r() * 30;
     if (Math.abs(x) < 3.2 && z > -6) continue;
-    const h = 0.4 + r() * 0.55;
+    const h = 0.3 + r() * 0.4;
     const tuft = add(new THREE.ConeGeometry(0.16 + r() * 0.14, h, 6), i % 3 ? OM.grass : OM.grassDry, x, h / 2, z, oddone, { cast: false });
     tuft.rotation.z = (r() - 0.5) * 0.35;
   }

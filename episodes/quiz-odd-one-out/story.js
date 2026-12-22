@@ -26,7 +26,7 @@ export const SHOTS = [
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 export const LIGHTS = {
-  dusk: { az: 95, el: 22, sky: '#8a6a7a', ground: '#5a4030', hemi: 0.72, sun: '#ffb45e', sunI: 1.55, fog: '#4a3040', fogNear: 30, fogFar: 125, skyTop: '#2a2a52', skyHor: '#e88a4e', sunDisc: '#ffd9a8', sunSize: 0.004, sat: 1.14, gain: '#ffe8d8', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.24, shadowExt: 16 },
+  dusk: { az: 95, el: 22, sky: '#8a6a7a', ground: '#5a4030', hemi: 0.88, sun: '#ffc478', sunI: 1.6, fog: '#6a4250', fogNear: 30, fogFar: 125, skyTop: '#3a3a6e', skyHor: '#f0a05e', sunDisc: '#ffd9a8', sunSize: 0.004, sat: 1.14, gain: '#ffe8d8', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.24, shadowExt: 16 },
   duskWarm: { az: 100, el: 18, sky: '#7a5a6e', ground: '#52382c', hemi: 0.68, sun: '#ff9a4e', sunI: 1.45, fog: '#422a38', fogNear: 30, fogFar: 120, skyTop: '#241f4a', skyHor: '#d97a44', sunDisc: '#ffd9a8', sunSize: 0.005, sat: 1.16, gain: '#ffe2cc', waterDeep: '#14424e', waterShal: '#1a5464', glint: '#ffd76a', vig: 0.25, shadowExt: 16 },
   teaser: { az: 80, el: 26, sky: '#9a7a8a', ground: '#4e3428', hemi: 0.76, sun: '#ffb45e', sunI: 1.5, fog: '#3e2a3a', fogNear: 28, fogFar: 120, skyTop: '#33254e', skyHor: '#e89a6a', sunDisc: '#ffd9a8', sunSize: 0.004, sat: 1.14, gain: '#ffe8d8', waterDeep: '#7a2a3a', waterShal: '#a83a4a', glint: '#ffd76a', vig: 0.24, shadowExt: 16 },
 };
@@ -91,12 +91,12 @@ export const actorsAt = (f, T) => {
   const oo = { seed: 307, blink: blinkAt(f, 307), bob: q(id.bob * 0.5, 3), tilt: q(id.tilt * 0.5, 1), headTilt: q(id.headTilt * 0.5, 1), ...pose };
   const oo2 = { seed: 311, blink: blinkAt(f, 311), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1),
     expr: think ? 'worried' : 'smile', L: 'hip', R: think ? 'point' : 'belly', look: 0.45 };
-  const sc = think || S.grp.endsWith('rev') ? 0.62 : 0.84;
+  const sc = think || S.grp.endsWith('rev') ? 0.68 : 0.88;
   return [
     { key: 'slead' + JSON.stringify(oo), draw: (p) => T.charL(p, 'safariLead', oo),
-      x: 417.9, y: 0, z: 3.4, s: sc, tint: '#ffe8d8', ground: 0 },
+      x: 418.35, y: 0, z: 3.4, s: sc, tint: '#ffe8d8', ground: 0 },
     { key: 'svet' + JSON.stringify(oo2), draw: (p) => T.charL(p, 'safariVet', oo2),
-      x: 422.1, y: 0, z: 3.2, s: sc * 0.96, tint: '#ffe2cc', ground: 0 },
+      x: 421.65, y: 0, z: 3.2, s: sc * 0.96, tint: '#ffe2cc', ground: 0 },
   ];
 };
 
@@ -347,11 +347,15 @@ const drawPanel = (g, x, y, w, h, animal, letter, ph, state, pop) => {
   g.fillText(letter, 42, 44);
   // hewan
   g.save(); g.translate(w / 2, 152); g.scale(0.82, 0.82); ANIMALS[animal.kind](g, ph); g.restore();
-  // nama + klaim
-  g.fillStyle = '#ffffff'; g.font = '900 27px Arial';
+  // nama + klaim (font menyusut supaya tidak overflow panel)
+  const fit = (text, base) => { let sz = base;
+    g.font = `900 ${sz}px Arial`;
+    while (g.measureText(text).width > w - 28 && sz > 16) { sz -= 2; g.font = `900 ${sz}px Arial`; } };
+  g.fillStyle = '#ffffff'; fit(animal.name, 27);
   g.fillText(animal.name, w / 2, 272);
-  g.fillStyle = '#ffd76a'; g.font = '900 36px Arial';
+  g.fillStyle = '#ffd76a'; fit(animal.claim[0], 36);
   g.fillText(animal.claim[0], w / 2, 316);
+  fit(animal.claim[1], 36);
   g.fillText(animal.claim[1], w / 2, 358);
   if (state === 'liar') { // X merah besar
     g.strokeStyle = '#ff4a3a'; g.lineWidth = 22; g.lineCap = 'round';
@@ -401,19 +405,19 @@ const drawHook = (rel) => (p) => {
   g.fillStyle = 'rgba(16,30,44,0.94)'; g.strokeStyle = '#ffd76a'; g.lineWidth = 8;
   g.beginPath(); g.roundRect(24, 90, 552, 700, 40); g.fill(); g.stroke();
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#ffffff'; g.font = '900 64px Arial';
+  g.fillStyle = '#ffffff'; g.font = '900 56px Arial';
   g.fillText('FOUR ANIMALS.', 300, 178);
-  g.fillStyle = '#ff4a3a'; g.font = '900 84px Arial';
+  g.fillStyle = '#ff4a3a'; g.font = '900 68px Arial';
   g.fillText('ONE IS LYING.', 300, 262);
   const kinds = ['octopus', 'koala', 'jellyfish', 'chameleon'];
   kinds.forEach((kind, i) => {
-    const x = 92 + (i % 2) * 416, y = 430 + Math.floor(i / 2) * 250;
+    const x = 138 + (i % 2) * 324, y = 430 + Math.floor(i / 2) * 250;
     const pop = Math.min(1, Math.max(0, (rel - i * 8) / 10));
     if (pop <= 0) return;
     g.save(); g.translate(x, y); g.scale(0.72 * pop, 0.72 * pop);
     ANIMALS[kind](g, rel / 30 + i * 2.1); g.restore();
-    ell(g, x + 96, y - 88, 30, 30, '#ffd76a', INK, 5);
-    g.fillStyle = INK; g.font = '900 42px Arial'; g.fillText('?', x + 96, y - 86);
+    ell(g, x + 84, y - 88, 30, 30, '#ffd76a', INK, 5);
+    g.fillStyle = INK; g.font = '900 42px Arial'; g.fillText('?', x + 84, y - 86);
   });
   g.restore();
 };
@@ -493,13 +497,13 @@ const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1]
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [], rel = f - S.a;
   const qrel = Math.floor(rel / 3) * 3; // kuantisasi redraw kartu tiap 3 frame
-  if (S.grp === 'hook') out.push(FX('hook' + qrel, drawHook(qrel), [420, 1.35, 1.2], 3.55, { alpha: 0.98, order: 7 }));
+  if (S.grp === 'hook') out.push(FX('hook' + qrel, drawHook(qrel), [420, 1.8, 1.2], 3.1, { alpha: 0.98, order: 7 }));
   if (S.grp === 'open') out.push(FX('cardopen', drawCard('SPOT THE LIAR', 'three rounds'), [420, 4.6, 1.6], 1.7, { alpha: 0.97, order: 7 }));
   for (const r of ['r1', 'r2', 'r3']) {
-    if (S.grp === r + 'think') out.push(FX(r + 'think' + qrel, drawRound(r, qrel, false), [420, 1.35, 1.2], 3.55, { alpha: 0.98, order: 7 }));
-    if (S.grp === r + 'rev') out.push(FX(r + 'rev' + qrel, drawRound(r, qrel, true), [420, 1.35, 1.2], 3.55, { alpha: 0.98, order: 7 }));
+    if (S.grp === r + 'think') out.push(FX(r + 'think' + qrel, drawRound(r, qrel, false), [420, 1.8, 1.2], 3.1, { alpha: 0.98, order: 7 }));
+    if (S.grp === r + 'rev') out.push(FX(r + 'rev' + qrel, drawRound(r, qrel, true), [420, 1.8, 1.2], 3.1, { alpha: 0.98, order: 7 }));
   }
-  if (S.grp === 'science') out.push(FX('science' + qrel, drawScience(qrel), [420, 1.7, 1.2], 3.4, { alpha: 0.98, order: 7 }));
-  if (S.grp === 'tomorrow') out.push(FX('tomorrow' + qrel, drawTomorrow(qrel), [420, 1.5, 1.2], 3.5, { alpha: 0.98, order: 7 }));
+  if (S.grp === 'science') out.push(FX('science' + qrel, drawScience(qrel), [420, 2.0, 1.2], 3.05, { alpha: 0.98, order: 7 }));
+  if (S.grp === 'tomorrow') out.push(FX('tomorrow' + qrel, drawTomorrow(qrel), [420, 1.9, 1.2], 3.1, { alpha: 0.98, order: 7 }));
   return out;
 };
