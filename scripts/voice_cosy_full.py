@@ -620,6 +620,56 @@ elif _cfg.get("sfx") == "shanay":
     for i, fq in enumerate([2600, 2600, 2600, 1750]):
         bird(T.get("l15", 74.0) + 0.4 + i * 0.55, fq, 0.05)
     print("shanay cue ok", flush=True)
+elif _cfg.get("sfx") == "oddone":
+    # Kuis odd-one-out Nairobi (23 Des): narator DIAM fase think, pop panel
+    # hewan muncul bertahap, tick timer 6..1 tiap detik, ding+buzz reveal
+    # pembohong, ambience savana senja (burung + serangga pelan), rumble
+    # janji danau batu. Tanpa bed melodis. Frame persis story.js: think
+    # mulai 165/465/765 (7 dtk), reveal 375/675/975.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    def pop_o(t0, f0=520, gain=0.34):
+        d = 0.18; n = int(d * SR); t = np.arange(n) / SR
+        sig = np.sin(2 * np.pi * (f0 + 500 * t / d) * t) * np.exp(-t * 20) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def ding_o(t0, freq=1320, gain=0.18):
+        d = 0.8; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2 * t)) * np.exp(-t * 6) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def buzz_o(t0, gain=0.16):
+        d = 0.42; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * 185 * t) + 0.6 * np.sin(2 * np.pi * 370 * t)) \
+            * np.sin(np.pi * t / d) ** 1.2 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def bird_o(t0, f0=2600, gain=0.035):
+        for dt in [0.0, 0.3]:
+            d = 0.18; n = int(d * SR); t = np.arange(n) / SR
+            chirp = np.sin(2*np.pi*(f0+500*np.sin(2*np.pi*7*t))*t) * np.exp(-t*12) * gain
+            place(sfx, chirp.astype(np.float32), t0 + dt)
+    def insects_o(t0, d, gain=0.02):
+        n = int(d * SR); t = np.arange(n) / SR
+        s_ = np.sin(2*np.pi*4400*t) * (0.5 + 0.5*np.sin(2*np.pi*12*t)) ** 2
+        place(sfx, (s_ * np.sin(np.pi*np.minimum(1, t/d))**1.2 * gain).astype(np.float32), t0)
+    # ambience savana senja pelan di bawah dialog
+    for tt in [1.2, 8.0, 17.5, 27.0, 36.5]:
+        bird_o(tt, 2300 + (int(tt * 10) % 5) * 200)
+    insects_o(0.5, 12.0); insects_o(20.0, 12.0); insects_o(34.0, 9.0)
+    # hook: 4 pop hewan + buzz persis "lying"
+    for i in range(4):
+        pop_o((8 + i * 8) / 30, 460 + i * 90, 0.3)
+    buzz_o(T.get("l01", 0.2) + 1.35, 0.13)
+    ding_o(T.get("l02", 3.2) + 1.6, 980, 0.12)          # "Spot the liar"
+    for a in (165, 465, 765):                            # tiap ronde think
+        for i in range(4):                               # panel muncul bertahap
+            pop_o((a + i * 12) / 30, 500 + i * 80, 0.32)
+        for k in range(6):                               # timer 6..1
+            place(sfx, tick(), (a + 35 + k * 35) / 30, 0.8 if k == 5 else 0.55)
+    for a in (375, 675, 975):                            # reveal pembohong
+        ding_o(a / 30, 1320, 0.18)
+        buzz_o(a / 30 + 0.12, 0.15)
+        place(sfx, knock(0.35, 120), a / 30 + 0.3)
+    ding_o(T.get("l08", 35.7) + 3.2, 880, 0.12)          # "illusory truth effect"
+    place(sfx, rumble(1.8, 0.3), T.get("l09", 40.7) + 0.5)  # janji danau batu
+    print("oddone cue ok", flush=True)
 elif _cfg.get("sfx") == "museum":
     # Kuis spot-the-difference museum (19 Des): narator DIAM fase cari,
     # tick jam tiap detik countdown 5->1, thump mask, ding reveal ring,

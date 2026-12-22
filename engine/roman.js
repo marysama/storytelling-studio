@@ -413,6 +413,11 @@ export const CHARL = {
   shanayLead:   { skin:'#b97a4e', skinSh:'#9c6238', hair:'#171008', style:'jungle', shirt:'#f0e2c4', pants:'#2e4a3a', vest:'#e86a1e', faceW:0.94, blush:'#c47a52', boots:'#3a2a1e' },
   shanayGuide:  { skin:'#8a5a36', skinSh:'#71482a', hair:'#1c120c', beard:'#2a1c12', style:'guide', cap:'#c23a2a', shirt:'#2e7a4a', pants:'#6b5636', faceW:0.92, blush:'#a86844', boots:'#2e2118' },
   museumGuard:  { skin:'#d9a878', skinSh:'#bc8858', hair:'#8a8078', beard:'#a89e92', style:'guard', shirt:'#26356e', pants:'#1c2438', glasses:true, faceW:0.9, blush:'#d48a62', boots:'#241c16' },
+  // Odd-one-out Nairobi (23 Des 2026): ranger + dokter hewan BARU.
+  // Lead: locs terikat ke atas + anting emas + kemeja coral + rompi olive;
+  // vet: turban teal + janggut + kacamata + kemeja krem + stetoskop.
+  safariLead:   { skin:'#5d3822', skinSh:'#4a2c1a', hair:'#120c08', style:'locs', shirt:'#e85a4a', pants:'#4a4238', vest:'#6e7a42', faceW:0.94, blush:'#8a4a3a', boots:'#3a2a1e' },
+  safariVet:    { skin:'#b97a4e', skinSh:'#9c6238', hair:'#1c120c', beard:'#241610', style:'vet', shirt:'#f0e6d2', pants:'#3a4a5e', glasses:true, faceW:0.92, blush:'#c47a52', boots:'#2e2118' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
   return `rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`;};
@@ -479,6 +484,13 @@ export const charL=(p,key,opts={})=>{
     ell(cx-bw*0.48,shoY+hgt*0.09,8,8,'#26356e');
     rr(cx-bw*0.98,hipY-hgt*0.035,bw*1.96,hgt*0.045,8,'#141c30',INK,3);
     rr(cx-20,hipY-hgt*0.032,40,hgt*0.04,6,'#c8922e',INK,3); }
+  if(O.style==='vet'){ // stetoskop melingkar leher + dada logam
+    g.strokeStyle='#26356e'; g.lineWidth=11; g.beginPath();
+    g.moveTo(cx-bw*0.42,shoY+hgt*0.01);
+    g.quadraticCurveTo(cx-bw*0.5,shoY+hgt*0.2,cx-bw*0.12,shoY+hgt*0.22);
+    g.quadraticCurveTo(cx+bw*0.3,shoY+hgt*0.24,cx+bw*0.42,shoY+hgt*0.05); g.stroke();
+    ell(cx+bw*0.44,shoY+hgt*0.1,21,21,'#c8d4e8',INK,4);
+    ell(cx+bw*0.44,shoY+hgt*0.1,10,10,'#7d8aa0'); }
   // toghu (elder Nyos): pita sulam kuning/merah/putih di kerah V + kelim + garis tengah
   if(O.style==='toghu'){ const bands=['#f2c230','#c23a2a','#f6eedd'];
     bands.forEach((col,i)=>{ g.strokeStyle=col; g.lineWidth=9-i*2; g.beginPath();
@@ -632,6 +644,26 @@ export const charL=(p,key,opts={})=>{
     g.fillStyle=O.cap;g.fill();g.strokeStyle=INK;g.lineWidth=5;g.stroke();
     ell(cx+r*0.95,headCy-r*0.5,r*0.55,r*0.13,O.cap,INK,4);
     ell(cx,headCy-r*0.86,r*0.12,r*0.12,'#f2c230',INK,3); }
+  if(O.style==='locs'){ // locs terikat ke atas: gumpalan di puncak + untaian samping + anting emas
+    for(let i=0;i<7;i++){ const a=i/6*Math.PI;
+      ell(cx+Math.cos(a)*r*0.52,headCy-r*0.98-Math.sin(a)*r*0.3,r*0.24,r*0.24,hair,INK,3.5); }
+    ell(cx,headCy-r*1.18,r*0.3,r*0.28,hair,INK,4);
+    for(const sgn of [-1,1]) for(let i=0;i<4;i++)
+      ell(cx+sgn*r*0.9,headCy-r*0.42+i*r*0.34,r*0.17,r*0.2,hair,INK,3.5);
+    g.beginPath();g.ellipse(cx,headCy-r*0.5,r*faceW*0.98,r*0.56,0,Math.PI*1.04,Math.PI*1.96);
+    g.strokeStyle=hair;g.lineWidth=r*0.26;g.stroke();
+    for(const sgn of [-1,1]){ g.beginPath();g.ellipse(cx+sgn*r*0.94,headCy+r*0.42,r*0.11,r*0.16,0,0,7);
+      g.strokeStyle='#f2c230';g.lineWidth=r*0.055;g.stroke(); } }
+  if(O.style==='vet'){ // janggut + turban teal berlipat + simpul depan
+    g.beginPath();g.ellipse(cx,headCy+r*0.58,r*0.6,r*0.55,0,0,Math.PI);
+    g.fillStyle=O.beard||'#241610';g.fill();
+    g.beginPath();g.ellipse(cx,headCy-r*0.62,r*faceW*1.08,r*0.72,0,Math.PI*0.98,Math.PI*2.02);
+    g.closePath(); g.fillStyle='#146b6e'; g.fill(); g.strokeStyle=INK; g.lineWidth=5; g.stroke();
+    for(let i=0;i<3;i++){ g.beginPath();
+      g.ellipse(cx,headCy-r*0.62,r*faceW*(1.08-i*0.16),r*(0.72-i*0.15),0,Math.PI*1.08,Math.PI*1.92);
+      g.strokeStyle=i%2?'#0e5457':'#1e8a8e'; g.lineWidth=r*0.09; g.stroke(); }
+    ell(cx,headCy-r*1.3,r*0.2,r*0.17,'#146b6e',INK,4);
+    ell(cx,headCy-r*0.92,r*0.11,r*0.11,'#f2c230',INK,3); }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){
