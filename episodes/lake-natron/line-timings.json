@@ -6,11 +6,11 @@
   "text": "This lake turns animals to stone. Almost.",
   "who": "narrator",
   "instruct": "请用惊奇而克制，像目击者低声报告，最后一个词带转折的语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 38.1,
-  "dur_s": 3.67,
+  "gen_s": 60.0,
+  "dur_s": 3.29,
   "start_s": 0.2,
-  "end_s": 3.87,
-  "end_frame": 116
+  "end_s": 3.49,
+  "end_frame": 105
  },
  {
   "id": "l02",
@@ -19,11 +19,11 @@
   "text": "Stone, salt, or soda? Pick one. Answer in twenty seconds.",
   "who": "narrator",
   "instruct": "请用明亮带挑战、邀请观众下注猜测的语气说一句话，三个选项分明，语速正常偏快，不要拖长停顿。",
-  "gen_s": 43.9,
-  "dur_s": 4.63,
+  "gen_s": 68.8,
+  "dur_s": 4.14,
   "start_s": 5.2,
-  "end_s": 9.83,
-  "end_frame": 295
+  "end_s": 9.34,
+  "end_frame": 280
  },
  {
   "id": "l03",
@@ -32,24 +32,24 @@
   "text": "Lake Natron, Tanzania. Its water can reach pH ten point five.",
   "who": "narrator",
   "instruct": "请用平静清晰、数字清楚的讲解语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 45.6,
-  "dur_s": 4.88,
+  "gen_s": 70.4,
+  "dur_s": 4.37,
   "start_s": 10.2,
-  "end_s": 15.08,
-  "end_frame": 452
+  "end_s": 14.57,
+  "end_frame": 437
  },
  {
   "id": "l04",
   "ref": "episodes/lake-natron/ref-narrator.flac",
-  "start_frame": 460,
+  "start_frame": 456,
   "text": "And sixty degrees. It can burn skin and eyes.",
   "who": "narrator",
   "instruct": "请用警告但克制、逐渐紧张的语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 36.2,
-  "dur_s": 3.18,
-  "start_s": 15.33,
-  "end_s": 18.51,
-  "end_frame": 555
+  "gen_s": 55.7,
+  "dur_s": 2.86,
+  "start_s": 15.2,
+  "end_s": 18.06,
+  "end_frame": 542
  },
  {
   "id": "l05",
@@ -58,11 +58,11 @@
   "text": "But no living animal turns to stone here.",
   "who": "narrator",
   "instruct": "请用坚定纠正误解、短句有力的语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 31.8,
-  "dur_s": 2.44,
+  "gen_s": 49.2,
+  "dur_s": 2.19,
   "start_s": 20.2,
-  "end_s": 22.64,
-  "end_frame": 679
+  "end_s": 22.39,
+  "end_frame": 672
  },
  {
   "id": "l06",
@@ -71,11 +71,11 @@
   "text": "Animals that die on its shore get coated in sodium carbonate.",
   "who": "narrator",
   "instruct": "请用尊重克制、清晰讲解的语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 34.8,
-  "dur_s": 2.86,
+  "gen_s": 52.3,
+  "dur_s": 2.56,
   "start_s": 25.2,
-  "end_s": 28.06,
-  "end_frame": 842
+  "end_s": 27.76,
+  "end_frame": 833
  },
  {
   "id": "l07",
@@ -84,36 +84,36 @@
   "text": "They dry out. They do not rot. They look like statues.",
   "who": "narrator",
   "instruct": "请用低沉克制、短句停顿、带敬畏的语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 49.9,
-  "dur_s": 5.38,
+  "gen_s": 74.2,
+  "dur_s": 4.86,
   "start_s": 30.2,
-  "end_s": 35.58,
-  "end_frame": 1067
+  "end_s": 35.06,
+  "end_frame": 1052
  },
  {
   "id": "l08",
   "ref": "episodes/lake-natron/ref-narrator.flac",
-  "start_frame": 1075,
+  "start_frame": 1059,
   "text": "Yet this deadly lake hatches about seventy-five percent of the world's lesser flamingos.",
   "who": "narrator",
   "instruct": "请用惊喜释然、充满生机与敬畏的语气说一句话，数字清楚，语速正常偏快，不要拖长停顿。",
-  "gen_s": 44.9,
-  "dur_s": 4.63,
-  "start_s": 35.83,
-  "end_s": 40.46,
-  "end_frame": 1214
+  "gen_s": 67.5,
+  "dur_s": 4.15,
+  "start_s": 35.31,
+  "end_s": 39.46,
+  "end_frame": 1184
  },
  {
   "id": "l09",
   "ref": "episodes/lake-natron/ref-narrator.flac",
-  "start_frame": 1221,
+  "start_frame": 1206,
   "text": "Stone? No. Soda. Tomorrow: higher or lower, one round, no mercy.",
   "who": "narrator",
   "instruct": "请用明亮轻快、先揭晓答案再带挑战预告的语气说一句话，语速正常偏快，不要拖长停顿。",
-  "gen_s": 54.1,
-  "dur_s": 5.95,
-  "start_s": 40.71,
-  "end_s": 46.66,
-  "end_frame": 1400
+  "gen_s": 81.0,
+  "dur_s": 5.35,
+  "start_s": 40.2,
+  "end_s": 45.55,
+  "end_frame": 1367
  }
 ]
