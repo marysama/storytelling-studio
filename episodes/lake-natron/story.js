@@ -16,9 +16,26 @@ const G = [
   ['hook','day'],['pick','day'],['lake','day'],['burn','day'],['myth','day'],
   ['coat','day'],['statues','day'],['flamingo','golden'],['loop','day'],
 ];
-export const SHOTS = G.flatMap(([grp, light], i) => [1, 2].map((k) => ({
-  id: grp + k, grp, a: i * 150 + (k - 1) * 75, b: i * 150 + k * 75 - 1, light,
-})));
+export const SHOTS = [
+  { id: 'hook1', grp: 'hook', a: 0, b: 74, light: 'day' },
+  { id: 'hook2', grp: 'hook', a: 75, b: 149, light: 'day' },
+  { id: 'pick1', grp: 'pick', a: 150, b: 224, light: 'day' },
+  { id: 'pick2', grp: 'pick', a: 225, b: 299, light: 'day' },
+  { id: 'lake1', grp: 'lake', a: 300, b: 374, light: 'day' },
+  { id: 'lake2', grp: 'lake', a: 375, b: 449, light: 'day' },
+  { id: 'burn1', grp: 'burn', a: 450, b: 524, light: 'day' },
+  { id: 'burn2', grp: 'burn', a: 525, b: 599, light: 'day' },
+  { id: 'myth1', grp: 'myth', a: 600, b: 674, light: 'day' },
+  { id: 'myth2', grp: 'myth', a: 675, b: 749, light: 'day' },
+  { id: 'coat1', grp: 'coat', a: 750, b: 824, light: 'day' },
+  { id: 'coat2', grp: 'coat', a: 825, b: 899, light: 'day' },
+  { id: 'statues1', grp: 'statues', a: 900, b: 974, light: 'day' },
+  { id: 'statues2', grp: 'statues', a: 975, b: 1049, light: 'day' },
+  { id: 'flamingo1', grp: 'flamingo', a: 1050, b: 1124, light: 'golden' },
+  { id: 'flamingo2', grp: 'flamingo', a: 1125, b: 1199, light: 'golden' },
+  { id: 'loop1', grp: 'loop', a: 1200, b: 1274, light: 'day' },
+  { id: 'loop2', grp: 'loop', a: 1275, b: 1349, light: 'day' },
+];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const GRP = {}; for (const s of SHOTS) { const g = GRP[s.grp] || (GRP[s.grp] = { a: s.a, b: s.b });
   g.a = Math.min(g.a, s.a); g.b = Math.max(g.b, s.b); }
