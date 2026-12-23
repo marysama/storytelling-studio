@@ -1,0 +1,32 @@
+name: Proof Laras uji jeda + ganti voice
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan"
+        required: false
+        default: "proof-laras-jeda-voice"
+concurrency:
+  group: proof-laras-jeda-voice
+  cancel-in-progress: false
+jobs:
+  laras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install pocket-tts CPU
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install pocket-tts soundfile huggingface_hub numpy
+      - run: python scripts/proof_laras_jeda_voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-laras-jeda-voice
+          path: |
+            out/laras-jeda-voice/*.mp3
+            out/laras-jeda-voice/log.json
+          retention-days: 14
