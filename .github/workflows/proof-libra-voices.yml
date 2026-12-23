@@ -1,0 +1,34 @@
+name: Proof Libra TTS semua voice cowok (fakta ke sad)
+# 2026-12-23: user nilai omar luar biasa bagus, minta variasi voice.
+# 8 preset: nina sofia aliya maya (cewek), omar jon bob sam (cowok).
+# Render 4 cowok, potongan naskah user persis, file terpisah.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "proof-libra-voices"
+concurrency:
+  group: proof-libra-voices
+  cancel-in-progress: false
+jobs:
+  libra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Libra-TTS ONNX CPU
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "libra-tts[onnx] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip"
+          pip install soundfile numpy "tokenizers==0.22.1"
+      - name: Render 4 voice cowok fakta ke sad
+        run: python scripts/proof_libra_voices.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-libra-voices
+          path: out/libra-voices/
+          retention-days: 14
