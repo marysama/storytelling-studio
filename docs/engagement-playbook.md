@@ -169,3 +169,6 @@ lemah dua kali pensiun.
 - [ ] Full English, caption terbaca tanpa suara
 - [ ] Facebook: <=5 hashtag, tanpa link, tanpa watermark
 - [ ] Upload 02.00 WIB, balas komentar 24 jam pertama
+
+## UPDATE 23 Des 2026 — format baru (menggantikan durasi/pembuka/checklist lama yang bertentangan)
+User setuju format baru, jam posting tetap 02.00 WIB (uji 20.00 ditunda). Fenomena 42-48 dtk, kuis 30-35 dtk satu ronde; frame 0 objek mustahil + maks 3 kata (= cover), pembuka waktu/kota jadi caption detik 3-6 bukan narasi pembuka; prompt komentar A/B/C detik 3-8 + pin <1 jam setelah tayang; payoff/reveal di tengah, twist penutup; topik hanya terlihat mustahil dalam 1 frame; gate 48 jam stayed <30% mekanik pensiun, >45% + avg/durasi >50% masuk rotasi. Disclosure AI tetap Yes. Detail: workspace/proactivity/analisa-whoalab-23-des-2026.md, mulai Lake Natron tayang 24 Des 02.00 WIB.

@@ -670,6 +670,100 @@ elif _cfg.get("sfx") == "oddone":
     ding_o(T.get("l08", 35.7) + 3.2, 880, 0.12)          # "illusory truth effect"
     place(sfx, rumble(1.8, 0.3), T.get("l09", 40.7) + 0.5)  # janji danau batu
     print("oddone cue ok", flush=True)
+elif _cfg.get("sfx") == "natron":
+    # Lake Natron format baru (24 Des): angin kering pelan, crackle garam/
+    # kristal persis "stone" + "sodium carbonate", tick tiap opsi
+    # Stone/salt/soda, desis + gelembung di "sixty degrees"/"burn",
+    # senyap relatif + crack di "die", kepak sayap + panggilan flamingo
+    # berkelompok rendah (bukan melodi) di l08, whoosh loop l09.
+    # Tanpa bed musik melodis.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def crackle(t0, d=1.1, gain=0.16, seed=71):
+        """Kristal garam retak: rentetan klik highpass acak makin jarang."""
+        rng = np.random.default_rng(seed)
+        for _ in range(int(d * 26)):
+            bt = t0 + (rng.random() ** 1.4) * d
+            bd = 0.025 + rng.random() * 0.045
+            n = int(bd * SR); t = np.arange(n) / SR
+            sig = hp_fast(noise(bd), 3400) * np.exp(-t * 90) * gain * (0.5 + rng.random())
+            place(sfx, sig.astype(np.float32), bt)
+    def crack(t0, gain=0.34):
+        """Satu retakan kering tunggal (kata die): klik + badan kayu pendek."""
+        place(sfx, knock(gain, 150), t0)
+        crackle(t0 + 0.03, 0.5, 0.13, seed=73)
+    def hiss_n(t0, d=1.8, gain=0.13):
+        n = int(d * SR); t = np.arange(n) / SR
+        sig = hp_fast(noise(d), 3200) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.4 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def bubbling_n(t0, d=3.2, gain=0.15):
+        rng = np.random.default_rng(79)
+        for _ in range(int(d * 7)):
+            bt = t0 + rng.random() * d
+            f0 = 280 + rng.random() * 650
+            bd = 0.09 + rng.random() * 0.08
+            n = int(bd * SR); t = np.arange(n) / SR
+            sig = np.sin(2 * np.pi * (f0 + 460 * t / bd) * t) * np.exp(-t * 26) * gain
+            place(sfx, sig.astype(np.float32), bt)
+    def whoosh_n(t0, gain=0.22, dur=0.75):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 4200), 650) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def flamingo_calls(t0, d=4.2, gain=0.05):
+        """Panggilan kawanan lesser flamingo: chirp rendah berkelompok
+        acak (frekuensi/waktu jitter, BUKAN melodi) + kepak sayap."""
+        rng = np.random.default_rng(83)
+        for _ in range(int(d * 9)):
+            bt = t0 + rng.random() * d
+            f0 = 620 + rng.random() * 480
+            bd = 0.13 + rng.random() * 0.1
+            n = int(bd * SR); t = np.arange(n) / SR
+            chirp = np.sin(2 * np.pi * (f0 - 180 * t / bd
+                                        + 90 * np.sin(2 * np.pi * 17 * t)) * t) \
+                * np.sin(np.pi * t / bd) ** 1.3 * gain * (0.6 + rng.random() * 0.7)
+            place(sfx, chirp.astype(np.float32), bt)
+        for _ in range(7):  # kepak sayap: denyut noise lowpass
+            bt = t0 + rng.random() * d
+            bd = 0.22
+            n = int(bd * SR); t = np.arange(n) / SR
+            flap = lp_fast(noise(bd), 900) * np.sin(np.pi * t / bd) ** 2 * 0.16
+            place(sfx, flap.astype(np.float32), bt)
+    # angin kering Rift Valley pelan di bawah dialog (bukan musik)
+    wind = lp_fast(noise(DUR), 460)
+    wind = wind / (np.sqrt(np.mean(wind ** 2)) + 1e-9) * 0.006
+    place(sfx, wind.astype(np.float32), 0)
+    crackle(W("l01", "stone"), 1.2, 0.18)                    # hook: kristal garam
+    for opt in ["Stone", "salt", "soda"]:                    # taruhan A/B/C
+        place(sfx, tick(), W("l02", opt), 0.5)
+    crackle(W("l02", "Stone") + 0.05, 0.7, 0.1, seed=89)
+    place(sfx, tick(), W("l03", "pH"), 0.42)                 # kartu pH 10.5
+    bubbling_n(W("l03", "water"), 2.6, 0.1)
+    hiss_n(W("l04", "sixty"), 2.0, 0.15)                     # shallows 60C
+    bubbling_n(W("l04", "sixty"), 3.4, 0.16)
+    hiss_n(W("l04", "burn"), 1.5, 0.13)
+    crackle(W("l05", "stone"), 0.9, 0.12, seed=97)           # myth: koreksi kering
+    crack(W("l06", "die"))                                   # senyap relatif + crack
+    crackle(W("l06", "sodium"), 1.8, 0.17, seed=101)         # lapisan tumbuh
+    crackle(W("l07", "dry"), 1.4, 0.12, seed=103)
+    whoosh_n(W("l07", "statues"), 0.13, 1.1)                 # angin garam di deretan patung
+    flamingo_calls(W("l08", "hatches"), 4.4, 0.05)           # twist: kawanan hidup
+    whoosh_n(W("l08", "flamingos"), 0.18, 0.9)
+    crackle(W("l09", "Stone"), 0.8, 0.13, seed=107)          # loop ke frame 0
+    place(sfx, tick(), W("l09", "Soda"), 0.5)                # jawaban: soda
+    whoosh_n(W("l09", "Tomorrow"), 0.24, 0.85)               # teaser higher-or-lower
+    place(sfx, tick(), W("l09", "higher"), 0.45)
+    place(sfx, tick(), W("l09", "lower"), 0.45)
+    print("natron cue ok", flush=True)
 elif _cfg.get("sfx") == "museum":
     # Kuis spot-the-difference museum (19 Des): narator DIAM fase cari,
     # tick jam tiap detik countdown 5->1, thump mask, ding reveal ring,

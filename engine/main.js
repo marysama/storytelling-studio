@@ -1571,6 +1571,271 @@ const OB = (w,h,d,mat,x,y,z,parent=oddone,opts={}) => add(tbox(w,h,d,2), mat, x,
 const oddoneLight = new THREE.PointLight('#ffd9a0', 0, 16, 2);
 oddoneLight.position.set(OX, 2.8, 3.4); scene.add(oddoneLight);
 
+// ---------- Lake Natron stage (x=450): danau soda merah Tanzania ----------
+// Danau merah/oranye luas membujur menjauh, tepi garam putih retak di
+// foreground, patung burung putih kaku BESAR di tepi (anchor frame 0,
+// kontras putih vs merah), patung kecil lain di tepi, Ol Doinyo Lengai
+// kerucut di latar, akasia kering, flamingo pink massal di air dangkal,
+// uap/gelembung tipis di shallows. Patung TIDAK dianimasikan (kaku =
+// kontras hidup vs mati); air/flamingo/uap bergerak.
+// worldAt().natron {flamingo 0..1 fraksi kawanan tampak, steam 0..1,
+// crust 0..1 lapisan sodium carbonate tumbuh di patung hero + debu garam}.
+const TX = 450;
+const natron = new THREE.Group(); natron.position.set(TX, 0, 0); world.add(natron);
+const TM = {
+  dry: toon({ color: '#c9a06a' }), dryLite: toon({ color: '#dcbc86' }),
+  crust: toon({ color: '#f4ecd8' }), crustCream: toon({ color: '#e8d9b8' }),
+  crustPink: toon({ color: '#f0d4c4' }), crack: toon({ color: '#8a6a4e' }),
+  lakeDeep: new THREE.MeshBasicMaterial({ color: '#8e1f2a', fog: true }),
+  lakeMid: new THREE.MeshBasicMaterial({ color: '#b82e2e', fog: true }),
+  lakeShal: new THREE.MeshBasicMaterial({ color: '#d84a2e', fog: true }),
+  lakeEdge: new THREE.MeshBasicMaterial({ color: '#e86a3a', transparent: true, opacity: 0.75, fog: true }),
+  chalk: toon({ color: '#f6f0e2' }), chalkSh: toon({ color: '#ddd2bc' }),
+  chalkGrey: toon({ color: '#c9bda6' }), eyeDark: toon({ color: '#3a2e26' }),
+  trunk: toon({ color: '#6b4a34' }), deadWood: toon({ color: '#9a8874' }),
+  canopyDry: toon({ color: '#8a8a52' }), canopyDry2: toon({ color: '#a89a5e' }),
+  mount: toon({ color: '#7a6a5e' }), mountAsh: toon({ color: '#b8a894' }),
+  hill: toon({ color: '#a87e56' }), hillFar: toon({ color: '#bc9668' }),
+  rock: toon({ color: '#8a7a68' }),
+  flam: toon({ color: '#f28bb4' }), flamDark: toon({ color: '#d84a7e' }),
+  flamLeg: toon({ color: '#b83a5e' }), beak: toon({ color: '#f6eedd' }),
+  steam: new THREE.MeshBasicMaterial({ color: '#fff4e6', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+  bubble: new THREE.MeshBasicMaterial({ color: '#ffe8d8', transparent: true, opacity: 0.85, fog: true }),
+  dust: new THREE.MeshBasicMaterial({ color: '#fff8ea', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+};
+const TB = (w,h,d,mat,x,y,z,parent=natron,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const natronGlints = [], natronFlamingos = [], natronSteam = [],
+  natronBubbles = [], natronCrustBlobs = [], natronDust = [];
+{ const r = P.rng(503);
+  const g = add(new THREE.CircleGeometry(80, 40), TM.dry, 0, -0.04, -12, natron, { cast: false });
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
+  for (let i = 0; i < 34; i++) { // bercak tanah kering tersebar di luar danau
+    const sd = r() < 0.5 ? -1 : 1;
+    const q = noNd(add(new THREE.CircleGeometry(1.2 + r() * 3, 16), TM.dryLite,
+      sd * (9 + r() * 26), 0.005, 6 - r() * 40, natron, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.4;
+  }
+  // danau merah bergradasi: jauh gelap -> tengah merah -> shallows oranye.
+  // Tepi danau di z~2.4 (foreground = crust garam tempat cast/patung).
+  const lakePlane = (w, d, mat, y, z) => {
+    const m = noNd(add(new THREE.PlaneGeometry(w, d), mat, 0, y, z, natron, { cast: false }));
+    m.rotation.x = -Math.PI / 2; m.receiveShadow = true; return m;
+  };
+  lakePlane(90, 40, TM.lakeDeep, 0.015, -38);
+  lakePlane(72, 26, TM.lakeMid, 0.025, -17);
+  lakePlane(56, 13, TM.lakeShal, 0.035, -4.2);
+  lakePlane(48, 3.2, TM.lakeEdge, 0.045, 0.9);
+  // glint permukaan: strip tipis berkilau, opacity/posisi dianimasikan (shimmer)
+  for (let i = 0; i < 30; i++) {
+    const mat = new THREE.MeshBasicMaterial({ color: i % 3 ? '#ffd9a0' : '#fff0d8',
+      transparent: true, opacity: 0.25, fog: true, depthWrite: false });
+    const m = noNd(add(new THREE.PlaneGeometry(0.9 + r() * 2.2, 0.09), mat,
+      (r() - 0.5) * 30, 0.06, 1.2 - r() * 26, natron, { cast: false }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = (r() - 0.5) * 0.35;
+    natronGlints.push({ m, mat, x0: m.position.x, ph: r() });
+  }
+  // tepi garam: apron crust foreground + lempeng poligon retak menyebar
+  const apron = noNd(add(new THREE.PlaneGeometry(26, 7.5), TM.crustCream, 0, 0.02, 5.6, natron, { cast: false }));
+  apron.rotation.x = -Math.PI / 2; apron.receiveShadow = true;
+  for (let i = 0; i < 90; i++) {
+    const shore = i < 58; // mayoritas di foreground/tepi, sisanya menyusur tepi danau
+    const x = shore ? (r() - 0.5) * 22 : (r() < 0.5 ? -1 : 1) * (6.5 + r() * 9);
+    const z = shore ? 2.6 + r() * 6.4 : 2.2 - r() * 24;
+    const sc = 0.45 + r() * 1.15;
+    const plate = noNd(add(new THREE.CircleGeometry(sc, 5 + Math.floor(r() * 3)),
+      i % 4 === 0 ? TM.crustPink : (i % 2 ? TM.crust : TM.crustCream), x, 0.035 + r() * 0.02, z, natron, { cast: false }));
+    plate.rotation.x = -Math.PI / 2; plate.rotation.z = r() * 3; plate.scale.y = 0.62 + r() * 0.35;
+    plate.receiveShadow = true;
+  }
+  for (let i = 0; i < 42; i++) { // garis retak gelap di antara lempeng
+    const cr = noNd(TB(0.7 + r() * 1.6, 0.025, 0.07, TM.crack,
+      (r() - 0.5) * 20, 0.05, 2.8 + r() * 6, natron, { cast: false }));
+    cr.rotation.y = r() * 3;
+  }
+  for (let i = 0; i < 26; i++) { // kristal garam kecil berkilau di tepi
+    const c = add(new THREE.ConeGeometry(0.09 + r() * 0.1, 0.22 + r() * 0.3, 5),
+      TM.crust, (r() - 0.5) * 18, 0.12, 2.7 + r() * 5.5, natron, { cast: false });
+    c.rotation.z = (r() - 0.5) * 0.5;
+  }
+  // Ol Doinyo Lengai: kerucut vulkanik abu-abu cokelat + kawah + streak abu,
+  // bukit kering membentang di horizon kanan/kiri.
+  const lengai = add(new THREE.ConeGeometry(14, 15, 11), TM.mount, -15, 6.6, -52, natron, { cast: false });
+  lengai.scale.z = 0.62;
+  const crater = add(new THREE.TorusGeometry(2.6, 0.55, 8, 20), TM.mountAsh, -15, 13.9, -52, natron, { cast: false });
+  crater.rotation.x = Math.PI / 2; crater.scale.z = 0.7;
+  for (let i = 0; i < 6; i++) { // streak abu terang menuruni lereng
+    const st = add(new THREE.ConeGeometry(1.1 + r() * 1.2, 8 + r() * 4, 6), TM.mountAsh,
+      -15 + (r() - 0.5) * 11, 5.5 + r() * 3, -46.5 - r() * 2, natron, { cast: false });
+    st.scale.z = 0.3; st.rotation.z = (r() - 0.5) * 0.55;
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = 2 + i * 9.5 + (r() - 0.5) * 3, h = 4 + r() * 3.6;
+    const m = add(new THREE.ConeGeometry(8.5 + r() * 4, h, 9), i % 2 ? TM.hill : TM.hillFar,
+      x, h / 2 - 0.8, -36 - r() * 9, natron, { cast: false });
+    m.scale.z = 0.55;
+  }
+  for (let i = 0; i < 3; i++) { // bukit jauh kiri di belakang Lengai
+    const h = 5 + r() * 3;
+    const m = add(new THREE.ConeGeometry(10 + r() * 4, h, 9), TM.hillFar,
+      -34 + i * 8, h / 2 - 0.8, -44 - r() * 8, natron, { cast: false });
+    m.scale.z = 0.55;
+  }
+  // akasia kering sedikit: batang bercabang + payung kanopi tipis kekuningan
+  const acaciaDry = (x, z, s, dead = false) => {
+    const t = new THREE.Group(); t.position.set(x, 0, z); t.scale.setScalar(s); natron.add(t);
+    const trunk = add(new THREE.CylinderGeometry(0.14, 0.24, 2.5, 9), dead ? TM.deadWood : TM.trunk, 0, 1.25, 0, t);
+    trunk.rotation.z = 0.12;
+    for (const a of [-0.8, -0.3, 0.35, 0.85]) {
+      const br = add(new THREE.CylinderGeometry(0.05, 0.1, 1.9, 8), dead ? TM.deadWood : TM.trunk,
+        Math.sin(a) * 0.85, 2.95, Math.cos(a) * 0.28, t);
+      br.rotation.z = -a * 0.95;
+    }
+    if (!dead) for (let i = 0; i < 4; i++) {
+      const c = add(new THREE.SphereGeometry(1.15 + r() * 0.6, 11, 8),
+        i % 2 ? TM.canopyDry : TM.canopyDry2, (r() - 0.5) * 2.4, 3.8 + r() * 0.3, (r() - 0.5) * 1.2, t, { cast: false });
+      c.scale.y = 0.3;
+    }
+    return t;
+  };
+  acaciaDry(-8.6, -3.5, 1.05); acaciaDry(9.4, -6, 1.25); acaciaDry(-13, -13, 1.5);
+  const deadTree = acaciaDry(5.6, 1.6, 0.92, true); // pohon mati kanan tepi: rumah patung kelelawar
+  // ---- patung hewan chalky (kaku total, tanpa animasi) ----
+  // Burung patung: badan elipsoid + sayap pipih + leher melengkung + paruh
+  // panjang + ekor; hero=true menambah gumpalan crust yang bisa tumbuh.
+  const statueBird = (x, z, s, rotY, hero = false) => {
+    const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = rotY;
+    b.scale.setScalar(s); natron.add(b);
+    // tunggul/ranting tempat bertengger (gaya foto Brandt: spesimen di ranting)
+    const stump = add(new THREE.CylinderGeometry(0.13, 0.2, 1.15, 9), TM.deadWood, 0, 0.57, 0, b);
+    stump.rotation.z = 0.14;
+    const branch = add(new THREE.CylinderGeometry(0.07, 0.1, 1.7, 8), TM.deadWood, 0.18, 1.18, 0, b);
+    branch.rotation.z = Math.PI / 2 - 0.1;
+    for (const sd of [-1, 1]) // kaki kurus kaku mencengkeram ranting
+      add(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 7), TM.chalkGrey, sd * 0.16, 1.38, 0, b, { cast: false });
+    const body = add(new THREE.SphereGeometry(0.62, 16, 12), TM.chalk, 0, 1.78, 0, b);
+    body.scale.set(1.28, 0.92, 0.82); body.rotation.z = -0.16;
+    const wing = add(new THREE.SphereGeometry(0.52, 14, 10), TM.chalkSh, -0.1, 1.82, 0.4, b, { cast: false });
+    wing.scale.set(1.35, 0.78, 0.3); wing.rotation.z = -0.28; // sayap terlipat kaku
+    for (let i = 0; i < 3; i++) { // alur bulu sayap
+      const gr = TB(0.85 - i * 0.14, 0.035, 0.03, TM.chalkGrey, -0.14, 1.94 - i * 0.17, 0.56, b, { cast: false });
+      gr.rotation.z = -0.28;
+    }
+    const tail = add(new THREE.ConeGeometry(0.3, 1.05, 8), TM.chalkSh, -0.92, 1.72, 0, b, { cast: false });
+    tail.scale.z = 0.32; tail.rotation.z = Math.PI / 2 + 0.38; // ekor menjuntai kaku
+    // leher S kaku: segmen bola menanjak ke kepala
+    for (let i = 0; i < 4; i++) {
+      const seg = add(new THREE.SphereGeometry(0.21 - i * 0.025, 12, 10), TM.chalk,
+        0.62 + Math.sin(i * 0.85) * 0.14 + i * 0.1, 2.02 + i * 0.24, 0, b, { cast: false });
+      seg.scale.y = 1.25;
+    }
+    const head = add(new THREE.SphereGeometry(0.3, 14, 11), TM.chalk, 1.12, 3.02, 0, b);
+    head.scale.set(1.12, 0.94, 0.86);
+    const beak = add(new THREE.ConeGeometry(0.13, 0.85, 9), TM.chalkGrey, 1.62, 2.9, 0, b, { cast: false });
+    beak.rotation.z = -Math.PI / 2 - 0.22; beak.scale.z = 0.6; // paruh panjang menunduk
+    add(new THREE.SphereGeometry(0.055, 8, 8), TM.eyeDark, 1.24, 3.1, 0.24, b, { cast: false }); // mata kosong
+    if (hero) { // gumpalan sodium carbonate: skala tumbuh ikut worldAt crust
+      const spots = [[-0.3, 2.18, 0.3, 0.3], [0.35, 2.05, 0.38, 0.24], [-0.72, 1.8, 0.34, 0.26],
+        [0.78, 2.5, 0.16, 0.18], [1.12, 3.3, 0.1, 0.17], [-0.05, 1.42, 0.42, 0.22],
+        [0.55, 1.6, 0.4, 0.2], [-1.05, 1.45, 0.1, 0.16]];
+      for (const [bx, by, bz, bs] of spots) {
+        const blob = add(new THREE.SphereGeometry(bs, 10, 8), TM.crust, bx, by, bz, b, { cast: false });
+        blob.scale.set(1.25, 0.72, 0.8);
+        natronCrustBlobs.push({ m: blob, base: blob.scale.clone() });
+      }
+      for (let i = 0; i < 5; i++) { // tetesan garam membeku di bawah ranting
+        const drip = add(new THREE.ConeGeometry(0.07, 0.4 + r() * 0.3, 7), TM.crust,
+          -0.55 + i * 0.34, 0.92, 0.06, b, { cast: false });
+        drip.rotation.x = Math.PI;
+        natronCrustBlobs.push({ m: drip, base: drip.scale.clone() });
+      }
+    }
+    return b;
+  };
+  // ANCHOR frame 0: patung burung putih BESAR kiri-tengah tepi danau merah
+  statueBird(-1.15, 2.35, 0.86, -0.32, true);
+  // patung kecil lain di tepi (deretan shot statues): burung + flamingo kaku
+  statueBird(3.4, 1.15, 0.52, 0.5);
+  statueBird(-4.6, 0.7, 0.46, -0.15);
+  statueBird(6.8, -0.6, 0.4, 0.9);
+  statueBird(-7.2, -1.8, 0.42, 0.25);
+  { // patung kelelawar tergantung kaku di pohon mati kanan
+    const bat = new THREE.Group(); bat.position.set(5.15, 2.62, 1.75); bat.rotation.z = 0.15; natron.add(bat);
+    const bd = add(new THREE.SphereGeometry(0.3, 12, 10), TM.chalk, 0, -0.42, 0, bat, { cast: false });
+    bd.scale.set(0.82, 1.3, 0.7);
+    add(new THREE.SphereGeometry(0.19, 11, 9), TM.chalk, 0, -0.92, 0, bat, { cast: false });
+    for (const sd of [-1, 1]) {
+      const ear = add(new THREE.ConeGeometry(0.09, 0.3, 7), TM.chalkSh, sd * 0.13, -1.18, 0, bat, { cast: false });
+      ear.rotation.x = Math.PI;
+      const wg = add(new THREE.ConeGeometry(0.34, 1.05, 7), TM.chalkSh, sd * 0.42, -0.5, 0, bat, { cast: false });
+      wg.scale.z = 0.22; wg.rotation.z = sd * 0.5 + Math.PI; // sayap terlipat membungkus badan
+      add(new THREE.CylinderGeometry(0.03, 0.03, 0.34, 6), TM.chalkGrey, sd * 0.12, -0.05, 0, bat, { cast: false });
+    }
+  }
+  // batu tepi tersebar
+  for (let i = 0; i < 30; i++) {
+    const sd = r() < 0.5 ? -1 : 1;
+    const sc = 0.18 + r() * 0.42;
+    const b = add(new THREE.DodecahedronGeometry(sc, 0), i % 2 ? TM.rock : TM.chalkGrey,
+      sd * (3.2 + r() * 9), sc * 0.45, 3.4 - r() * 13, natron);
+    b.scale.y = 0.68; b.rotation.y = r() * 3;
+  }
+  // ---- flamingo lesser massal di air dangkal (hidup: bobbing + sayap) ----
+  const flamingo = (x, z, s, thr) => {
+    const f = new THREE.Group(); f.position.set(x, 0, z);
+    f.rotation.y = (r() - 0.5) * 1.5; f.scale.setScalar(s); natron.add(f);
+    for (const sd of [-1, 1]) // kaki kurus pink di air dangkal
+      add(new THREE.CylinderGeometry(0.03, 0.03, 0.95, 6), TM.flamLeg, sd * 0.13, 0.47, 0, f, { cast: false });
+    const body = add(new THREE.SphereGeometry(0.46, 14, 11), TM.flam, 0, 1.12, 0, f, { cast: false });
+    body.scale.set(1.3, 0.88, 0.8); body.rotation.z = -0.1;
+    const wing = add(new THREE.SphereGeometry(0.4, 12, 9), TM.flamDark, -0.08, 1.2, 0.3, f, { cast: false });
+    wing.scale.set(1.35, 0.72, 0.26); wing.rotation.z = -0.22;
+    const tail = add(new THREE.ConeGeometry(0.2, 0.62, 8), TM.flamDark, -0.68, 1.22, 0, f, { cast: false });
+    tail.scale.z = 0.4; tail.rotation.z = Math.PI / 2 + 0.3;
+    const feed = r() < 0.42; // sebagian menunduk makan di air (perilaku asli)
+    for (let i = 0; i < 4; i++) {
+      const t = i / 3;
+      const nx = feed ? 0.5 + Math.sin(t * 2.2) * 0.3 : 0.48 + Math.sin(t * 2.6) * 0.16;
+      const ny = feed ? 1.3 - t * 0.95 : 1.32 + t * 0.78;
+      const seg = add(new THREE.SphereGeometry(0.13 - i * 0.012, 10, 8), TM.flam, nx, ny, 0, f, { cast: false });
+      seg.scale.y = 1.3;
+    }
+    const hx = feed ? 0.82 : 0.62, hy = feed ? 0.34 : 2.18;
+    add(new THREE.SphereGeometry(0.17, 11, 9), TM.flam, hx, hy, 0, f, { cast: false });
+    const bk = add(new THREE.ConeGeometry(0.08, 0.42, 8), TM.beak, hx + 0.24, hy - 0.1, 0, f, { cast: false });
+    bk.rotation.z = -Math.PI / 2 - 0.65; bk.scale.z = 0.6; // paruh bengkok ke bawah
+    natronFlamingos.push({ g: f, wing, y0: 0, ph: r(), thr });
+  };
+  for (let i = 0; i < 52; i++) {
+    // kawanan rapat di shallows tengah, menyebar ke jauh; ambang thr acak
+    // supaya fraksi tampak naik mulus ikut worldAt().natron.flamingo.
+    const row = i / 52;
+    const x = (r() - 0.5) * (11 + row * 17);
+    const z = -2.6 - row * 15 - r() * 2.2;
+    flamingo(x, z, 0.82 + r() * 0.4, r());
+  }
+  // uap tipis di shallows panas + gelembung permukaan dekat tepi
+  for (let i = 0; i < 26; i++) {
+    const mat = TM.steam.clone();
+    const m = noNd(add(new THREE.SphereGeometry(1, 12, 10), mat, 0, 1, 0, natron, { cast: false }));
+    m.scale.set(1.5, 0.5, 1.0); m.visible = false;
+    natronSteam.push({ m, mat, x: (r() - 0.5) * 17, z: 0.8 - r() * 11, ph: r(), sp: 0.5 + r() * 0.7, sc: 0.5 + r() * 0.9 });
+  }
+  for (let i = 0; i < 30; i++) {
+    const m = noNd(add(new THREE.SphereGeometry(0.11, 10, 8), TM.bubble,
+      (r() - 0.5) * 15, 0.07, 1.4 - r() * 8.5, natron, { cast: false }));
+    m.scale.y = 0.55;
+    natronBubbles.push({ m, ph: r() });
+  }
+  // debu garam tertiup angin di tepi kering (shot statues)
+  for (let i = 0; i < 36; i++) {
+    const m = noNd(add(new THREE.BoxGeometry(0.55, 0.045, 0.045), TM.dust, 0, 0.3, 0, natron, { cast: false }));
+    m.visible = false;
+    natronDust.push({ m, z: 1.8 + r() * 5.5, y: 0.14 + r() * 0.85, ph: r(), sp: 0.55 + r() * 0.8 });
+  }
+}
+const natronLight = new THREE.PointLight('#ffd9a0', 0, 16, 2);
+natronLight.position.set(TX, 2.7, 3.4); scene.add(natronLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -1790,7 +2055,7 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
@@ -1801,12 +2066,58 @@ function worldState(S, f) {
   shanay.visible = !!S.shanay;
   oddone.visible = !!S.oddone;
   oddoneLight.intensity = S.oddone ? 6 * warmF : 0;
+  natron.visible = !!S.natron;
+  if (S.natron) {
+    const Nt = S.natron, flamI = Nt.flamingo ?? 0.15,
+      steamI = Nt.steam ?? 0.3, crustI = Nt.crust ?? 0.55;
+    // air merah shimmer: glint berkilau bergantian + geser pelan
+    for (const gl of natronGlints) {
+      const tw = 0.5 + 0.5 * Math.sin(f * 0.11 + gl.ph * 40);
+      gl.mat.opacity = 0.1 + tw * 0.42;
+      gl.m.position.x = gl.x0 + Math.sin(f * 0.016 + gl.ph * 20) * 0.45;
+    }
+    // flamingo hidup: fraksi tampak ikut param, bobbing + kepak sayap;
+    // patung TIDAK bergerak sama sekali (kontras hidup vs mati).
+    for (const fl of natronFlamingos) {
+      fl.g.visible = fl.thr < flamI;
+      if (!fl.g.visible) continue;
+      fl.g.position.y = Math.abs(Math.sin(f * 0.045 + fl.ph * 30)) * 0.055;
+      fl.g.rotation.z = Math.sin(f * 0.03 + fl.ph * 24) * 0.022;
+      fl.wing.rotation.z = -0.22 + Math.max(0, Math.sin(f * 0.09 + fl.ph * 36)) ** 3 * 0.55;
+    }
+    // uap shallows naik berputar + gelembung pulse (ikut steam)
+    for (const pf of natronSteam) {
+      const cyc = (f / 30 * 0.13 * pf.sp + pf.ph) % 1;
+      pf.m.visible = steamI > 0.03;
+      pf.m.position.set(pf.x + Math.sin(f * 0.018 + pf.ph * 9) * 0.35, 0.28 + cyc * 1.9, pf.z);
+      const sc = pf.sc * (0.55 + cyc * 1.2);
+      pf.m.scale.set(sc * 1.55, sc * 0.5, sc);
+      pf.mat.opacity = Math.sin(cyc * Math.PI) * 0.16 * steamI;
+    }
+    for (const bb of natronBubbles) {
+      const cyc = (f / 30 * 0.85 + bb.ph) % 1;
+      const sc = 0.45 + Math.sin(cyc * Math.PI) * 1.15 * (0.35 + steamI * 0.65);
+      bb.m.scale.set(sc, sc * 0.55, sc);
+    }
+    // lapisan sodium carbonate di patung hero tumbuh ikut crust;
+    // debu garam tertiup saat crust penuh (tepi kering berangin).
+    const cs = 0.25 + crustI * 1.05;
+    for (const cb of natronCrustBlobs)
+      cb.m.scale.set(cb.base.x * cs, cb.base.y * cs, cb.base.z * cs);
+    TM.dust.opacity = Math.max(0, crustI - 0.72) * 1.5;
+    for (const du of natronDust) {
+      du.m.visible = crustI > 0.74;
+      const cyc = (f / 30 * 0.16 * du.sp + du.ph) % 1;
+      du.m.position.set(-11 + cyc * 22, du.y + Math.sin(f * 0.05 + du.ph * 20) * 0.08, du.z);
+    }
+    natronLight.intensity = 5 * warmF + 3 * flamI;
+  } else natronLight.intensity = 0;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.rainGalau;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.rainGalau;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.rainGalau;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -1922,7 +2233,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.rainGalau;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);

@@ -418,6 +418,14 @@ export const CHARL = {
   // vet: turban teal + janggut + kacamata + kemeja krem + stetoskop.
   safariLead:   { skin:'#5d3822', skinSh:'#4a2c1a', hair:'#120c08', style:'locs', shirt:'#e85a4a', pants:'#4a4238', vest:'#6e7a42', faceW:0.94, blush:'#8a4a3a', boots:'#3a2a1e' },
   safariVet:    { skin:'#b97a4e', skinSh:'#9c6238', hair:'#1c120c', beard:'#241610', style:'vet', shirt:'#f0e6d2', pants:'#3a4a5e', glasses:true, faceW:0.92, blush:'#c47a52', boots:'#2e2118' },
+  // Lake Natron Tanzania (24 Des 2026): cast BARU beda total dari safari/
+  // shanay. Lead: perempuan Maasai — rambut pendek, shuka merah kotak-kotak
+  // menyilang + lilit pinggang, kalung manik-manik putih/merah/biru berlapis,
+  // anting manik menjuntai. Hormat, bukan karikatur: tanpa pelebaran telinga.
+  // Guide: peneliti lokal — bucket hat krem pita cokelat, kacamata, kemeja
+  // biru langit, rompi cokelat (vest renderer yang ada).
+  natronLead:   { skin:'#63381f', skinSh:'#4f2c18', hair:'#120c08', style:'maasai', shirt:'#b8232e', pants:'#26356e', faceW:0.94, blush:'#8a4a3a', boots:'#4a2e1c' },
+  natronGuide:  { skin:'#7a4a2c', skinSh:'#633c22', hair:'#171008', style:'natronGuide', cap:'#e8dcc0', shirt:'#7fb8d8', pants:'#8a7a52', vest:'#7a5230', glasses:true, faceW:0.92, blush:'#a85a44', boots:'#33261a' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
   return `rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`;};
@@ -498,6 +506,27 @@ export const charL=(p,key,opts={})=>{
       g.beginPath(); g.moveTo(cx-bw*0.88,hipY-6-i*12); g.lineTo(cx+bw*0.88,hipY-6-i*12); g.stroke(); });
     g.strokeStyle='#f2c230'; g.lineWidth=7; g.beginPath();
     g.moveTo(cx,shoY+hgt*0.13); g.lineTo(cx,hipY-34); g.stroke(); }
+  // shuka Maasai: kain merah kotak-kotak menyilang torso + lilit pinggang.
+  // Garis kotak gelap/putih tipis di-clip ke torso dan ke trapesium lilit.
+  if(O.style==='maasai'){
+    const checks=(pts)=>{ g.save(); g.beginPath();
+      pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.clip();
+      for(let i=-4;i<=4;i++){ g.strokeStyle=i%2?'rgba(38,16,20,0.55)':'rgba(246,238,221,0.5)';
+        g.lineWidth=i%2?13:6; g.beginPath();
+        g.moveTo(cx+i*bw*0.34,shoY-hgt*0.04); g.lineTo(cx+i*bw*0.34-bw*0.18,hipY+hgt*0.3); g.stroke();
+        g.beginPath(); g.moveTo(cx-bw*1.3,shoY+hgt*0.02+i*hgt*0.052);
+        g.lineTo(cx+bw*1.3,shoY+hgt*0.02+i*hgt*0.052); g.stroke(); }
+      g.restore(); };
+    checks(torso);
+    // selempang diagonal shuka di atas kotak-kotak
+    poly([[cx-bw*0.82,shoY+hgt*0.01],[cx-bw*0.3,shoY],[cx+bw*0.86,hipY-hgt*0.02],[cx+bw*0.34,hipY+hgt*0.02]],
+      _shade(O.shirt,0.88),_shade(O.shirt,0.5),4);
+    // lilit pinggang sampai lutut (di atas kaki indigo)
+    const wrap=[[cx-bw*0.98,hipY-hgt*0.015],[cx+bw*0.98,hipY-hgt*0.015],
+      [cx+bw*1.08,hipY+hgt*0.22],[cx-bw*1.08,hipY+hgt*0.22]];
+    poly(wrap,O.shirt,_shade(O.shirt,0.5),6); checks(wrap);
+    rr(cx-bw*1.0,hipY-hgt*0.045,bw*2.0,hgt*0.042,9,'#f6eedd',INK,3.5); // sabuk manik putih
+    for(let i=0;i<9;i++) ell(cx-bw*0.8+i*bw*0.2,hipY-hgt*0.024,8,8,i%2?'#26356e':'#c23a2a'); }
   if(O.apron){ poly([[cx-bw*0.62,shoY+hgt*0.05],[cx+bw*0.62,shoY+hgt*0.05],[cx+bw*0.8,hipY+hgt*0.09],[cx-bw*0.8,hipY+hgt*0.09]],O.apron,'#beb098',5);
     poly([[cx+bw*0.3,shoY+hgt*0.05],[cx+bw*0.62,shoY+hgt*0.05],[cx+bw*0.8,hipY+hgt*0.09],[cx+bw*0.28,hipY+hgt*0.09]],'#eee6d4');
     rr(cx-bw*0.34,hipY-hgt*0.01,bw*0.68,hgt*0.075,12,'#f4ecd a'.replace(' ',''),'#beb098',4); }
@@ -664,6 +693,23 @@ export const charL=(p,key,opts={})=>{
       g.strokeStyle=i%2?'#0e5457':'#1e8a8e'; g.lineWidth=r*0.09; g.stroke(); }
     ell(cx,headCy-r*1.3,r*0.2,r*0.17,'#146b6e',INK,4);
     ell(cx,headCy-r*0.92,r*0.11,r*0.11,'#f2c230',INK,3); }
+  if(O.style==='maasai'){ // rambut sangat pendek + pita manik dahi + anting manik
+    g.beginPath();g.ellipse(cx,headCy-r*0.44,r*faceW*0.99,r*0.57,0,Math.PI*1.03,Math.PI*1.97);
+    g.strokeStyle=hair;g.lineWidth=r*0.26;g.stroke();
+    const beadCols=['#f6eedd','#c23a2a','#26356e','#f6eedd'];
+    for(let i=0;i<=12;i++){ const a=Math.PI*(1.08+0.84*i/12);
+      ell(cx+Math.cos(a)*r*faceW*1.0,headCy-r*0.4+Math.sin(a)*r*0.6,r*0.055,r*0.055,beadCols[i%4],INK,2); }
+    for(const sgn of [-1,1]) for(let i=0;i<4;i++) // untaian anting manik di sisi wajah
+      ell(cx+sgn*r*0.97,headCy+r*0.18+i*r*0.17,r*0.062,r*0.062,beadCols[(i+(sgn>0?1:0))%4],INK,2); }
+  if(O.style==='natronGuide'){ // rambut pendek sisi + bucket hat krem pita cokelat + tali dagu
+    g.beginPath();g.ellipse(cx,headCy-r*0.46,r*faceW*0.98,r*0.56,0,Math.PI*1.02,Math.PI*1.98);
+    g.strokeStyle=hair;g.lineWidth=r*0.22;g.stroke();
+    poly([[cx-r*0.8,headCy-r*0.55],[cx-r*0.68,headCy-r*1.18],[cx+r*0.68,headCy-r*1.18],[cx+r*0.8,headCy-r*0.55]],
+      O.cap,INK,5);
+    ell(cx,headCy-r*0.5,r*1.34,r*0.25,'#f2e8d2',INK,5); // brim bucket melandai
+    rr(cx-r*0.74,headCy-r*0.8,r*1.48,r*0.17,7,'#7a5230');
+    for(const sgn of [-1,1]){ g.strokeStyle='#7a5230';g.lineWidth=r*0.04;g.beginPath();
+      g.moveTo(cx+sgn*r*0.82,headCy-r*0.42);g.lineTo(cx+sgn*r*0.6,headCy+r*0.72);g.stroke(); } }
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){
@@ -698,5 +744,13 @@ export const charL=(p,key,opts={})=>{
     g.quadraticCurveTo(cx+r*0.06+lx,my+r*0.24,cx+r*0.17+lx,my+r*0.14);g.stroke(); }
   else { g.strokeStyle=INK;g.lineWidth=r*0.07;g.beginPath();
     g.ellipse(cx+lx,my-r*0.08,r*0.3,r*0.3,0,Math.PI*0.15,Math.PI*0.85);g.stroke(); }
+  if(O.style==='maasai'){ // kalung manik berlapis melingkari leher (di atas shuka, bawah dagu)
+    const beadCols=['#f6eedd','#c23a2a','#26356e','#f2c230'];
+    for(let row=0;row<3;row++){
+      const rx2=r*(0.62+row*0.17), ry2=r*(0.4+row*0.14), cy2=headCy+r*0.66;
+      const n=13+row*4;
+      for(let i=0;i<n;i++){ const a=Math.PI*(0.08+0.84*i/(n-1));
+        ell(cx+Math.cos(a)*rx2,cy2+Math.sin(a)*ry2,r*0.062,r*0.062,
+          beadCols[(i+row)%4],INK,2); } } }
   g.restore(); g.restore();
 };
