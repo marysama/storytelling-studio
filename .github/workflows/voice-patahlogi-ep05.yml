@@ -1,0 +1,33 @@
+name: Voice PatahLogi Ep5 kucing (Libra TTS Sam)
+# 2026-12-23: voice produksi PatahLogi dikunci Libra TTS voice Sam.
+# Render Ep5 kucing mendarat, per-beat wav/mp3 + full.mp3 + log.json durasi.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "patahlogi-ep05-kucing"
+concurrency:
+  group: voice-patahlogi-ep05
+  cancel-in-progress: false
+jobs:
+  libra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Libra-TTS ONNX CPU
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "libra-tts[onnx] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip"
+          pip install soundfile numpy "tokenizers==0.22.1"
+      - name: Render voice Ep5 kucing voice Sam
+        run: python scripts/voice_patahlogi_ep05.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-patahlogi-ep05
+          path: out/voice-patahlogi-ep05/
+          retention-days: 14
