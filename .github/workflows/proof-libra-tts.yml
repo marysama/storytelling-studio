@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install "libra-tts[onnx] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip"
-          pip install soundfile numpy
+          pip install soundfile numpy "tokenizers==0.22.1"
           ffmpeg -version | head -1
       - name: Render proof full fakta ceria ke sad galau
         run: python scripts/proof_libra_tts.py
