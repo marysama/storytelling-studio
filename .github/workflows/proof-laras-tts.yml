@@ -1,0 +1,35 @@
+name: Proof Laras TTS teknik ElevenLabs (fakta ke sad)
+# 2026-12-23: bobot pocket-tts-indonesian (yang dipakai Laras) + voice prompt
+# default Laras Common Voice Indonesia CC0. Satu proof, tanpa pembanding.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "proof-laras-tts"
+concurrency:
+  group: proof-laras-tts
+  cancel-in-progress: false
+jobs:
+  laras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install pocket-tts CPU
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install pocket-tts soundfile huggingface_hub numpy
+          ffmpeg -version | head -1
+      - name: Render proof full fakta ceria ke sad galau
+        run: python scripts/proof_laras_tts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-laras-tts
+          path: |
+            out/laras-proof/04-laras-tts-teknik-elevenlabs-fakta-ke-sad.mp3
+            out/laras-proof/proof-log.json
+          retention-days: 14
