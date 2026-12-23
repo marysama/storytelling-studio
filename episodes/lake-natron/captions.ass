@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,36,&H0000FFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3,0,2,40,40,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.91,Default,,0,0,0,,This lake turns animals to stone.
+Dialogue: 0,0:00:02.91,0:00:03.49,Default,,0,0,0,,Almost.
+Dialogue: 0,0:00:05.20,0:00:05.67,Default,,0,0,0,,Stone,
+Dialogue: 0,0:00:05.67,0:00:06.07,Default,,0,0,0,,salt,
+Dialogue: 0,0:00:06.07,0:00:06.69,Default,,0,0,0,,or soda?
+Dialogue: 0,0:00:06.69,0:00:07.40,Default,,0,0,0,,Pick one.
+Dialogue: 0,0:00:07.40,0:00:09.37,Default,,0,0,0,,Answer in twenty seconds.
+Dialogue: 0,0:00:10.20,0:00:11.09,Default,,0,0,0,,Lake Natron,
+Dialogue: 0,0:00:11.09,0:00:11.76,Default,,0,0,0,,Tanzania.
+Dialogue: 0,0:00:11.76,0:00:14.59,Default,,0,0,0,,Its water can reach pH ten point five.
+Dialogue: 0,0:00:15.20,0:00:16.38,Default,,0,0,0,,And sixty degrees.
+Dialogue: 0,0:00:16.38,0:00:18.08,Default,,0,0,0,,It can burn skin and eyes.
+Dialogue: 0,0:00:20.20,0:00:22.40,Default,,0,0,0,,But no living animal turns to stone here.
+Dialogue: 0,0:00:25.20,0:00:27.77,Default,,0,0,0,,Animals that die on its shore get coated in sodium carbonate.
+Dialogue: 0,0:00:30.20,0:00:31.41,Default,,0,0,0,,They dry out.
+Dialogue: 0,0:00:31.41,0:00:32.91,Default,,0,0,0,,They do not rot.
+Dialogue: 0,0:00:32.91,0:00:35.06,Default,,0,0,0,,They look like statues.
+Dialogue: 0,0:00:35.31,0:00:39.46,Default,,0,0,0,,Yet this deadly lake hatches about seventy-five percent of the world's lesser flamingos.
+Dialogue: 0,0:00:40.20,0:00:40.88,Default,,0,0,0,,Stone?
+Dialogue: 0,0:00:40.88,0:00:41.21,Default,,0,0,0,,No.
+Dialogue: 0,0:00:41.21,0:00:41.78,Default,,0,0,0,,Soda.
+Dialogue: 0,0:00:41.78,0:00:44.71,Default,,0,0,0,,Tomorrow: higher or lower.
