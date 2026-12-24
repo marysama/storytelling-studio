@@ -764,6 +764,75 @@ elif _cfg.get("sfx") == "natron":
     place(sfx, tick(), W("l09", "higher"), 0.45)
     place(sfx, tick(), W("l09", "lower"), 0.45)
     print("natron cue ok", flush=True)
+elif _cfg.get("sfx") == "storm":
+    # Quiz higher-or-lower padang badai (25 Des): bed angin+hujan rendah
+    # (noise, bukan melodi), crack guntur persis "Lightning"/"Higher",
+    # tick tiap opsi higher/lower/same, tick countdown tiap detik think
+    # (frame 270..390), ding "Thirty", crackle listrik "bolt"/"channel",
+    # boom dalam "thunder", whoosh "Tomorrow" + tick "waterfall".
+    # Gain konservatif: puncak guntur sedang, tidak clipping.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def thunder_crack(t0, gain=0.42, dur=2.0):
+        """Retakan guntur: burst highpass tajam + rumble rendah menyusul."""
+        d = 0.4; n = int(d * SR); t = np.arange(n) / SR
+        crack_sig = hp_fast(noise(d), 1600) * np.exp(-t * 13) * gain
+        place(sfx, crack_sig.astype(np.float32), t0)
+        place(sfx, rumble(dur, gain * 0.75), t0 + 0.06)
+    def thunder_boom(t0, gain=0.5, dur=2.4):
+        """Boom dalam guntur: sub sine turun + noise lowpass panjang."""
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * (58 - 16 * np.minimum(1, t / dur)) * t)
+               * np.exp(-t * 1.7) * gain
+               + lp_fast(noise(dur), 240) * np.minimum(1, t / 0.08)
+               * np.exp(-t / (dur * 0.42)) * gain * 0.9)
+        place(sfx, sig.astype(np.float32), t0)
+    def crackle_e(t0, d=0.9, gain=0.12, seed=131):
+        """Crackle listrik kanal petir: klik highpass acak rapat."""
+        rng = np.random.default_rng(seed)
+        for _ in range(int(d * 34)):
+            bt = t0 + rng.random() * d
+            bd = 0.02 + rng.random() * 0.04
+            n = int(bd * SR); t = np.arange(n) / SR
+            sig = hp_fast(noise(bd), 4200) * np.exp(-t * 110) * gain * (0.5 + rng.random())
+            place(sfx, sig.astype(np.float32), bt)
+    def ding_s(t0, freq=1320, gain=0.16):
+        d = 0.8; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2 * t)) * np.exp(-t * 6) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def whoosh_s(t0, gain=0.22, dur=0.8):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 4200), 650) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # bed angin padang + hujan rendah di bawah dialog (bukan musik)
+    wind = lp_fast(noise(DUR), 460)
+    wind = wind / (np.sqrt(np.mean(wind ** 2)) + 1e-9) * 0.006
+    place(sfx, wind.astype(np.float32), 0)
+    place(sfx, rain_bed(DUR, 0.026), 0)
+    thunder_crack(W("l01", "Lightning"), 0.42, 1.9)          # hook: petir menyambar
+    crackle_e(W("l01", "Lightning") + 0.15, 0.7, 0.09, seed=137)
+    for opt in ["higher", "lower", "same"]:                  # taruhan A/B/C
+        place(sfx, tick(), W("l02", opt), 0.5)
+    for k, fr in enumerate(range(270, 391, 30)):             # countdown 5..1
+        place(sfx, tick(), fr / 30, 0.8 if k == 4 else 0.55)
+    thunder_crack(W("l04", "Higher"), 0.55, 2.3)             # reveal: crack besar
+    ding_s(W("l04", "Thirty"), 1320, 0.16)                   # angka 30.000
+    crackle_e(W("l05", "bolt"), 0.9, 0.12, seed=139)         # kanal petir
+    crackle_e(W("l05", "channel"), 0.9, 0.11, seed=149)
+    thunder_boom(W("l06", "thunder"), 0.5, 2.4)              # udara meledak = guntur
+    whoosh_s(W("l07", "Tomorrow"), 0.22, 0.85)               # teaser air terjun naik
+    place(sfx, tick(), W("l07", "waterfall"), 0.45)
+    print("storm cue ok", flush=True)
 elif _cfg.get("sfx") == "museum":
     # Kuis spot-the-difference museum (19 Des): narator DIAM fase cari,
     # tick jam tiap detik countdown 5->1, thump mask, ding reveal ring,

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "l01",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 6,
+  "text": "Lightning versus the Sun. Which is hotter?",
+  "who": "narrator",
+  "instruct": "请用惊奇带挑战、像擂台对决开场的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l02",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 126,
+  "text": "The Sun's surface: five thousand five hundred degrees. Lightning: higher, lower, or the same?",
+  "who": "narrator",
+  "instruct": "请用明亮带挑战、邀请观众下注猜测的语气说一句话，数字和三个选项分明，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l03",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 276,
+  "text": "Pick A, B, or C. Five seconds. No Googling.",
+  "who": "narrator",
+  "instruct": "请用俏皮催促、带倒计时紧张感的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l04",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 426,
+  "text": "Higher. Thirty thousand degrees. Five times hotter.",
+  "who": "narrator",
+  "instruct": "请用揭晓答案的兴奋语气说一句话，第一个词有力，数字清楚，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l05",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 576,
+  "text": "The bolt heats a thin channel of air in a fraction of a second.",
+  "who": "narrator",
+  "instruct": "请用平静清晰、带惊叹的讲解语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l06",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 726,
+  "text": "That exploding air is the thunder you hear.",
+  "who": "narrator",
+  "instruct": "请用低沉有力、揭晓原理的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l07",
+  "ref": "episodes/quiz-higher-lower/ref-narrator.flac",
+  "start_frame": 861,
+  "text": "Hotter than the Sun. Tomorrow: the waterfall that falls up.",
+  "who": "narrator",
+  "instruct": "请用明亮轻快、先收尾再带挑战预告的语气说一句话，语速正常偏快，不要拖长停顿。"
+ }
+]

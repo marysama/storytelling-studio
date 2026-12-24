@@ -1836,6 +1836,228 @@ const natronGlints = [], natronFlamingos = [], natronSteam = [],
 const natronLight = new THREE.PointLight('#ffd9a0', 0, 16, 2);
 natronLight.position.set(TX, 2.7, 3.4); scene.add(natronLight);
 
+// ---------- Storm quiz stage (x=480): padang badai + termometer raksasa ----------
+// Padang rumput prairie (pagar, silo, turbin angin, bukit jauh), awan
+// badai gelap menggantung, matahari tetap menyala di kanan (mustahil =
+// frame 0), termometer raksasa kiri-tengah (hero, tidak tertutup cast),
+// petir zigzag menyambar batang penangkal di puncaknya, hujan streak,
+// ring gelombang kejut guntur. worldAt().storm {bolt 0..1 intensitas
+// kilat, mercury 0..1 kolom merah (0,35 = garis permukaan Matahari),
+// rain 0..1, rings 0..1 ring kejut mengembang}.
+const ZX = 480;
+const storm = new THREE.Group(); storm.position.set(ZX, 0, 0); world.add(storm);
+const ZM = {
+  ground: toon({ color: '#5a7248' }), groundLite: toon({ color: '#6e8a54' }),
+  groundDry: toon({ color: '#8a9a58' }), mud: toon({ color: '#6e5a42' }),
+  grass: toon({ color: '#4a7a3e' }), grassDry: toon({ color: '#a8a85e' }),
+  fence: toon({ color: '#7a5c3e' }), fenceDark: toon({ color: '#5e4630' }),
+  hill: toon({ color: '#4e6e52' }), hillFar: toon({ color: '#5e7e66' }),
+  silo: toon({ color: '#b8c2cc' }), siloRoof: toon({ color: '#8a4a3a' }),
+  barn: toon({ color: '#9c3a32' }), barnRoof: toon({ color: '#5e4630' }),
+  turbine: toon({ color: '#e8ecf0' }), rock: toon({ color: '#7d8478' }),
+  cloud: toon({ color: '#3a4658' }), cloudLite: toon({ color: '#4e5e72' }),
+  cloudDark: toon({ color: '#2c3646' }),
+  board: toon({ color: '#f4ecd8' }), navy: toon({ color: '#1e3a6e' }),
+  tick: toon({ color: '#2e3440' }),
+  glass: new THREE.MeshBasicMaterial({ color: '#cfe8f2', transparent: true, opacity: 0.28, fog: true, depthWrite: false }),
+  mercury: new THREE.MeshBasicMaterial({ color: '#e8322a', fog: true }),
+  sunBand: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
+  sunDisc: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
+  sunCore: new THREE.MeshBasicMaterial({ color: '#fff3c4', fog: true }),
+  sunRay: new THREE.MeshBasicMaterial({ color: '#f2a83a', transparent: true, opacity: 0.9, fog: true }),
+  boltCore: new THREE.MeshBasicMaterial({ color: '#fff8d8', transparent: true, opacity: 0.9, fog: false, depthWrite: false }),
+  boltGlow: new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0.4, fog: false, depthWrite: false }),
+  rain: new THREE.MeshBasicMaterial({ color: '#bcd8ee', transparent: true, opacity: 0.4, fog: true, depthWrite: false }),
+  ring: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+  puddle: new THREE.MeshBasicMaterial({ color: '#8fb2cc', transparent: true, opacity: 0.5, fog: true }),
+};
+const ZB = (w,h,d,mat,x,y,z,parent=storm,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const stormRain = [], stormRings = [], stormRotors = [], stormClouds = [];
+let stormMercury = null, stormMercuryCap = null, stormBolt = null, stormSunRays = null;
+{ const r = P.rng(601);
+  const g = add(new THREE.CircleGeometry(85, 40), ZM.ground, 0, -0.04, -14, storm, { cast: false });
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
+  for (let i = 0; i < 46; i++) { // bercak padang tersebar di SELURUH plain
+    const q = noNd(add(new THREE.CircleGeometry(1.1 + r() * 3.2, 16),
+      i % 3 ? ZM.groundLite : ZM.groundDry,
+      (r() - 0.5) * 58, 0.005, 7 - r() * 46, storm, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.4;
+  }
+  const apron = noNd(add(new THREE.PlaneGeometry(26, 7.5), ZM.mud, 0, 0.02, 5.6, storm, { cast: false }));
+  apron.rotation.x = -Math.PI / 2; apron.receiveShadow = true;
+  for (let i = 0; i < 9; i++) { // genangan hujan foreground
+    const p = noNd(add(new THREE.CircleGeometry(0.55 + r() * 0.8, 20), ZM.puddle,
+      (r() - 0.5) * 17, 0.035, 3.2 + r() * 4.6, storm, { cast: false }));
+    p.rotation.x = -Math.PI / 2; p.scale.y = 0.55; p.renderOrder = 1;
+  }
+  // rumpun rumput tersebar logis di seluruh plain (bukan mengelompok)
+  for (let i = 0; i < 170; i++) {
+    let x = (r() - 0.5) * 46, z = 7 - r() * 34;
+    if (Math.abs(x + 1) < 1.4 && z > -0.5 && z < 3.4) x += 2.6; // jangan tutupi termometer
+    const h = 0.32 + r() * 0.42;
+    const t = add(new THREE.ConeGeometry(0.15 + r() * 0.15, h, 6),
+      i % 3 ? ZM.grass : ZM.grassDry, x, h / 2, z, storm, { cast: false });
+    t.rotation.z = (r() - 0.5) * 0.45; t.rotation.x = (r() - 0.5) * 0.2;
+  }
+  for (let i = 0; i < 26; i++) { // batu kecil tersebar
+    const sc = 0.14 + r() * 0.34;
+    const b = add(new THREE.DodecahedronGeometry(sc, 0), ZM.rock,
+      (r() - 0.5) * 30, sc * 0.45, 6 - r() * 24, storm);
+    b.scale.y = 0.68; b.rotation.y = r() * 3;
+  }
+  // pagar prairie membentang di belakang hero + segmen diagonal kanan
+  for (let x = -14.3; x <= 14.3; x += 2.2)
+    ZB(0.15, 1.18, 0.15, ZM.fenceDark, x, 0.59, -4.6, storm, { cast: false });
+  for (const y of [0.58, 0.98]) ZB(29.4, 0.1, 0.07, ZM.fence, 0, y, -4.6, storm, { cast: false });
+  for (let i = 0; i < 6; i++) {
+    const x = 14.3 + i * 1.55, z = -4.6 - i * 1.35;
+    ZB(0.15, 1.18, 0.15, ZM.fenceDark, x, 0.59, z, storm, { cast: false });
+    if (i < 5) for (const y of [0.58, 0.98]) {
+      const rail = ZB(2.1, 0.1, 0.07, ZM.fence, x + 0.78, y, z - 0.68, storm, { cast: false });
+      rail.rotation.y = Math.atan2(1.35, 1.55);
+    }
+  }
+  // bukit jauh membentang horizon
+  for (let i = 0; i < 8; i++) {
+    const x = -30 + i * 8.6 + (r() - 0.5) * 3, h = 4.5 + r() * 4;
+    const m = add(new THREE.ConeGeometry(9 + r() * 4.5, h, 9),
+      i % 2 ? ZM.hill : ZM.hillFar, x, h / 2 - 0.9, -36 - r() * 9, storm, { cast: false });
+    m.scale.z = 0.55;
+  }
+  // silo biji-bijian kiri-belakang + gudang merah kanan-belakang
+  { const silo = new THREE.Group(); silo.position.set(-11.5, 0, -16); storm.add(silo);
+    add(new THREE.CylinderGeometry(1.65, 1.65, 6.6, 16), ZM.silo, 0, 3.3, 0, silo, { cast: false });
+    add(new THREE.ConeGeometry(1.95, 1.5, 16), ZM.siloRoof, 0, 7.35, 0, silo, { cast: false });
+    for (const y of [1.7, 3.4, 5.1]) {
+      const band = add(new THREE.TorusGeometry(1.67, 0.05, 6, 28), ZM.fenceDark, 0, y, 0, silo, { cast: false });
+      band.rotation.x = Math.PI / 2;
+    }
+    ZB(0.7, 1.4, 0.1, ZM.fenceDark, 0, 0.7, 1.66, silo, { cast: false });
+  }
+  { const barn = new THREE.Group(); barn.position.set(11, 0, -14.5); barn.rotation.y = -0.3; storm.add(barn);
+    ZB(4.6, 2.7, 3.4, ZM.barn, 0, 1.35, 0, barn, { cast: false });
+    const sh = new THREE.Shape(); sh.moveTo(-2.0, 0); sh.lineTo(2.0, 0); sh.lineTo(0, 1.5); sh.closePath();
+    const rg = new THREE.ExtrudeGeometry(sh, { depth: 5.0, bevelEnabled: false }); rg.translate(0, 0, -2.5);
+    const roof = add(rg, ZM.barnRoof, 0, 2.7, 0, barn, { cast: false }); roof.rotation.y = Math.PI / 2;
+    ZB(1.3, 1.8, 0.1, ZM.board, -0.9, 0.9, 1.72, barn, { cast: false });
+    ZB(0.85, 0.85, 0.1, ZM.board, 1.1, 1.8, 1.72, barn, { cast: false });
+  }
+  // turbin angin jauh (rotor berputar pelan di worldState)
+  const turbine = (x, z, s) => {
+    const t = new THREE.Group(); t.position.set(x, 0, z); t.scale.setScalar(s); storm.add(t);
+    add(new THREE.CylinderGeometry(0.14, 0.3, 7.2, 10), ZM.turbine, 0, 3.6, 0, t, { cast: false });
+    ZB(0.5, 0.5, 1.3, ZM.turbine, 0, 7.25, -0.3, t, { cast: false });
+    const rotor = new THREE.Group(); rotor.position.set(0, 7.25, 0.45); t.add(rotor);
+    add(new THREE.SphereGeometry(0.3, 10, 8), ZM.turbine, 0, 0, 0, rotor, { cast: false });
+    for (let i = 0; i < 3; i++) {
+      const blade = ZB(0.34, 3.1, 0.07, ZM.turbine, 0, 1.65, 0, rotor, { cast: false });
+      const holder = new THREE.Group(); holder.rotation.z = i * Math.PI * 2 / 3;
+      rotor.add(holder); holder.add(blade); blade.position.set(0, 1.65, 0);
+    }
+    stormRotors.push({ g: rotor, ph: r() * 6 });
+  };
+  turbine(-17, -25, 1.15); turbine(15.5, -28, 1.3); turbine(21.5, -19, 0.9);
+  // matahari mustahil: cakram + sinar di kanan-belakang, tetap menyala
+  // walau awan badai menggantung (pertanyaan frame 0).
+  { const sunG = new THREE.Group(); sunG.position.set(7.6, 6.6, -21); storm.add(sunG);
+    const rays = new THREE.Group(); sunG.add(rays); stormSunRays = rays;
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      const ray = noNd(add(new THREE.ConeGeometry(0.42, 1.9, 6), ZM.sunRay,
+        Math.cos(a) * 2.85, Math.sin(a) * 2.85, 0, rays, { cast: false }));
+      ray.rotation.z = a - Math.PI / 2;
+    }
+    noNd(add(new THREE.CircleGeometry(2.0, 32), ZM.sunDisc, 0, 0, 0.05, sunG, { cast: false }));
+    noNd(add(new THREE.CircleGeometry(1.5, 32), ZM.sunCore, 0, 0, 0.1, sunG, { cast: false }));
+  }
+  // massa awan badai: bola pipih bergerombol di atas (hindari matahari)
+  const cloudMass = (x, y, z, s) => {
+    const c = new THREE.Group(); c.position.set(x, y, z); storm.add(c);
+    for (let i = 0; i < 6; i++) {
+      const m = add(new THREE.SphereGeometry((1.5 + r() * 1.7) * s, 12, 10),
+        i % 3 === 0 ? ZM.cloudDark : (i % 2 ? ZM.cloud : ZM.cloudLite),
+        (r() - 0.5) * 6.4 * s, (r() - 0.5) * 1.1 * s, (r() - 0.5) * 2.2 * s, c, { cast: false });
+      m.scale.y = 0.38;
+    }
+    stormClouds.push({ g: c, x0: x, ph: r() * 6 });
+    return c;
+  };
+  cloudMass(-3.2, 9.3, -5, 1.25);           // awan sumber petir di atas hero
+  cloudMass(-12, 10.2, -16, 1.6); cloudMass(1, 11, -20, 1.8);
+  cloudMass(15, 10.6, -17, 1.5); cloudMass(-20, 9.6, -12, 1.3);
+  cloudMass(9, 12, -27, 2.0); cloudMass(-9, 12.4, -28, 2.1);
+  // ---- TERMOMETER RAKSASA hero kiri-tengah (x=-1, z=1,6) ----
+  { const th = new THREE.Group(); th.position.set(-1.0, 0, 1.6); storm.add(th);
+    ZB(2.1, 0.28, 1.35, ZM.navy, 0, 0.14, 0, th);                       // alas
+    add(new THREE.CylinderGeometry(0.88, 1.0, 0.4, 18), ZM.navy, 0, 0.46, 0, th);
+    ZB(1.0, 5.0, 0.14, ZM.board, 0, 3.0, -0.34, th);                     // papan skala
+    ZB(1.12, 0.22, 0.2, ZM.navy, 0, 5.55, -0.34, th);                    // mahkota papan
+    for (let i = 0; i <= 10; i++) {                                      // garis skala
+      const y = 1.05 + i * 0.42, major = i % 5 === 0;
+      ZB(major ? 0.42 : 0.26, 0.055, 0.05, ZM.tick, 0.34, y, -0.25, th, { cast: false });
+    }
+    const bulb = add(new THREE.SphereGeometry(0.64, 18, 14), ZM.mercury, 0, 0.88, 0, th);
+    bulb.scale.y = 0.92;
+    const mercGeo = new THREE.CylinderGeometry(0.2, 0.2, 1, 14); mercGeo.translate(0, 0.5, 0);
+    stormMercury = add(mercGeo, ZM.mercury, 0, 0.88, 0, th, { cast: false });
+    stormMercuryCap = add(new THREE.SphereGeometry(0.21, 12, 10), ZM.mercury, 0, 3.2, 0, th, { cast: false });
+    const glass = noNd(add(new THREE.CylinderGeometry(0.35, 0.35, 4.45, 18), ZM.glass, 0, 3.1, 0, th, { cast: false }));
+    glass.renderOrder = 3;
+    const glassBulb = noNd(add(new THREE.SphereGeometry(0.72, 18, 14), ZM.glass, 0, 0.88, 0, th, { cast: false }));
+    glassBulb.scale.y = 0.92; glassBulb.renderOrder = 3;
+    // garis permukaan Matahari di 0,35: pita kuning + pelat matahari kecil
+    const bandY = 0.88 + 0.35 * 4.2;
+    const band = add(new THREE.TorusGeometry(0.44, 0.075, 8, 24), ZM.sunBand, 0, bandY, 0, th, { cast: false });
+    band.rotation.x = Math.PI / 2;
+    ZB(1.04, 0.15, 0.06, ZM.sunBand, 0, bandY, -0.24, th, { cast: false });
+    ZB(0.85, 0.46, 0.08, ZM.board, -0.92, bandY, 0, th, { cast: false });
+    add(new THREE.SphereGeometry(0.17, 12, 10), ZM.sunDisc, -0.92, bandY, 0.08, th, { cast: false });
+    add(new THREE.SphereGeometry(0.38, 14, 11), ZM.navy, 0, 5.42, 0, th); // tutup tabung
+    add(new THREE.CylinderGeometry(0.035, 0.035, 0.85, 8), ZM.tick, 0, 5.95, 0, th, { cast: false });
+    add(new THREE.SphereGeometry(0.11, 10, 8), ZM.sunBand, 0, 6.4, 0, th, { cast: false }); // ujung penangkal
+  }
+  // ---- petir zigzag: awan -> ujung penangkal termometer + cabang ----
+  { stormBolt = new THREE.Group(); storm.add(stormBolt);
+    const seg = (a, b, rad, mat) => {
+      const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+      const len = va.distanceTo(vb);
+      const m = noNd(add(new THREE.CylinderGeometry(rad, rad * 0.8, len, 7), mat, 0, 0, 0, stormBolt, { cast: false }));
+      m.position.copy(va).add(vb).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
+      m.renderOrder = 5; return m;
+    };
+    const main = [[-3.1, 9.1, 0.2], [-2.0, 7.7, 0.7], [-2.7, 7.05, 0.9], [-1.55, 6.05, 1.3], [-1.0, 6.42, 1.6]];
+    const branch = [[-2.0, 7.7, 0.7], [-0.7, 6.6, 0.4], [-1.15, 5.6, 0.2]];
+    const branch2 = [[-2.7, 7.05, 0.9], [-3.9, 6.1, 0.5], [-3.55, 5.15, 0.3]];
+    for (const pts of [main, branch, branch2])
+      for (let i = 0; i < pts.length - 1; i++) {
+        seg(pts[i], pts[i + 1], pts === main ? 0.2 : 0.11, ZM.boltGlow);
+        seg(pts[i], pts[i + 1], pts === main ? 0.09 : 0.05, ZM.boltCore);
+      }
+  }
+  // streak hujan jatuh (opacity + posisi di worldState)
+  for (let i = 0; i < 120; i++) {
+    const m = noNd(add(new THREE.BoxGeometry(0.035, 0.58, 0.035), ZM.rain, 0, 4, 0, storm, { cast: false }));
+    m.rotation.z = 0.18; m.renderOrder = 4;
+    stormRain.push({ m, x: (r() - 0.5) * 27, z: -7 + r() * 14, ph: r() });
+  }
+  // ring gelombang kejut guntur: di tanah + menghadap kamera di hero
+  for (let i = 0; i < 3; i++) {
+    const mat = ZM.ring.clone();
+    const m = noNd(add(new THREE.TorusGeometry(1, 0.055, 8, 40), mat, -1.0, 0.22, 1.6, storm, { cast: false }));
+    m.rotation.x = Math.PI / 2; m.visible = false; m.renderOrder = 4;
+    stormRings.push({ m, mat, flat: true, off: i / 3 });
+  }
+  for (let i = 0; i < 2; i++) {
+    const mat = ZM.ring.clone();
+    const m = noNd(add(new THREE.TorusGeometry(1, 0.05, 8, 40), mat, -1.0, 3.1, 2.0, storm, { cast: false }));
+    m.visible = false; m.renderOrder = 4;
+    stormRings.push({ m, mat, flat: false, off: i / 2 });
+  }
+}
+const stormLight = new THREE.PointLight('#cfe0ff', 0, 30, 2);
+stormLight.position.set(ZX - 1, 5.5, 4.5); scene.add(stormLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -2055,7 +2277,7 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
@@ -2112,12 +2334,54 @@ function worldState(S, f) {
     }
     natronLight.intensity = 5 * warmF + 3 * flamI;
   } else natronLight.intensity = 0;
+  storm.visible = !!S.storm;
+  if (S.storm) {
+    const St = S.storm, boltI = St.bolt ?? 0.5, mercI = St.mercury ?? 0.55,
+      rainI = St.rain ?? 0.45, ringsI = St.rings ?? 0;
+    // kolom merkuri: skala dari dasar tabung (geometri origin di bawah),
+    // tutup bola mengikuti puncak kolom. 0,35 = garis permukaan Matahari.
+    const colH = Math.max(0.04, mercI * 4.2);
+    stormMercury.scale.y = colH;
+    stormMercuryCap.position.y = 0.88 + colH;
+    // kilat berkedip deterministik per frame (pseudo-random dari f):
+    // tidak pernah padam total saat bolt tinggi, frame 0 tetap terbaca.
+    const hash = Math.abs(Math.sin((f + 7) * 127.1) * 43758.5453) % 1;
+    const flick = 0.55 + 0.45 * hash;
+    const boltVis = Math.min(1, boltI * flick);
+    ZM.boltCore.opacity = boltVis;
+    ZM.boltGlow.opacity = boltVis * 0.45;
+    stormBolt.visible = boltI > 0.03;
+    stormBolt.scale.set(1 + boltVis * 0.03, 1, 1);
+    stormLight.intensity = 30 * boltI * flick + 3 * warmF;
+    // hujan streak jatuh miring tertiup angin
+    ZM.rain.opacity = 0.75 * rainI;
+    for (const rs of stormRain) {
+      rs.m.visible = rainI > 0.03;
+      const cyc = (f / 30 * 0.85 + rs.ph) % 1;
+      rs.m.position.set(rs.x + cyc * 1.3, 7.6 - cyc * 7.6, rs.z);
+    }
+    // ring gelombang kejut guntur mengembang + memudar (rings = prog grup)
+    for (const rg of stormRings) {
+      const ph = (ringsI + rg.off) % 1;
+      rg.m.visible = ringsI > 0.01;
+      if (!rg.m.visible) continue;
+      const sc = rg.flat ? 0.7 + ph * 6.2 : 0.55 + ph * 3.4;
+      rg.m.scale.set(sc, sc, 1);
+      rg.mat.opacity = (1 - ph) * 0.8;
+    }
+    // turbin berputar pelan, sinar matahari berputar sangat pelan,
+    // awan badai bergeser halus (hidup, bukan statis)
+    for (const rt of stormRotors) rt.g.rotation.z = f * 0.02 + rt.ph;
+    if (stormSunRays) stormSunRays.rotation.z = f * 0.004;
+    for (const cl of stormClouds)
+      cl.g.position.x = cl.x0 + Math.sin(f * 0.008 + cl.ph) * 0.55;
+  } else stormLight.intensity = 0;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -2233,7 +2497,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.rainGalau;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
