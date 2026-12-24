@@ -55,16 +55,20 @@ export const lightFor = (S, f) => {
 // kiri-tengah tidak pernah tertutup cast/kartu (kartu digeser kanan),
 // cast kecil pojok bawah. Think lebih dekat + statis-ish (fairness
 // membaca countdown), thunder wide supaya ring kejut terbaca.
+// Revisi stills 24 Des: look dinaikkan +0,35 (komposisi turun, foreground
+// lumpur kosong menyusut, teks hook dapat headroom), think/reveal/science
+// mundur sedikit, varian sub-shot + drift dihaluskan separuh — ayunan
+// kamera lama meng-crop cast di sub-shot 2 (parallax cast dekat kamera).
 const CAMS = {
-  hook:    [[479.3, 2.0, 12.8], [479.7, 2.1, -1.0], 52],
-  pick:    [[480.0, 2.4, 13.6], [480.0, 2.0, -2.0], 54],
-  think:   [[479.6, 2.1, 11.8], [479.8, 2.1, -1.0], 51],
-  reveal:  [[479.4, 2.2, 12.4], [479.6, 2.2, -1.0], 52],
-  science: [[479.2, 2.3, 12.2], [479.4, 2.4, -1.0], 51],
-  thunder: [[480.0, 2.8, 14.4], [480.0, 1.6, -3.0], 56],
-  loop:    [[479.3, 2.0, 12.8], [479.7, 2.1, -1.0], 52],
+  hook:    [[479.3, 1.9, 12.8], [479.7, 2.45, -1.0], 52],
+  pick:    [[480.0, 2.3, 13.6], [480.0, 2.35, -2.0], 54],
+  think:   [[479.45, 2.0, 12.6], [479.65, 2.45, -1.0], 52],
+  reveal:  [[479.35, 2.1, 13.1], [479.55, 2.55, -1.0], 52],
+  science: [[479.15, 2.2, 12.9], [479.35, 2.75, -1.0], 52],
+  thunder: [[480.0, 2.7, 14.4], [480.0, 1.95, -3.0], 56],
+  loop:    [[479.3, 1.9, 12.8], [479.7, 2.45, -1.0], 52],
 };
-const SUBV = [[0, 0, 0, 0], [0.5, 0.4, -0.7, -3], [-0.5, 0.3, -0.8, -4]];
+const SUBV = [[0, 0, 0, 0], [0.22, 0.18, -0.3, -1.2], [-0.22, 0.14, -0.35, -1.6]];
 export const camAt = (f) => {
   const c = flightCam(f, SHOTS, (S, ff) => {
     const [pos, look, fov] = CAMS[S.grp];
@@ -75,7 +79,7 @@ export const camAt = (f) => {
     const lk = [look[0] + v[0] * 0.5, look[1] + v[1] * 0.4, look[2]];
     // loop statis total: frame terakhir = frame 0 persis (loop mulus)
     const drift = S.grp === 'loop' ? [0, 0, 0, 0]
-      : [(p0[0] < 480 ? 0.3 : -0.3), -0.12, -0.5, -2];
+      : [(p0[0] < 480 ? 0.14 : -0.14), -0.06, -0.22, -0.8];
     return camFromKeys([
       { f: S.a, pos: p0, look: lk, fov: fov + v[3] },
       { f: S.b, pos: [p0[0] + drift[0], p0[1] + drift[1], p0[2] + drift[2]], look: lk, fov: fov + v[3] + drift[3] },
@@ -144,14 +148,18 @@ export const actorsAt = (f, T) => {
   const oo2 = { seed: 151, blink: blinkAt(f, 151), bob: q(id2.bob * 0.5, 3), tilt: q(id2.tilt * 0.5, 1), headTilt: q(id2.headTilt * 0.5, 1), ...ppose };
   // Cast pojok bawah kiri/kanan di semua grup: termometer kiri-tengah
   // (x=479,0) tidak pernah tertutup; hook/loop posisi persis sama.
+  // Revisi stills 24 Des: lead dulu x=481,9 z=4,8 = terpotong kanan di
+  // hook/think/science/loop. Sekarang lead masuk ke x=480,78 dan kedua
+  // cast mundur (z 4,05/4,25, skala naik sedikit) supaya utuh di frame
+  // di semua grup + varian sub-shot + glide antar-grup.
   const spot = {
-    hook:    { lead: [481.9, 4.8, 0.8], partner: [478.1, 5.0, 0.76] },
-    pick:    { lead: [481.9, 4.8, 0.82], partner: [478.1, 5.0, 0.78] },
-    think:   { lead: [481.8, 4.7, 0.78], partner: [478.2, 4.9, 0.74] },
-    reveal:  { lead: [481.9, 4.8, 0.84], partner: [478.1, 5.0, 0.8] },
-    science: { lead: [481.9, 4.8, 0.8], partner: [478.1, 5.0, 0.76] },
-    thunder: { lead: [482.1, 5.0, 0.74], partner: [477.9, 5.2, 0.7] },
-    loop:    { lead: [481.9, 4.8, 0.8], partner: [478.1, 5.0, 0.76] },
+    hook:    { lead: [480.78, 4.05, 0.87], partner: [478.28, 4.25, 0.83] },
+    pick:    { lead: [480.78, 4.05, 0.87], partner: [478.28, 4.25, 0.83] },
+    think:   { lead: [480.78, 4.05, 0.87], partner: [478.28, 4.25, 0.83] },
+    reveal:  { lead: [480.78, 4.05, 0.87], partner: [478.28, 4.25, 0.83] },
+    science: { lead: [480.78, 4.05, 0.87], partner: [478.28, 4.25, 0.83] },
+    thunder: { lead: [481.0, 4.3, 0.8], partner: [478.05, 4.5, 0.76] },
+    loop:    { lead: [480.78, 4.05, 0.87], partner: [478.28, 4.25, 0.83] },
   }[S.grp];
   return [
     { key: 'slead2' + JSON.stringify(oo), draw: (p) => T.charL(p, 'stormLead', oo),
@@ -161,22 +169,35 @@ export const actorsAt = (f, T) => {
   ];
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 6, ...extra });
+// Auto-fit teks ke lebar maks canvas kartu (600px): teks panjang
+// (HOTTER THAN / THIN CHANNEL) dulu meluber keluar canvas/kartu dan
+// terpotong. Ukuran hanya menyusut bila perlu, tidak pernah membesar.
+const fitPx = (g, text, px, maxW, weight = 900) => {
+  g.font = `${weight} ${px}px Arial`;
+  const w = g.measureText(text).width;
+  return w > maxW ? Math.floor(px * maxW / w) : px;
+};
 // Kartu fakta tema badai: navy gelap + garis kuning (pola natron).
 const drawCard = (big, small, bigPx = 112) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
   g.fillStyle = 'rgba(14,26,48,0.92)'; g.strokeStyle = '#ffd76a'; g.lineWidth = 9;
   g.beginPath(); g.roundRect(-260, -140, 520, 280, 34); g.fill(); g.stroke();
-  g.fillStyle = '#ffd76a'; g.font = `900 ${bigPx}px Arial`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#ffd76a'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `900 ${fitPx(g, big, bigPx, 484)}px Arial`;
   g.fillText(big, 0, small ? -42 : 6);
-  if (small) { g.fillStyle = '#ffffff'; g.font = '700 48px Arial'; g.fillText(small, 0, 80); }
+  if (small) { g.fillStyle = '#ffffff';
+    g.font = `700 ${fitPx(g, small, 48, 484, 700)}px Arial`; g.fillText(small, 0, 80); }
   g.restore(); };
 // FRAME 0 / thumbnail: teks maks 3 kata, sebesar mungkin, outline gelap
-// supaya terbaca di atas awan badai. Loop memakai posisi/skala sama.
+// supaya terbaca di atas awan badai. Baris 1 auto-fit maks 536px canvas
+// (HOTTER THAN di 104px = ~710px, dulu terbaca "OTTER THA"); FALLS/UP?
+// loop tidak kena fit, ukuran persis seperti sebelumnya.
 const drawHookText = (line1, line2) => (p) => { const g = p.g; g.save(); g.translate(300, 500);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.font = '900 104px Arial';
-  g.strokeStyle = '#0e1a30'; g.lineWidth = 20;
+  const px1 = fitPx(g, line1, 104, 536), px2 = fitPx(g, line2, 150, 470);
+  g.strokeStyle = '#0e1a30';
+  g.font = `900 ${px1}px Arial`; g.lineWidth = Math.round(px1 * 0.19);
   g.strokeText(line1, 0, -72); g.fillStyle = '#ffffff'; g.fillText(line1, 0, -72);
-  g.font = '900 150px Arial';
+  g.font = `900 ${px2}px Arial`; g.lineWidth = Math.round(px2 * 0.13);
   g.strokeText(line2, 0, 68); g.fillStyle = '#ffd76a'; g.fillText(line2, 0, 68);
   g.restore(); };
 // Taruhan komentar detik 3-8: A/B/C besar + PICK ONE (prompt di video).
@@ -206,14 +227,18 @@ const drawThink = (num) => (p) => { const g = p.g; g.save(); g.translate(300, 50
   g.restore(); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.grp === 'hook') out.push(FX('hooktext', drawHookText('HOTTER THAN', 'SUN?'), [480.3, 4.0, 3.6], 1.6, { alpha: 0.99, order: 7 }));
+  // hook lebih lebar dari loop (FALLS UP? aman di posisi lama): hook
+  // digeser kiri + turun + skala 1,5 supaya utuh dengan margin.
+  if (S.grp === 'hook') out.push(FX('hooktext', drawHookText('HOTTER THAN', 'SUN?'), [480.05, 3.8, 3.6], 1.5, { alpha: 0.99, order: 7 }));
   if (S.grp === 'pick') out.push(FX('pick', drawPick, [481.0, 2.6, 3.4], 1.55, { alpha: 0.98, order: 7 }));
   if (S.grp === 'think') {
     const num = Math.max(1, Math.min(5, 5 - Math.floor((f - 270) / 30)));
     out.push(FX('think' + num, drawThink(num), [481.1, 2.7, 3.2], 1.4, { alpha: 0.98, order: 7 }));
   }
   if (S.grp === 'reveal') out.push(FX('card30k', drawCard('30,000°C', '5× SUN SURFACE', 104), [481.0, 3.1, 3.2], 1.35, { alpha: 0.97, order: 7 }));
-  if (S.grp === 'science') out.push(FX('cardthin', drawCard('THIN CHANNEL', 'OF AIR', 76), [481.0, 3.1, 3.2], 1.35, { alpha: 0.97, order: 7 }));
+  // science dulu terpotong kanan ("THIN CHANNE"): digeser kiri dari
+  // posisi reveal/thunder + skala naik 1,42 (lebih terbaca, tetap utuh).
+  if (S.grp === 'science') out.push(FX('cardthin', drawCard('THIN CHANNEL', 'OF AIR', 76), [480.25, 3.0, 3.2], 1.42, { alpha: 0.97, order: 7 }));
   if (S.grp === 'thunder') out.push(FX('cardthunder', drawCard('THUNDER', '= EXPLODING AIR', 104), [481.0, 3.2, 3.2], 1.35, { alpha: 0.97, order: 7 }));
   if (S.grp === 'loop') out.push(FX('looptext', drawHookText('FALLS', 'UP?'), [480.3, 4.0, 3.6], 1.6, { alpha: 0.99, order: 7 }));
   return out;

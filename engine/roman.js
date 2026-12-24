@@ -559,9 +559,11 @@ export const charL=(p,key,opts={})=>{
   const hand=(side,pose)=>{
     const sx=cx+side*bw*0.8, sy=shoY+18;
     switch(pose){
-      case 'point': return [[sx,sy],[cx+side*bw*1.7,shoY+hgt*0.12],[cx+side*bw*2.3,shoY+hgt*0.2]];
+      // point/wave dipendekkan 24 Des: tangan lama di cx±bw*2,3 = x≈610
+      // keluar canvas kartu 600px, tangan terpotong kartunya sendiri.
+      case 'point': return [[sx,sy],[cx+side*bw*1.55,shoY+hgt*0.12],[cx+side*bw*1.92,shoY+hgt*0.2]];
       case 'up': return [[sx,sy],[cx+side*bw*1.5,shoY-hgt*0.1],[cx+side*bw*1.7,shoY-hgt*0.26]];
-      case 'wave': return [[sx,sy],[cx+side*bw*1.5,shoY-hgt*0.08],[cx+side*(bw*1.7+Math.sin(wv)*26),shoY-hgt*0.24]];
+      case 'wave': return [[sx,sy],[cx+side*bw*1.5,shoY-hgt*0.08],[cx+side*(bw*1.6+Math.sin(wv)*22),shoY-hgt*0.24]];
       case 'cheek': return [[sx,sy],[cx+side*bw*1.5,shoY+hgt*0.14],[cx+side*r*0.98,headCy+r*0.5]];
       case 'belly': return [[sx,sy],[cx+side*bw*1.4,hipY-hgt*0.04],[cx+side*bw*0.55,hipY+hgt*0.02]];
       case 'hip': return [[sx,sy],[cx+side*bw*1.6,shoY+hgt*0.16],[cx+side*bw*0.95,hipY-hgt*0.06]];

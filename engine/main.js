@@ -1848,7 +1848,7 @@ const ZX = 480;
 const storm = new THREE.Group(); storm.position.set(ZX, 0, 0); world.add(storm);
 const ZM = {
   ground: toon({ color: '#5a7248' }), groundLite: toon({ color: '#6e8a54' }),
-  groundDry: toon({ color: '#8a9a58' }), mud: toon({ color: '#6e5a42' }),
+  groundDry: toon({ color: '#8a9a58' }), mud: toon({ color: '#5f6b3f' }),
   grass: toon({ color: '#4a7a3e' }), grassDry: toon({ color: '#a8a85e' }),
   fence: toon({ color: '#7a5c3e' }), fenceDark: toon({ color: '#5e4630' }),
   hill: toon({ color: '#4e6e52' }), hillFar: toon({ color: '#5e7e66' }),
@@ -1857,16 +1857,18 @@ const ZM = {
   turbine: toon({ color: '#e8ecf0' }), rock: toon({ color: '#7d8478' }),
   cloud: toon({ color: '#3a4658' }), cloudLite: toon({ color: '#4e5e72' }),
   cloudDark: toon({ color: '#2c3646' }),
-  board: toon({ color: '#f4ecd8' }), navy: toon({ color: '#1e3a6e' }),
+  // papan krem lebih gelap + merkuri merah jenuh + kaca tipis: kolom
+  // dulu terbaca pink pucat di stills (kaca 0,28 mencuci merahnya).
+  board: toon({ color: '#e7d7b4' }), navy: toon({ color: '#1e3a6e' }),
   tick: toon({ color: '#2e3440' }),
-  glass: new THREE.MeshBasicMaterial({ color: '#cfe8f2', transparent: true, opacity: 0.28, fog: true, depthWrite: false }),
-  mercury: new THREE.MeshBasicMaterial({ color: '#e8322a', fog: true }),
+  glass: new THREE.MeshBasicMaterial({ color: '#cfe8f2', transparent: true, opacity: 0.12, fog: true, depthWrite: false }),
+  mercury: new THREE.MeshBasicMaterial({ color: '#e1061f', fog: true }),
   sunBand: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
   sunDisc: new THREE.MeshBasicMaterial({ color: '#ffd76a', fog: true }),
   sunCore: new THREE.MeshBasicMaterial({ color: '#fff3c4', fog: true }),
   sunRay: new THREE.MeshBasicMaterial({ color: '#f2a83a', transparent: true, opacity: 0.9, fog: true }),
-  boltCore: new THREE.MeshBasicMaterial({ color: '#fff8d8', transparent: true, opacity: 0.9, fog: false, depthWrite: false }),
-  boltGlow: new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0.4, fog: false, depthWrite: false }),
+  boltCore: new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.95, fog: false, depthWrite: false }),
+  boltGlow: new THREE.MeshBasicMaterial({ color: '#ffdf5e', transparent: true, opacity: 0.5, fog: false, depthWrite: false }),
   rain: new THREE.MeshBasicMaterial({ color: '#bcd8ee', transparent: true, opacity: 0.4, fog: true, depthWrite: false }),
   ring: new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0, fog: true, depthWrite: false }),
   puddle: new THREE.MeshBasicMaterial({ color: '#8fb2cc', transparent: true, opacity: 0.5, fog: true }),
@@ -1883,26 +1885,39 @@ let stormMercury = null, stormMercuryCap = null, stormBolt = null, stormSunRays 
       (r() - 0.5) * 58, 0.005, 7 - r() * 46, storm, { cast: false }));
     q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.4;
   }
-  const apron = noNd(add(new THREE.PlaneGeometry(26, 7.5), ZM.mud, 0, 0.02, 5.6, storm, { cast: false }));
+  // apron tanah basah hijau-cokelat hanya di sekitar hero (dulu bidang
+  // lumpur cokelat 26x7,5 menelan sepertiga bawah frame). Foreground
+  // dekat kamera = padang rumput berbercak + genangan + rumpun kecil.
+  const apron = noNd(add(new THREE.PlaneGeometry(24, 4.6), ZM.mud, 0, 0.02, 3.9, storm, { cast: false }));
   apron.rotation.x = -Math.PI / 2; apron.receiveShadow = true;
-  for (let i = 0; i < 9; i++) { // genangan hujan foreground
-    const p = noNd(add(new THREE.CircleGeometry(0.55 + r() * 0.8, 20), ZM.puddle,
-      (r() - 0.5) * 17, 0.035, 3.2 + r() * 4.6, storm, { cast: false }));
+  for (let i = 0; i < 30; i++) { // bercak prairie foreground, tersebar penuh
+    const q = noNd(add(new THREE.CircleGeometry(0.7 + r() * 1.5, 16),
+      i % 4 === 0 ? ZM.mud : (i % 3 ? ZM.groundLite : ZM.groundDry),
+      (r() - 0.5) * 23, 0.012 + (i % 5) * 0.002, 8.6 - r() * 12, storm, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.45 + r() * 0.35;
+  }
+  for (let i = 0; i < 14; i++) { // genangan hujan foreground, lebih kecil
+    const p = noNd(add(new THREE.CircleGeometry(0.45 + r() * 0.65, 20), ZM.puddle,
+      (r() - 0.5) * 20, 0.035, 2.2 + r() * 6.0, storm, { cast: false }));
     p.rotation.x = -Math.PI / 2; p.scale.y = 0.55; p.renderOrder = 1;
   }
-  // rumpun rumput tersebar logis di seluruh plain (bukan mengelompok)
-  for (let i = 0; i < 170; i++) {
-    let x = (r() - 0.5) * 46, z = 7 - r() * 34;
+  // rumpun rumput tersebar logis di seluruh plain (bukan mengelompok);
+  // dekat kamera jauh lebih kecil supaya tidak jadi piramida raksasa.
+  for (let i = 0; i < 230; i++) {
+    let x = (r() - 0.5) * 46, z = 8 - r() * 35;
     if (Math.abs(x + 1) < 1.4 && z > -0.5 && z < 3.4) x += 2.6; // jangan tutupi termometer
-    const h = 0.32 + r() * 0.42;
-    const t = add(new THREE.ConeGeometry(0.15 + r() * 0.15, h, 6),
+    const near = z > 2.5 ? 0.45 : 1;
+    const h = (0.24 + r() * 0.32) * near;
+    const t = add(new THREE.ConeGeometry((0.1 + r() * 0.1) * (z > 2.5 ? 0.6 : 1), h, 5),
       i % 3 ? ZM.grass : ZM.grassDry, x, h / 2, z, storm, { cast: false });
-    t.rotation.z = (r() - 0.5) * 0.45; t.rotation.x = (r() - 0.5) * 0.2;
+    t.scale.z = 0.7;
+    t.rotation.z = (r() - 0.5) * 0.55; t.rotation.x = (r() - 0.5) * 0.25;
   }
-  for (let i = 0; i < 26; i++) { // batu kecil tersebar
-    const sc = 0.14 + r() * 0.34;
+  for (let i = 0; i < 26; i++) { // batu kecil tersebar, kecil dekat kamera
+    const z = 6 - r() * 24;
+    const sc = (0.14 + r() * 0.34) * (z > 3 ? 0.55 : 1);
     const b = add(new THREE.DodecahedronGeometry(sc, 0), ZM.rock,
-      (r() - 0.5) * 30, sc * 0.45, 6 - r() * 24, storm);
+      (r() - 0.5) * 30, sc * 0.45, z, storm);
     b.scale.y = 0.68; b.rotation.y = r() * 3;
   }
   // pagar prairie membentang di belakang hero + segmen diagonal kanan
@@ -1998,9 +2013,9 @@ let stormMercury = null, stormMercuryCap = null, stormBolt = null, stormSunRays 
     }
     const bulb = add(new THREE.SphereGeometry(0.64, 18, 14), ZM.mercury, 0, 0.88, 0, th);
     bulb.scale.y = 0.92;
-    const mercGeo = new THREE.CylinderGeometry(0.2, 0.2, 1, 14); mercGeo.translate(0, 0.5, 0);
+    const mercGeo = new THREE.CylinderGeometry(0.23, 0.23, 1, 14); mercGeo.translate(0, 0.5, 0);
     stormMercury = add(mercGeo, ZM.mercury, 0, 0.88, 0, th, { cast: false });
-    stormMercuryCap = add(new THREE.SphereGeometry(0.21, 12, 10), ZM.mercury, 0, 3.2, 0, th, { cast: false });
+    stormMercuryCap = add(new THREE.SphereGeometry(0.24, 12, 10), ZM.mercury, 0, 3.2, 0, th, { cast: false });
     const glass = noNd(add(new THREE.CylinderGeometry(0.35, 0.35, 4.45, 18), ZM.glass, 0, 3.1, 0, th, { cast: false }));
     glass.renderOrder = 3;
     const glassBulb = noNd(add(new THREE.SphereGeometry(0.72, 18, 14), ZM.glass, 0, 0.88, 0, th, { cast: false }));
@@ -2017,6 +2032,10 @@ let stormMercury = null, stormMercuryCap = null, stormBolt = null, stormSunRays 
     add(new THREE.SphereGeometry(0.11, 10, 8), ZM.sunBand, 0, 6.4, 0, th, { cast: false }); // ujung penangkal
   }
   // ---- petir zigzag: awan -> ujung penangkal termometer + cabang ----
+  // Revisi stills 24 Des: jalur lama miring lebar + segmen tebal terbaca
+  // bingkai berlian emas. Sekarang nyaris vertikal di atas batang (x=-1),
+  // 5 tekukan sudut lancip, inti putih tipis + glow kuning tipis, cabang
+  // lebih tipis/pendek — terbaca petir menyambar di frame 0 ukuran HP.
   { stormBolt = new THREE.Group(); storm.add(stormBolt);
     const seg = (a, b, rad, mat) => {
       const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
@@ -2026,14 +2045,25 @@ let stormMercury = null, stormMercuryCap = null, stormBolt = null, stormSunRays 
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
       m.renderOrder = 5; return m;
     };
-    const main = [[-3.1, 9.1, 0.2], [-2.0, 7.7, 0.7], [-2.7, 7.05, 0.9], [-1.55, 6.05, 1.3], [-1.0, 6.42, 1.6]];
-    const branch = [[-2.0, 7.7, 0.7], [-0.7, 6.6, 0.4], [-1.15, 5.6, 0.2]];
-    const branch2 = [[-2.7, 7.05, 0.9], [-3.9, 6.1, 0.5], [-3.55, 5.15, 0.3]];
-    for (const pts of [main, branch, branch2])
+    const joint = (a, rad, mat) => {
+      const m = noNd(add(new THREE.SphereGeometry(rad, 8, 6), mat, a[0], a[1], a[2], stormBolt, { cast: false }));
+      m.renderOrder = 5; return m;
+    };
+    const main = [[-1.45, 8.8, 0.9], [-0.72, 7.95, 1.1], [-1.28, 7.3, 1.3],
+      [-0.7, 6.78, 1.45], [-1.12, 6.52, 1.55], [-1.0, 6.42, 1.6]];
+    const branch = [[-0.72, 7.95, 1.1], [-0.18, 7.25, 0.95], [-0.48, 6.6, 0.85]];
+    const branch2 = [[-1.28, 7.3, 1.3], [-1.92, 6.72, 1.05], [-1.68, 6.08, 0.95]];
+    for (const pts of [main, branch, branch2]) {
+      const glowR = pts === main ? 0.11 : 0.06, coreR = pts === main ? 0.05 : 0.028;
       for (let i = 0; i < pts.length - 1; i++) {
-        seg(pts[i], pts[i + 1], pts === main ? 0.2 : 0.11, ZM.boltGlow);
-        seg(pts[i], pts[i + 1], pts === main ? 0.09 : 0.05, ZM.boltCore);
+        seg(pts[i], pts[i + 1], glowR, ZM.boltGlow);
+        seg(pts[i], pts[i + 1], coreR, ZM.boltCore);
+        if (i > 0) { joint(pts[i], glowR, ZM.boltGlow); joint(pts[i], coreR, ZM.boltCore); }
       }
+    }
+    // kilau titik sambaran di ujung penangkal
+    joint([-1.0, 6.42, 1.6], 0.17, ZM.boltGlow);
+    joint([-1.0, 6.42, 1.6], 0.09, ZM.boltCore);
   }
   // streak hujan jatuh (opacity + posisi di worldState)
   for (let i = 0; i < 120; i++) {
@@ -2346,10 +2376,10 @@ function worldState(S, f) {
     // kilat berkedip deterministik per frame (pseudo-random dari f):
     // tidak pernah padam total saat bolt tinggi, frame 0 tetap terbaca.
     const hash = Math.abs(Math.sin((f + 7) * 127.1) * 43758.5453) % 1;
-    const flick = 0.55 + 0.45 * hash;
+    const flick = 0.72 + 0.28 * hash;
     const boltVis = Math.min(1, boltI * flick);
     ZM.boltCore.opacity = boltVis;
-    ZM.boltGlow.opacity = boltVis * 0.45;
+    ZM.boltGlow.opacity = boltVis * 0.55;
     stormBolt.visible = boltI > 0.03;
     stormBolt.scale.set(1 + boltVis * 0.03, 1, 1);
     stormLight.intensity = 30 * boltI * flick + 3 * warmF;
