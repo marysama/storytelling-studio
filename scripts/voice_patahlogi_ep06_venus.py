@@ -7,41 +7,43 @@ from libra_tts import LibraTTS
 # (koma->titik, titik->titik tiga). Pola ep06 ngengat: fakta
 # excited/cheerful/warm -> tender -> galau sad/whispering melow bukan nangis,
 # pace/gain/atempo menurun, <sigh> di jembatan galau.
+# v2: render pertama 136 dtk terlalu panjang -> pace normal galau
+# (whispering tetap slow), atempo +0.14, jeda x0.75.
 OUTDIR = "out/voice-patahlogi-ep06-venus"; os.makedirs(OUTDIR, exist_ok=True)
 WORK = "/tmp/libra-ep06-venus"; os.makedirs(WORK, exist_ok=True)
 VOICE = "maya"
 
 # (text, style, pace, gain, pause_after, atempo)
 beats = [
-    ("Tahukah kamu?", "excited", None, 1.00, 0.22, 1.00),
-    ("Venus flytrap tidak menutup. hanya karena disentuh sekali!!", "cheerful", "fast", 1.00, 0.32, 1.00),
-    ("Di dalam daunnya. ada rambut-rambut kecil yang peka...", "warm", None, 0.98, 0.40, 1.00),
-    ("Satu sentuhan. dianggap belum tentu mangsa...", "warm", None, 0.96, 0.45, 1.00),
-    ("Tapi kalau tersentuh lagi. dalam waktu sekitar dua puluh detik. daunnya langsung menutup...", "tender", "slow", 0.94, 1.15, 0.98),
-    ("<sigh> Pagi ini. tulisan itu muncul lagi...", "sad", "slow", 0.90, 0.45, 0.97),
-    ("mengetik...", "tender", "slow", 0.88, 0.55, 0.96),
-    ("Lalu hilang...", "sad", "slow", 0.87, 0.60, 0.96),
-    ("Aku pura-pura lanjut memakai bedak. seolah tidak melihat apa-apa...", "tender", "slow", 0.88, 0.55, 0.96),
-    ("Lima detik kemudian. tulisan itu muncul lagi...", "sad", "slow", 0.86, 0.50, 0.95),
-    ("Dan tanganku berhenti. sebelum otakku sempat melarang...", "sad", "slow", 0.85, 0.60, 0.95),
-    ("Padahal belum ada satu kata pun yang terkirim...", "tender", "slow", 0.84, 0.55, 0.95),
-    ("Tapi aku sudah menyusun jawaban. untuk pertanyaan yang bahkan belum dia tanyakan...", "sad", "slow", 0.84, 0.55, 0.94),
-    ("\"Kabar baik. Kamu sendiri gimana?\"...", "tender", "slow", 0.86, 0.45, 0.96),
-    ("Terlalu cepat...", "whispering", "slow", 0.82, 0.55, 0.94),
-    ("\"Baik kok.\"...", "tender", "slow", 0.84, 0.45, 0.96),
-    ("Terlalu dingin...", "whispering", "slow", 0.81, 0.60, 0.94),
-    ("Lalu tulisan itu hilang. untuk ketiga kalinya...", "sad", "slow", 0.82, 0.55, 0.94),
-    ("Kali ini. tidak kembali...", "whispering", "slow", 0.80, 0.85, 0.93),
-    ("Aku menatap cermin. Bedak di pipi kiriku belum rata...", "sad", "slow", 0.82, 0.60, 0.94),
-    ("Daun itu menutup. setelah dua sentuhan...", "tender", "slow", 0.82, 0.55, 0.94),
-    ("Aku justru membuka lagi. semua yang susah payah kututup...", "sad", "slow", 0.81, 0.65, 0.93),
-    ("Ponselnya tidak jadi kubalik...", "tender", "slow", 0.81, 0.55, 0.94),
-    ("Kutaruh lagi. di samping cermin. layarnya menghadap ke atas...", "sad", "slow", 0.80, 0.60, 0.93),
-    ("Biar kalau tulisan itu muncul lagi. aku tidak terlambat melihatnya...", "whispering", "slow", 0.79, 0.65, 0.93),
-    ("Bedak di pipi kiriku. masih belum rata...", "sad", "slow", 0.79, 0.60, 0.93),
-    ("Tapi tanganku. tidak mau lanjut...", "whispering", "slow", 0.78, 0.65, 0.92),
-    ("Aku cuma duduk. menatap layar yang diam...", "sad", "slow", 0.78, 0.70, 0.92),
-    ("Menunggu seseorang. yang bahkan tidak jadi bicara...", "whispering", "slow", 0.77, 0.0, 0.92),
+    ("Tahukah kamu?", "excited", None, 1.00, 0.17, 1.14),
+    ("Venus flytrap tidak menutup. hanya karena disentuh sekali!!", "cheerful", "fast", 1.00, 0.24, 1.14),
+    ("Di dalam daunnya. ada rambut-rambut kecil yang peka...", "warm", None, 0.98, 0.3, 1.14),
+    ("Satu sentuhan. dianggap belum tentu mangsa...", "warm", None, 0.96, 0.34, 1.14),
+    ("Tapi kalau tersentuh lagi. dalam waktu sekitar dua puluh detik. daunnya langsung menutup...", "tender", None, 0.94, 0.86, 1.12),
+    ("<sigh> Pagi ini. tulisan itu muncul lagi...", "sad", None, 0.90, 0.34, 1.11),
+    ("mengetik...", "tender", None, 0.88, 0.41, 1.1),
+    ("Lalu hilang...", "sad", None, 0.87, 0.45, 1.1),
+    ("Aku pura-pura lanjut memakai bedak. seolah tidak melihat apa-apa...", "tender", None, 0.88, 0.41, 1.1),
+    ("Lima detik kemudian. tulisan itu muncul lagi...", "sad", None, 0.86, 0.38, 1.09),
+    ("Dan tanganku berhenti. sebelum otakku sempat melarang...", "sad", None, 0.85, 0.45, 1.09),
+    ("Padahal belum ada satu kata pun yang terkirim...", "tender", None, 0.84, 0.41, 1.09),
+    ("Tapi aku sudah menyusun jawaban. untuk pertanyaan yang bahkan belum dia tanyakan...", "sad", None, 0.84, 0.41, 1.08),
+    ("\"Kabar baik. Kamu sendiri gimana?\"...", "tender", None, 0.86, 0.34, 1.1),
+    ("Terlalu cepat...", "whispering", "slow", 0.82, 0.41, 1.08),
+    ("\"Baik kok.\"...", "tender", None, 0.84, 0.34, 1.1),
+    ("Terlalu dingin...", "whispering", "slow", 0.81, 0.45, 1.08),
+    ("Lalu tulisan itu hilang. untuk ketiga kalinya...", "sad", None, 0.82, 0.41, 1.08),
+    ("Kali ini. tidak kembali...", "whispering", "slow", 0.80, 0.64, 1.07),
+    ("Aku menatap cermin. Bedak di pipi kiriku belum rata...", "sad", None, 0.82, 0.45, 1.08),
+    ("Daun itu menutup. setelah dua sentuhan...", "tender", None, 0.82, 0.41, 1.08),
+    ("Aku justru membuka lagi. semua yang susah payah kututup...", "sad", None, 0.81, 0.49, 1.07),
+    ("Ponselnya tidak jadi kubalik...", "tender", None, 0.81, 0.41, 1.08),
+    ("Kutaruh lagi. di samping cermin. layarnya menghadap ke atas...", "sad", None, 0.80, 0.45, 1.07),
+    ("Biar kalau tulisan itu muncul lagi. aku tidak terlambat melihatnya...", "whispering", "slow", 0.79, 0.49, 1.07),
+    ("Bedak di pipi kiriku. masih belum rata...", "sad", None, 0.79, 0.45, 1.07),
+    ("Tapi tanganku. tidak mau lanjut...", "whispering", "slow", 0.78, 0.49, 1.06),
+    ("Aku cuma duduk. menatap layar yang diam...", "sad", None, 0.78, 0.52, 1.06),
+    ("Menunggu seseorang. yang bahkan tidak jadi bicara...", "whispering", "slow", 0.77, 0.0, 1.06),
 ]
 
 tts = LibraTTS(backend="onnx")
