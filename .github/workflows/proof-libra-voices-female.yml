@@ -1,0 +1,34 @@
+name: Proof Libra TTS voice cewek (fakta ke sad)
+# 2026-12-24: user mau selingan voice cewek-cowok mirip Sam, viewers cewek TikTok banyak.
+# Render 4 cewek nina sofia aliya maya, naskah sama proof cowok, file terpisah.
+# Sam tetap voice produksi terkunci, tidak diubah.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "proof-libra-voices-female"
+concurrency:
+  group: proof-libra-voices-female
+  cancel-in-progress: false
+jobs:
+  libra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Libra-TTS ONNX CPU
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "libra-tts[onnx] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip"
+          pip install soundfile numpy "tokenizers==0.22.1"
+      - name: Render 4 voice cewek fakta ke sad
+        run: python scripts/proof_libra_voices_female.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-libra-voices-female
+          path: out/libra-voices-female/
+          retention-days: 14
