@@ -1,0 +1,33 @@
+name: Voice PatahLogi Ep6 Venus (Libra TTS Maya)
+# 2026-12-24: Ep6 pengganti Venus flytrap, voice selingan cewek Maya
+# terkunci user. Render per-beat wav/mp3 + full.mp3 + log.json durasi.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "diabaikan (kompatibilitas helper dispatch)"
+        required: false
+        default: "patahlogi-ep06-venus"
+concurrency:
+  group: voice-patahlogi-ep06-venus
+  cancel-in-progress: false
+jobs:
+  libra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Libra-TTS ONNX CPU
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "libra-tts[onnx] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip"
+          pip install soundfile numpy "tokenizers==0.22.1"
+      - name: Render voice Ep6 Venus voice Maya
+        run: python scripts/voice_patahlogi_ep06_venus.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-patahlogi-ep06-venus
+          path: out/voice-patahlogi-ep06-venus/
+          retention-days: 14
