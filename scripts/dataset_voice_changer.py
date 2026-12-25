@@ -31,7 +31,7 @@ def build(lang):
         rows += ["I am so happy to hear that good news today!","I feel sad, but I still try to smile gently.","Wow, that is amazing, I never expected such a good result!","Please speak more slowly, I do not understand you yet.","Thank you so much, your help means a lot to me.","I am angry because that promise was broken again.","I am afraid of being alone in this dark place.","Just relax, everything will be fine in time."]
     return rows
 
-styles=["neutral","cheerful","tender","sad","excited"]
+styles=["cheerful","tender","sad","excited"]
 def trim(a,thr=0.006):
     idx=np.where(np.abs(a)>thr)[0]
     if len(idx)==0: return a
@@ -41,12 +41,12 @@ manifest=[]; total=0.0
 for lang in ["id","en"]:
     rows=build(lang)
     for i,text in enumerate(rows):
-        style=styles[i%len(styles)] if i%3==0 else "neutral"
+        style=styles[i%len(styles)] if i%3==0 else "cheerful"
         try:
             audio=trim(np.asarray(tts.synthesize(text,voice=voice,lang=lang,style=style,seed=1000+i),dtype=np.float32))
         except Exception as e:
-            print("retry neutral",lang,i,e,flush=True)
-            audio=trim(np.asarray(tts.synthesize(text,voice=voice,lang=lang,style="neutral",seed=1000+i),dtype=np.float32))
+            print("retry cheerful",lang,i,e,flush=True)
+            audio=trim(np.asarray(tts.synthesize(text,voice=voice,lang=lang,style="cheerful",seed=1000+i),dtype=np.float32))
         peak=np.abs(audio).max()
         if peak>0.89: audio=audio*(0.89/peak)
         name=f"{voice}_{lang}_{i:04d}.wav"
