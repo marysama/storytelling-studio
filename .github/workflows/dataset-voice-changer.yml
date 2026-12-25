@@ -1,0 +1,30 @@
+name: Dataset voice changer Sam Maya (Libra)
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        required: false
+        default: "dataset-voice-changer"
+jobs:
+  dataset:
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [sam, maya]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Libra-TTS ONNX CPU
+        run: |
+          pip install "libra-tts[onnx] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip"
+          pip install soundfile numpy "tokenizers==0.22.1"
+      - name: Render dataset
+        run: python scripts/dataset_voice_changer.py ${{ matrix.voice }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-${{ matrix.voice }}
+          path: out/dataset-${{ matrix.voice }}/
+          retention-days: 7
