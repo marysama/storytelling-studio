@@ -764,6 +764,83 @@ elif _cfg.get("sfx") == "natron":
     place(sfx, tick(), W("l09", "higher"), 0.45)
     place(sfx, tick(), W("l09", "lower"), 0.45)
     print("natron cue ok", flush=True)
+elif _cfg.get("sfx") == "waterfall":
+    # Upward waterfall Kinder Downfall (31 Des): ambience air terjun
+    # kontinu (noise lowpass + desis spray pelan, BUKAN bed melodis),
+    # wind gust persis kata "wind" (kuat di l04, pelan di taruhan
+    # l02/l08), spray hiss persis "spray" (l06) + "throws" (l05),
+    # whoosh naik persis "up" (l01/l05), tick tiap opsi taruhan,
+    # tetes kecil persis "trickle" (l07), whoosh janji "Tomorrow".
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def wind_gust(t0, d=2.6, gain=0.20):
+        """Hembusan angin: noise lowpass membengkak, cutoff terasa naik
+        lewat lapisan band menengah yang ikut membengkak."""
+        n = int(d * SR); t = np.arange(n) / SR
+        envv = np.sin(np.pi * np.minimum(1, t / d)) ** 1.5
+        low = lp_fast(noise(d), 520) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.55 * t))
+        mid = hp_fast(lp_fast(noise(d), 1900), 700) * np.minimum(1, t / (d * 0.45))
+        place(sfx, ((low * 1.15 + mid * 0.55) * envv * gain).astype(np.float32), t0)
+    def spray_hiss(t0, d=2.0, gain=0.13):
+        """Desis spray: noise highpass halus membengkak lalu surut."""
+        n = int(d * SR); t = np.arange(n) / SR
+        sig = hp_fast(noise(d), 3400) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.35 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def whoosh_up(t0, gain=0.20, dur=0.8):
+        """Air terlempar naik: whoosh band menengah cepat."""
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 4600), 650) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def drip(t0, gain=0.10):
+        """Tetes trickle musim panas: sine turun pendek."""
+        d = 0.16; n = int(d * SR); t = np.arange(n) / SR
+        sig = np.sin(2 * np.pi * (980 - 520 * t / d) * t) * np.exp(-t * 26) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # ambience air terjun kontinu di bawah dialog: deru rendah +
+    # lapisan spray jauh, modulasi pelan tak beraturan (bukan musik)
+    fall = lp_fast(noise(DUR), 880)
+    fall = fall / (np.sqrt(np.mean(fall ** 2)) + 1e-9) * 0.011
+    spray_far = hp_fast(lp_fast(noise(DUR), 5200), 2400)
+    spray_far = spray_far / (np.sqrt(np.mean(spray_far ** 2)) + 1e-9) * 0.0035
+    amb = (fall + spray_far) * (0.82 + 0.18 * np.sin(2 * np.pi * 0.09 * t_all))
+    amb[: int(0.4 * SR)] *= np.linspace(0, 1, int(0.4 * SR))
+    amb[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))
+    place(sfx, amb.astype(np.float32), 0)
+    whoosh_up(W("l01", "up"), 0.24, 0.9)                     # hook: air naik
+    spray_hiss(W("l01", "waterfall"), 1.6, 0.09)
+    for opt in ["Gravity", "wind", "camera"]:                # taruhan A/B/C
+        place(sfx, tick(), W("l02", opt), 0.5)
+    wind_gust(W("l02", "wind"), 1.7, 0.11)                   # gust pelan di "wind"
+    place(sfx, tick(), W("l03", "Thirty"), 0.42)             # kartu 30 m
+    spray_hiss(W("l03", "dropping"), 2.2, 0.10)              # air jatuh dari tebing
+    wind_gust(W("l04", "wind"), 3.4, 0.26)                   # GUST KUAT persis "wind"
+    place(sfx, rumble(1.8, 0.30), W("l04", "slams"))         # angin menghantam tebing
+    place(sfx, tick(), W("l04", "seventy-five"), 0.45)       # kartu 75 km/h
+    whoosh_up(W("l05", "up"), 0.22, 0.9)                     # udara terdesak naik
+    whoosh_up(W("l05", "throws"), 0.26, 1.0)                 # air terlempar balik
+    spray_hiss(W("l05", "throws"), 2.0, 0.13)
+    spray_hiss(W("l06", "spray"), 2.6, 0.16)                 # SPRAY HISS persis "spray"
+    wind_gust(W("l06", "miles"), 2.4, 0.12)                  # awan spray terbawa jauh
+    for i in range(4):                                       # trickle musim panas
+        drip(W("l07", "trickle") + i * 0.38, 0.10 - i * 0.015)
+    whoosh_up(W("l07", "upside-down"), 0.16, 0.8)             # Hawaii/India
+    for opt in ["gravity", "wind", "camera"]:                # taruhan penutup
+        place(sfx, tick(), W("l08", opt), 0.5)
+    wind_gust(W("l08", "wind"), 1.6, 0.10)
+    whoosh_up(W("l08", "Tomorrow"), 0.22, 0.85)              # janji besok
+    place(sfx, tick(), W("l08", "true"), 0.45)
+    place(sfx, tick(), W("l08", "false"), 0.45)
+    print("waterfall cue ok", flush=True)
 elif _cfg.get("sfx") == "storm":
     # Quiz higher-or-lower padang badai (25 Des): bed angin+hujan rendah
     # (noise, bukan melodi), crack guntur persis "Lightning"/"Higher",

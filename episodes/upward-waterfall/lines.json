@@ -1,0 +1,66 @@
+[
+ {
+  "id": "l01",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 6,
+  "text": "This waterfall is falling... up.",
+  "who": "narrator",
+  "instruct": "请用惊奇难以置信、像目击者低声报告、最后一个词上扬带转折的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l02",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 84,
+  "text": "Gravity glitch, the wind, or a camera trick? Pick A, B, or C.",
+  "who": "narrator",
+  "instruct": "请用明亮俏皮带挑战、邀请观众下注猜测的语气说一句话，三个选项分明，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l03",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 237,
+  "text": "Kinder Downfall, England. Thirty metres of water dropping off a moorland cliff.",
+  "who": "narrator",
+  "instruct": "请用平静清晰、像介绍地点的讲解语气说一句话，数字清楚，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l04",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 381,
+  "text": "Then a west wind slams the cliff face — over seventy-five kilometres an hour.",
+  "who": "narrator",
+  "instruct": "请用逐渐紧张、强风扑面而来的语气说一句话，数字清楚有力量，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l05",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 540,
+  "text": "The air has nowhere to go but up. It catches the falling water and throws it back over the edge.",
+  "who": "narrator",
+  "instruct": "请用恍然大悟又惊叹的揭示语气说一句话，第二句更有画面感和力量，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l06",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 759,
+  "text": "Gravity never broke. The spray cloud can be seen from miles away.",
+  "who": "narrator",
+  "instruct": "请用先坚定纠正、再转为惊叹的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l07",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 903,
+  "text": "In summer, this same fall is barely a trickle. Hawaii and India have their own upside-down falls.",
+  "who": "narrator",
+  "instruct": "请用轻松带一点幽默转折的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l08",
+  "ref": "episodes/upward-waterfall/ref-narrator.flac",
+  "start_frame": 1098,
+  "text": "So — gravity, wind, or camera trick? Tomorrow: true or false — the blood inside you is blue.",
+  "who": "narrator",
+  "instruct": "请用明亮俏皮、先再次邀请下注再带明日预告悬念的语气说一句话，语速正常偏快，不要拖长停顿。"
+ }
+]
