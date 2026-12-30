@@ -1,3 +1,6 @@
+import os, subprocess, json, numpy as np, soundfile as sf
+from libra_tts import LibraTTS
+
 # PatahLogi Ep12 axolotl Maya fakta 30 Des 2026 — Libra TTS Maya
 # A12 lega lalu bersalah; fakta ceria cepat, galau sad melow pelan.
 OUTDIR = "out/voice-patahlogi-ep12-axolotl"; os.makedirs(OUTDIR, exist_ok=True)
