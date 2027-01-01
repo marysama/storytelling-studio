@@ -1,0 +1,67 @@
+1
+0:00:00,20 --> 0:00:01,50
+Your blood is blue.
+
+2
+0:00:01,50 --> 0:00:02,93
+until it touches air.
+
+3
+0:00:03,20 --> 0:00:04,02
+True or false?
+
+4
+0:00:04,02 --> 0:00:05,96
+Lock your answer in the comments.
+
+5
+0:00:08,50 --> 0:00:08,97
+False.
+
+6
+0:00:08,97 --> 0:00:10,99
+Human blood is never blue.
+
+7
+0:00:10,99 --> 0:00:11,93
+With oxygen,
+
+8
+0:00:11,93 --> 0:00:12,78
+bright red.
+
+9
+0:00:12,78 --> 0:00:13,64
+Without it,
+
+10
+0:00:13,64 --> 0:00:14,34
+dark red.
+
+11
+0:00:15,50 --> 0:00:16,96
+Your veins only look blue.
+
+12
+0:00:16,96 --> 0:00:18,08
+Skin scatters light,
+
+13
+0:00:18,08 --> 0:00:20,99
+and red light dives deeper — so less red comes back.
+
+14
+0:00:23,50 --> 0:00:24,93
+But blue blood is real.
+
+15
+0:00:24,93 --> 0:00:27,66
+A horseshoe crab carries oxygen with copper,
+
+16
+0:00:27,66 --> 0:00:29,83
+not iron — so its blood turns blue.
+
+17
+0:00:31,00 --> 0:00:33,10
+Tomorrow: a tree that bleeds.

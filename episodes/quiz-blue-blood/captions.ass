@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,36,&H0000FFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,3,0,2,40,40,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:01.50,Default,,0,0,0,,Your blood is blue.
+Dialogue: 0,0:00:01.50,0:00:02.93,Default,,0,0,0,,until it touches air.
+Dialogue: 0,0:00:03.20,0:00:04.02,Default,,0,0,0,,True or false?
+Dialogue: 0,0:00:04.02,0:00:05.96,Default,,0,0,0,,Lock your answer in the comments.
+Dialogue: 0,0:00:08.50,0:00:08.97,Default,,0,0,0,,False.
+Dialogue: 0,0:00:08.97,0:00:10.99,Default,,0,0,0,,Human blood is never blue.
+Dialogue: 0,0:00:10.99,0:00:11.93,Default,,0,0,0,,With oxygen,
+Dialogue: 0,0:00:11.93,0:00:12.78,Default,,0,0,0,,bright red.
+Dialogue: 0,0:00:12.78,0:00:13.64,Default,,0,0,0,,Without it,
+Dialogue: 0,0:00:13.64,0:00:14.34,Default,,0,0,0,,dark red.
+Dialogue: 0,0:00:15.50,0:00:16.96,Default,,0,0,0,,Your veins only look blue.
+Dialogue: 0,0:00:16.96,0:00:18.08,Default,,0,0,0,,Skin scatters light,
+Dialogue: 0,0:00:18.08,0:00:20.99,Default,,0,0,0,,and red light dives deeper — so less red comes back.
+Dialogue: 0,0:00:23.50,0:00:24.93,Default,,0,0,0,,But blue blood is real.
+Dialogue: 0,0:00:24.93,0:00:27.66,Default,,0,0,0,,A horseshoe crab carries oxygen with copper,
+Dialogue: 0,0:00:27.66,0:00:29.83,Default,,0,0,0,,not iron — so its blood turns blue.
+Dialogue: 0,0:00:31.00,0:00:33.10,Default,,0,0,0,,Tomorrow: a tree that bleeds.
