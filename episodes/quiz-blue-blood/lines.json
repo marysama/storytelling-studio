@@ -1,0 +1,50 @@
+[
+ {
+  "id": "l01",
+  "ref": "episodes/quiz-blue-blood/ref-narrator.flac",
+  "start_frame": 6,
+  "text": "Your blood is blue... until it touches air.",
+  "who": "narrator",
+  "instruct": "请用惊奇神秘、像抛出一个不可思议的说法、停顿后带转折的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l02",
+  "ref": "episodes/quiz-blue-blood/ref-narrator.flac",
+  "start_frame": 96,
+  "text": "True or false? Lock your answer in the comments.",
+  "who": "narrator",
+  "instruct": "请用明亮俏皮带挑战、邀请观众下注猜测的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l03",
+  "ref": "episodes/quiz-blue-blood/ref-narrator.flac",
+  "start_frame": 255,
+  "text": "False. Human blood is never blue. With oxygen, bright red. Without it, dark red.",
+  "who": "narrator",
+  "instruct": "请用先果断揭晓答案、再清晰讲解的语气说一句话，第一个词有力，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l04",
+  "ref": "episodes/quiz-blue-blood/ref-narrator.flac",
+  "start_frame": 465,
+  "text": "Your veins only look blue. Skin scatters light, and red light dives deeper — so less red comes back.",
+  "who": "narrator",
+  "instruct": "请用恍然大悟又惊叹的讲解语气说一句话，画面感强，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l05",
+  "ref": "episodes/quiz-blue-blood/ref-narrator.flac",
+  "start_frame": 705,
+  "text": "But blue blood is real. A horseshoe crab carries oxygen with copper, not iron — so its blood turns blue.",
+  "who": "narrator",
+  "instruct": "请用先转折惊喜、再惊叹揭示的语气说一句话，语速正常偏快，不要拖长停顿。"
+ },
+ {
+  "id": "l06",
+  "ref": "episodes/quiz-blue-blood/ref-narrator.flac",
+  "start_frame": 930,
+  "text": "Tomorrow: a tree that bleeds.",
+  "who": "narrator",
+  "instruct": "请用明亮俏皮、带明日预告悬念的语气说一句话，语速正常偏快，不要拖长停顿。"
+ }
+]

@@ -841,6 +841,96 @@ elif _cfg.get("sfx") == "waterfall":
     place(sfx, tick(), W("l08", "true"), 0.45)
     place(sfx, tick(), W("l08", "false"), 0.45)
     print("waterfall cue ok", flush=True)
+elif _cfg.get("sfx") == "blueblood":
+    # Quiz true-or-false darah biru (2 Jan 2027): stamp thud + tick
+    # countdown di taruhan, pop persis "False", bubble fizz tabung,
+    # shimmer persis "scatters", splash + copper chime persis "copper",
+    # whoosh janji "Tomorrow". Tanpa bed melodis; ambience lab sangat
+    # pelan (noise lowpass) di bawah dialog.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def stamp_thud(t0, gain=0.55):
+        """Cap TRUE/FALSE menghantam: thud rendah + klik kertas."""
+        d = 0.3; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * 64 * t * (1 + 0.4 * np.exp(-t * 30))) * np.exp(-t * 15)
+               + lp_fast(noise(d), 900) * np.exp(-t * 30) * 0.6
+               + hp_fast(noise(d), 3000) * np.exp(-t * 70) * 0.25)
+        place(sfx, (sig * gain).astype(np.float32), t0)
+    def pop(t0, gain=0.5):
+        """Pop reveal persis kata False: sine naik cepat."""
+        d = 0.14; n = int(d * SR); t = np.arange(n) / SR
+        sig = np.sin(2 * np.pi * (420 + 900 * t / d) * t) * np.exp(-t * 30)
+        place(sfx, (sig * gain).astype(np.float32), t0)
+    def bubble_fizz(t0, d=3.2, gain=0.10):
+        """Gelembung O2 di tabung: desis halus + letupan kecil acak."""
+        sig = hp_fast(noise(d), 2600) * np.sin(np.pi * np.minimum(1, np.arange(int(d * SR)) / (d * SR))) ** 1.2 * gain
+        place(sfx, sig.astype(np.float32), t0)
+        for i in range(14):
+            bt = t0 + 0.15 + i * (d - 0.3) / 14 + float(rng.uniform(-0.05, 0.05))
+            bd = 0.07; bn = int(bd * SR); bt_arr = np.arange(bn) / SR
+            f0 = float(rng.uniform(700, 1500))
+            place(sfx, (np.sin(2 * np.pi * f0 * bt_arr) * np.exp(-bt_arr * 55) * 0.09).astype(np.float32), bt)
+    def shimmer(t0, d=1.8, gain=0.07):
+        """Kilau cahaya menyebar persis 'scatters': harmonik sine pelan naik."""
+        n = int(d * SR); t = np.arange(n) / SR
+        envv = np.sin(np.pi * np.minimum(1, t / d)) ** 1.5
+        sig = (np.sin(2 * np.pi * (1568 + 420 * t / d) * t)
+               + 0.6 * np.sin(2 * np.pi * (2093 + 560 * t / d) * t)
+               + 0.35 * np.sin(2 * np.pi * (2637 + 700 * t / d) * t)) * envv * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def splash(t0, d=1.6, gain=0.20):
+        """Cipratan air pantai horseshoe crab: noise lowpass membengkak."""
+        n = int(d * SR); t = np.arange(n) / SR
+        envv = np.sin(np.pi * np.minimum(1, t / d)) ** 1.4
+        sig = (lp_fast(noise(d), 1500) * 0.9 + hp_fast(lp_fast(noise(d), 5200), 2200) * 0.4) * envv * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def copper_chime(t0, gain=0.16):
+        """Denting tembaga persis 'copper': parsial logam meluruh."""
+        d = 1.4; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * 1568 * t) * np.exp(-t * 5.5)
+               + 0.55 * np.sin(2 * np.pi * 2349 * t) * np.exp(-t * 7.5)
+               + 0.3 * np.sin(2 * np.pi * 3136 * t) * np.exp(-t * 10)) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def whoosh_bb(t0, gain=0.20, dur=0.8):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 4600), 650) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # ambience lab/pantai sangat pelan di bawah dialog (bukan musik)
+    amb = lp_fast(noise(DUR), 700)
+    amb = amb / (np.sqrt(np.mean(amb ** 2)) + 1e-9) * 0.006
+    amb[: int(0.4 * SR)] *= np.linspace(0, 1, int(0.4 * SR))
+    amb[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))
+    place(sfx, amb.astype(np.float32), 0)
+    place(sfx, tick(), W("l01", "blue"), 0.45)               # hook: vena biru
+    whoosh_bb(W("l01", "air"), 0.14, 0.7)
+    stamp_thud(W("l02", "True"))                             # cap TRUE
+    stamp_thud(W("l02", "false"), 0.6)                       # cap FALSE
+    for i in range(5):                                       # countdown taruhan
+        place(sfx, tick(), W("l02", "comments") + 0.35 + i * 0.8, 0.5)
+    pop(W("l03", "False"))                                   # POP reveal
+    stamp_thud(W("l03", "False") + 0.05, 0.5)
+    bubble_fizz(W("l03", "oxygen"), 3.4, 0.10)               # gelembung O2 tabung
+    place(sfx, tick(), W("l03", "bright"), 0.45)
+    place(sfx, tick(), W("l03", "dark"), 0.45)
+    shimmer(W("l04", "scatters"))                            # SHIMMER persis scatters
+    whoosh_bb(W("l04", "deeper"), 0.13, 0.9)                 # merah dive
+    splash(W("l05", "horseshoe"), 1.8, 0.20)                 # SPLASH pantai
+    copper_chime(W("l05", "copper"))                         # CHIME persis copper
+    place(sfx, tick(), W("l05", "iron"), 0.45)
+    shimmer(W("l05", "blue"), 1.4, 0.06)                     # darah biru menyala
+    whoosh_bb(W("l06", "Tomorrow"), 0.22, 0.85)              # janji besok
+    place(sfx, tick(), W("l06", "bleeds"), 0.45)
+    print("blueblood cue ok", flush=True)
 elif _cfg.get("sfx") == "storm":
     # Quiz higher-or-lower padang badai (25 Des): bed angin+hujan rendah
     # (noise, bukan melodi), crack guntur persis "Lightning"/"Higher",
