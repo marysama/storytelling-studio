@@ -65,28 +65,7 @@ if norm != 1.0:
     audios = [a * norm for a in audios]
 print(f"peak_before_norm={peak:.3f} norm={norm:.4f}")
 
-log_beats = [
-    ("Tahukah kamu???", "excited", "fast", 1.00, 0.55, 1.10),
-    ("Ada hewan. yang bisa menumbuhkan. bagian tubuhnya lagi!!", "cheerful", "fast", 1.00, 0.22, 1.12),
-    ("Namanya. axolotl!", "excited", "fast", 1.00, 0.22, 1.12),
-    ("Kaki yang hilang. bisa tumbuh kembali!", "cheerful", "fast", 1.00, 0.22, 1.12),
-    ("Bahkan sebagian jantung. dan otaknya. bisa diperbaiki!", "excited", "fast", 1.00, 0.25, 1.10),
-    ("Tanpa bekas luka. seperti semula!", "cheerful", "fast", 1.00, 1.30, 1.08),
-    ("<sigh> Sore ini. di laundry. aku melipat baju...", "sad", "slow", 0.90, 0.55, 0.95),
-    ("Bajunya hangat. tanganku ringan...", "tender", "slow", 0.89, 0.55, 0.94),
-    ("Tiba-tiba. aku sadar. hari ini aku tidak menangis...", "sad", "slow", 0.89, 0.55, 0.94),
-    ("Aku tersenyum. sebentar...", "tender", "slow", 0.88, 0.55, 0.94),
-    ("Lalu dadaku sesak. karena aku lega...", "sad", "slow", 0.88, 0.55, 0.93),
-    ("Dulu. di akuarium kota. kamu menunjuk axolotl pink...", "tender", "slow", 0.87, 0.55, 0.93),
-    ("Kamu bilang. dia tersenyum terus...", "tender", "slow", 0.86, 0.55, 0.93),
-    ("Kita tertawa. menempel di kaca...", "tender", "slow", 0.85, 0.55, 0.93),
-    ("Suaramu jelas sekali. waktu itu...", "sad", "slow", 0.84, 0.60, 0.93),
-    ("Sekarang. suaramu mulai jauh...", "sad", "slow", 0.83, 0.60, 0.93),
-    ("Aku takut. bagian yang sembuh. membuatku lupa...", "sad", "slow", 0.82, 0.60, 0.93),
-    ("Kita berpisah baik-baik. bukan karena benci...", "sad", "slow", 0.81, 0.60, 0.93),
-    ("Aku hanya. mulai bisa bernapas...", "sad", "slow", 0.80, 0.65, 0.92),
-    ("Maaf. hari ini aku lega. tanpa menangis...", "whispering", "slow", 0.79, 0.0, 0.92),
-]
+log_beats = []
 cursor = 0.0
 for i, (text, style, pace, gain, pause, atempo) in enumerate(beats):
     audio = audios[i]
@@ -106,7 +85,7 @@ full_wav = f"{WORK}/full.wav"; sf.write(full_wav, full, sr, subtype="PCM_16")
 subprocess.run(["ffmpeg","-y","-v","error","-i",full_wav,"-codec:a","libmp3lame","-b:a","192k",f"{OUTDIR}/full.mp3"], check=True)
 
 log = {
-    "episode": "patahlogi-ep12-axolotl-humor-topeng",
+    "episode": "patahlogi-ep12-axolotl-lega-bersalah",
     "voice": VOICE, "lang": "id", "sample_rate": sr,
     "total_dur_s": round(len(full)/sr, 3),
     "full_mp3": "full.mp3",

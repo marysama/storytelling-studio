@@ -2088,6 +2088,237 @@ let stormMercury = null, stormMercuryCap = null, stormBolt = null, stormSunRays 
 const stormLight = new THREE.PointLight('#cfe0ff', 0, 30, 2);
 stormLight.position.set(ZX - 1, 5.5, 4.5); scene.add(stormLight);
 
+// ---------- Upward waterfall stage (x=510): Kinder Downfall, Peak District ----------
+// Plateau peat moorland (heather ungu, rumput cokelat, gritstone boulders)
+// di y=4,2, sungai kecil mengalir ke tepi tebing gritstone berlapis, muka
+// tebing turun ke lantai lembah y=0 tempat cast berdiri kecil. Hero =
+// kolom air: aliran jatuh dari tepi lalu tetesan/semburan terdorong balik
+// NAIK melewati tepi oleh updraft (reverse waterfall, angin >75 km/jam).
+// worldAt().falls {flow 0..1 volume air (musim panas ~0,15 trickle),
+// wind 0..1 updraft (0 = jatuh normal ke kolam, 1 = naik penuh),
+// spray 0..1 awan semburan di atas plateau, arrows 0..1 panah updraft,
+// cloud 0..1 awan badai abu}.
+const FX_ = 510;
+const falls = new THREE.Group(); falls.position.set(FX_, 0, 0); world.add(falls);
+const FM = {
+  peat: toon({ color: '#5e4a33' }), peatDark: toon({ color: '#4a3826' }),
+  moor: toon({ color: '#6e6b3e' }), moorLite: toon({ color: '#8a854e' }),
+  moorDry: toon({ color: '#a3905a' }), grass: toon({ color: '#5c7a3e' }),
+  heather: toon({ color: '#8e4a9e' }), heatherLite: toon({ color: '#b06ab8' }),
+  heatherDark: toon({ color: '#6e357e' }),
+  grit: toon({ color: '#7d7468' }), gritDark: toon({ color: '#5c5348' }),
+  gritLite: toon({ color: '#998c7a' }), gritWarm: toon({ color: '#8a7057' }),
+  valley: toon({ color: '#66703f' }), valleyLite: toon({ color: '#7d8a4e' }),
+  hill: toon({ color: '#4e6046' }), hillFar: toon({ color: '#64755c' }),
+  rock: toon({ color: '#7d7466' }),
+  river: new THREE.MeshBasicMaterial({ color: '#3e7ca8', fog: true }),
+  riverFoam: new THREE.MeshBasicMaterial({ color: '#e8f4fa', transparent: true, opacity: 0.85, fog: true }),
+  sheet: new THREE.MeshBasicMaterial({ color: '#cfe8f4', transparent: true, opacity: 0.55, fog: true, depthWrite: false, side: THREE.DoubleSide }),
+  drop: new THREE.MeshBasicMaterial({ color: '#eaf6fc', transparent: true, opacity: 0.95, fog: true }),
+  dropBlue: new THREE.MeshBasicMaterial({ color: '#a8d4ec', transparent: true, opacity: 0.9, fog: true }),
+  spray: new THREE.MeshBasicMaterial({ color: '#f2f8fc', transparent: true, opacity: 0.5, fog: true, depthWrite: false }),
+  pool: new THREE.MeshBasicMaterial({ color: '#2e6a94', fog: true }),
+  poolFoam: new THREE.MeshBasicMaterial({ color: '#eef8fc', transparent: true, opacity: 0.8, fog: true, depthWrite: false }),
+  arrow: new THREE.MeshBasicMaterial({ color: '#7fe0f2', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+  arrowHead: new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+  streak: new THREE.MeshBasicMaterial({ color: '#dff2fa', transparent: true, opacity: 0, fog: true, depthWrite: false }),
+  cloud: new THREE.MeshBasicMaterial({ color: '#7d8ca0', fog: true }), cloudLite: new THREE.MeshBasicMaterial({ color: '#97a6ba', fog: true }),
+  cloudDark: new THREE.MeshBasicMaterial({ color: '#66758c', fog: true }),
+  fence: toon({ color: '#6e5638' }), path: toon({ color: '#8a7350' }),
+};
+const FB = (w,h,d,mat,x,y,z,parent=falls,opts={}) => add(tbox(w,h,d,2), mat, x,y,z,parent,opts);
+const fallsDrops = [], fallsSpray = [], fallsTufts = [], fallsClouds = [],
+  fallsStreaks = [], fallsFoam = [];
+let fallsSheet = null, fallsSheet2 = null, fallsRiver = null, fallsPoolFoam = null;
+const EDGE_Y = 4.2, EDGE_Z = -2.0; // tepi tebing tempat air jatuh
+{ const r = P.rng(701);
+  // lantai lembah foreground (cast berdiri di sini, skala kecil vs tebing)
+  const g = add(new THREE.CircleGeometry(80, 40), FM.valley, 0, -0.04, 2, falls, { cast: false });
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
+  for (let i = 0; i < 40; i++) { // bercak lembah tersebar penuh
+    const q = noNd(add(new THREE.CircleGeometry(0.9 + r() * 2.6, 16),
+      i % 3 ? FM.valleyLite : FM.moorDry, (r() - 0.5) * 46, 0.005, 9 - r() * 12, falls, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.4;
+  }
+  // plateau peat: blok besar, permukaan moorland di y=4,2, muka di z=-2
+  const plateauBlock = FB(56, EDGE_Y, 30, FM.peatDark, 0, EDGE_Y / 2, EDGE_Z - 15, falls, { cast: false });
+  plateauBlock.userData.ndSkip = true; plateauBlock.receiveShadow = false; // grazing top = ink hitam tanpa ini
+  const top = noNd(add(new THREE.PlaneGeometry(56, 30), new THREE.MeshBasicMaterial({ color: '#6e6b3e', fog: true }), 0, EDGE_Y + 0.01, EDGE_Z - 15, falls, { cast: false }));
+  top.rotation.x = -Math.PI / 2; top.receiveShadow = false;
+  for (let i = 0; i < 60; i++) { // bercak peat/rumput kering di plateau
+    const q = noNd(add(new THREE.CircleGeometry(0.8 + r() * 2.8, 16),
+      [FM.peat, FM.moorLite, FM.moorDry, FM.peatDark][i % 4].clone(),
+      (r() - 0.5) * 48, EDGE_Y + 0.02 + (i % 5) * 0.002, EDGE_Z - 0.6 - r() * 24, falls, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.5 + r() * 0.4; q.receiveShadow = false;
+  }
+  // muka tebing gritstone berlapis (strata): pita horizontal beda warna +
+  // blok-blok menonjol acak supaya tidak terbaca tembok rata
+  const strata = [FM.grit, FM.gritDark, FM.gritLite, FM.gritWarm, FM.grit, FM.gritDark];
+  strata.forEach((mat, i) => {
+    FB(56, EDGE_Y / strata.length + 0.06, 0.5, mat, 0, EDGE_Y - (i + 0.5) * EDGE_Y / strata.length,
+      EDGE_Z + 0.1 + (i % 2) * 0.14, falls, { cast: false });
+  });
+  for (let i = 0; i < 78; i++) { // blok gritstone menonjol di muka tebing
+    const w = 0.65 + r() * 1.5, h = 0.32 + r() * 0.45;
+    const b = FB(w, h, 0.35 + r() * 0.4, [FM.grit, FM.gritLite, FM.gritWarm, FM.gritDark][i % 4],
+      (r() - 0.5) * 40, 0.35 + r() * (EDGE_Y - 0.6), EDGE_Z + 0.35 + r() * 0.3, falls);
+    b.rotation.z = (r() - 0.5) * 0.08;
+    if (Math.abs(b.position.x) < 1.6) b.position.x += Math.sign(b.position.x || 1) * 2.2; // jangan tutup air
+  }
+  // bibir tepi: batu-batu gritstone di sepanjang edge (anchor garis tepi)
+  for (let i = 0; i < 30; i++) {
+    const x = -15 + i * 1.05 + (r() - 0.5) * 0.4;
+    if (Math.abs(x) < 1.3) continue; // celah air terjun
+    const s = add(new THREE.DodecahedronGeometry(0.32 + r() * 0.34, 0),
+      i % 3 ? FM.grit : FM.gritLite, x, EDGE_Y + 0.14, EDGE_Z + 0.25 + (r() - 0.5) * 0.5, falls);
+    s.scale.y = 0.62; s.rotation.set(r() * 3, r() * 3, r() * 3);
+  }
+  // sungai River Kinder di plateau menuju tepi + busa aliran
+  fallsRiver = FB(1.25, 0.07, 17, FM.river, 0, EDGE_Y + 0.05, EDGE_Z - 8.2, falls, { cast: false });
+  fallsRiver.userData.ndSkip = true; fallsRiver.receiveShadow = false;
+  for (let i = 0; i < 14; i++) {
+    const f = noNd(add(new THREE.PlaneGeometry(0.5 + r() * 0.8, 0.32), FM.riverFoam,
+      (r() - 0.5) * 1.1, EDGE_Y + 0.1, EDGE_Z - 0.5 - i * 1.15, falls, { cast: false }));
+    f.rotation.x = -Math.PI / 2; f.renderOrder = 1;
+    fallsFoam.push({ m: f, z0: EDGE_Z - 0.5 - i * 1.15, ph: r() });
+  }
+  // lembaran air jatuh dari tepi (skala/opacity ikut flow+wind)
+  fallsSheet = noNd(add(new THREE.PlaneGeometry(1.15, EDGE_Y - 0.7), FM.sheet,
+    0, EDGE_Y - (EDGE_Y - 0.7) / 2, EDGE_Z + 0.42, falls, { cast: false }));
+  fallsSheet.renderOrder = 3;
+  fallsSheet2 = noNd(add(new THREE.PlaneGeometry(0.8, EDGE_Y - 0.5),
+    FM.sheet.clone(), 0, EDGE_Y - (EDGE_Y - 0.5) / 2, EDGE_Z + 0.55, falls, { cast: false }));
+  fallsSheet2.renderOrder = 3;
+  // kolam di kaki tebing + cincin busa
+  const pool = add(new THREE.CircleGeometry(1.85, 26), FM.pool, 0, 0.03, EDGE_Z + 1.7, falls, { cast: false });
+  pool.rotation.x = -Math.PI / 2; pool.scale.set(1.25, 0.62, 1); pool.receiveShadow = true;
+  fallsPoolFoam = noNd(add(new THREE.TorusGeometry(0.95, 0.09, 8, 30), FM.poolFoam,
+    0, 0.07, EDGE_Z + 1.15, falls, { cast: false }));
+  fallsPoolFoam.rotation.x = Math.PI / 2; fallsPoolFoam.scale.set(1.3, 0.62, 0.5);
+  fallsPoolFoam.renderOrder = 1;
+  // aliran keluar kolam menuju kamera (sungai lembah)
+  FB(0.85, 0.05, 9, FM.river, 0.7, 0.025, EDGE_Z + 6.2, falls, { cast: false }).rotation.y = 0.1;
+  // heather ungu: rumpun bola pipih tersebar plateau + lembah (ciri Peak
+  // District); tuft rumput kerucut miring ikut angin (fallsTufts)
+  const heatherAt = (x, y, z, s) => {
+    const g = new THREE.Group(); g.position.set(x, y, z); falls.add(g);
+    for (let k = 0; k < 4; k++) {
+      const b = add(new THREE.SphereGeometry(0.3 + r() * 0.22, 9, 7),
+        [FM.heather, FM.heatherLite, FM.heatherDark][(k + i0) % 3],
+        (r() - 0.5) * 0.55, 0.16 + r() * 0.12, (r() - 0.5) * 0.55, g, { cast: false });
+      b.scale.y = 0.62;
+    }
+    g.scale.setScalar(s); return g;
+  };
+  let i0 = 0;
+  for (i0 = 0; i0 < 64; i0++) { // plateau: hindari sungai tengah
+    let x = (r() - 0.5) * 40; if (Math.abs(x) < 1.8) x += Math.sign(x || 1) * 2.6;
+    heatherAt(x, EDGE_Y + 0.02, EDGE_Z - 0.8 - r() * 20, 0.55 + r() * 0.65);
+  }
+  for (i0 = 0; i0 < 30; i0++) { // lembah foreground
+    let x = (r() - 0.5) * 30; if (Math.abs(x) < 2.4) x += Math.sign(x || 1) * 3;
+    heatherAt(x, 0, 6.5 - r() * 8, 0.5 + r() * 0.6);
+  }
+  for (const hx of [-5.6, -3.9, -2.5, 2.5, 3.9, 5.6]) heatherAt(hx, EDGE_Y + 0.02, EDGE_Z - 0.75, 0.75);
+  heatherAt(-3.4, 0, 5.2, 0.8); heatherAt(3.6, 0, 5.6, 0.7);
+  for (let i = 0; i < 90; i++) { // tuft rumput: plateau + lembah, miring angin
+    const onTop = i < 58;
+    let x = (r() - 0.5) * (onTop ? 38 : 28);
+    if (onTop && Math.abs(x) < 1.5) x += Math.sign(x || 1) * 2.2;
+    const t = add(new THREE.ConeGeometry(0.1 + r() * 0.07, 0.3 + r() * 0.22, 6),
+      i % 3 ? FM.grass : FM.moorDry, x, (onTop ? EDGE_Y : 0) + 0.2,
+      onTop ? EDGE_Z - 0.7 - r() * 18 : 6.8 - r() * 8.5, falls, { cast: false });
+    fallsTufts.push({ m: t, ph: r() * 6.28, onTop });
+  }
+  // boulders gritstone tersebar plateau + kaki tebing (skala manusia)
+  for (let i = 0; i < 26; i++) {
+    const onTop = i < 15;
+    let x = (r() - 0.5) * 36; if (Math.abs(x) < 2) x += Math.sign(x || 1) * 3;
+    const s = add(new THREE.DodecahedronGeometry(0.45 + r() * 0.85, 0),
+      i % 3 ? FM.grit : FM.rock, x, (onTop ? EDGE_Y : 0) + 0.3,
+      onTop ? EDGE_Z - 1 - r() * 16 : EDGE_Z + 1.2 + r() * 5, falls);
+    s.scale.y = 0.72; s.rotation.set(r() * 3, r() * 3, r() * 3);
+  }
+  // pagar kayu + jalur pendaki di lembah (konteks Peak District, bukan kosong)
+  for (let i = 0; i < 6; i++) {
+    const x = -9.5 + i * 1.35;
+    FB(0.09, 0.95, 0.09, FM.fence, x, 0.48, 3.6, falls);
+    if (i < 5) { const rail = FB(1.4, 0.07, 0.05, FM.fence, x + 0.67, 0.78, 3.6, falls, { cast: false });
+      const rail2 = FB(1.4, 0.07, 0.05, FM.fence, x + 0.67, 0.42, 3.6, falls, { cast: false }); }
+  }
+  const path = FB(1.5, 0.04, 11, FM.path, -4.6, 0.02, 2.2, falls, { cast: false });
+  path.rotation.y = 0.32;
+  // bukit moor jauh berlapis di belakang plateau + samping
+  for (let i = 0; i < 10; i++) {
+    const x = -52 + i * 11.5 + (r() - 0.5) * 4, h = 9 + r() * 7;
+    const m = add(new THREE.ConeGeometry(11 + r() * 6, h, 8), i % 2 ? FM.hill : FM.hillFar,
+      x, h / 2 - 1.5, -46 - r() * 16, falls, { cast: false });
+    m.scale.z = 0.6;
+  }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const h = 6 + r() * 5;
+    const m = add(new THREE.ConeGeometry(8 + r() * 4, h, 8), i % 2 ? FM.hillFar : FM.hill,
+      s * (26 + i * 6), h / 2 - 1.2, -8 - i * 9, falls, { cast: false });
+    m.scale.z = 0.65;
+  }
+  // awan badai abu menggantung (opacity/skala ikut cloud; musim panas hilang)
+  for (let i = 0; i < 9; i++) {
+    const g = new THREE.Group();
+    g.position.set(-20 + i * 5 + (r() - 0.5) * 3, 13.4 + r() * 2.6, -18 - r() * 12);
+    for (let k = 0; k < 5; k++) {
+      const b = add(new THREE.SphereGeometry(1.6 + r() * 1.5, 10, 8),
+        [FM.cloud, FM.cloudLite, FM.cloudDark][k % 3],
+        (r() - 0.5) * 3.6, (r() - 0.5) * 0.9, (r() - 0.5) * 1.6, g, { cast: false });
+      b.scale.y = 0.5;
+    }
+    falls.add(g);
+    fallsClouds.push({ g, x0: g.position.x, ph: r() * 6.28 });
+  }
+  // tetesan air hero: siklus jatuh -> terdorong naik melewati tepi ->
+  // terbawa balik di atas plateau (diatur worldState ikut wind/flow)
+  for (let i = 0; i < 180; i++) {
+    const s = 0.045 + r() * 0.065;
+    const m = noNd(add(new THREE.SphereGeometry(s, 8, 7), i % 3 ? FM.drop : FM.dropBlue,
+      0, EDGE_Y, EDGE_Z + 0.5, falls, { cast: false }));
+    m.scale.y = 1.7; m.renderOrder = 4;
+    fallsDrops.push({ m, xo: (r() - 0.5) * 1.05, ph: r(), sp: 0.75 + r() * 0.55, thr: r() });
+  }
+  // awan semburan di atas tepi/plateau (puff putih mengembang + hanyut)
+  for (let i = 0; i < 26; i++) {
+    const mat = FM.spray.clone();
+    const m = noNd(add(new THREE.SphereGeometry(1, 12, 10), mat, 0, EDGE_Y + 1, EDGE_Z, falls, { cast: false }));
+    m.renderOrder = 4;
+    fallsSpray.push({ m, mat, xo: (r() - 0.5) * 1.7, ph: r(), sp: 0.5 + r() * 0.6, sc: 0.3 + r() * 0.45 });
+  }
+  // panah updraft: 3 jalur melengkung menghantam muka tebing lalu naik
+  // (segmen silinder cyan + kepala kerucut kuning, opacity ikut arrows)
+  const seg = (a, b, rad, mat) => {
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const m = noNd(add(new THREE.CylinderGeometry(rad, rad, d.length(), 8), mat,
+      (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, falls, { cast: false }));
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+    m.renderOrder = 5; return m;
+  };
+  for (const [ox, oy, sc] of [[-3.4, 0.9, 1], [-1.7, 0.55, 0.82], [2.6, 0.7, 0.9]]) {
+    const pts = [[ox - 2.6 * sc, oy, EDGE_Z + 1.5], [ox - 0.9 * sc, oy + 0.55 * sc, EDGE_Z + 1.35],
+      [ox + 0.35 * sc, oy + 1.5 * sc, EDGE_Z + 1.2], [ox + 0.75 * sc, oy + 3.1 * sc, EDGE_Z + 1.05],
+      [ox + 0.8 * sc, oy + 4.7 * sc, EDGE_Z + 0.95]];
+    for (let i = 0; i < pts.length - 1; i++) seg(pts[i], pts[i + 1], 0.085 * sc, FM.arrow);
+    const head = noNd(add(new THREE.ConeGeometry(0.3 * sc, 0.72 * sc, 10), FM.arrowHead,
+      pts[4][0], pts[4][1] + 0.34 * sc, pts[4][2], falls, { cast: false }));
+    head.renderOrder = 5;
+  }
+  // streak angin horizontal menuju tebing (bergerak -z lalu hilang di muka)
+  for (let i = 0; i < 42; i++) {
+    const m = noNd(add(new THREE.BoxGeometry(0.045, 0.045, 0.85), FM.streak,
+      0, 2, 2, falls, { cast: false }));
+    m.renderOrder = 4;
+    fallsStreaks.push({ m, x: (r() - 0.5) * 15, y: 0.5 + r() * 3.4, ph: r(), sp: 0.7 + r() * 0.7 });
+  }
+}
+const fallsLight = new THREE.PointLight('#dfeef8', 0, 22, 2);
+fallsLight.position.set(FX_, 6.5, 4.5); scene.add(fallsLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -2307,7 +2538,7 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.falls;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
@@ -2406,12 +2637,86 @@ function worldState(S, f) {
     for (const cl of stormClouds)
       cl.g.position.x = cl.x0 + Math.sin(f * 0.008 + cl.ph) * 0.55;
   } else stormLight.intensity = 0;
+  falls.visible = !!S.falls;
+  if (S.falls) {
+    const Fw = S.falls, flowI = Fw.flow ?? 1, windI = Fw.wind ?? 1,
+      sprayI = Fw.spray ?? 0.7, arrowI = Fw.arrows ?? 0, cloudI = Fw.cloud ?? 1;
+    // lembaran jatuh: menyempit saat trickle, memudar saat angin meniup
+    // aliran pecah jadi tetesan (reveal: sheet hilang, drops yang bicara)
+    const sheetW = 0.18 + flowI * 0.82;
+    fallsSheet.scale.x = sheetW;
+    fallsSheet.material.opacity = (0.14 + flowI * 0.42) * (1 - windI * 0.55);
+    fallsSheet2.scale.x = sheetW;
+    fallsSheet2.material.opacity = (0.2 + flowI * 0.5) * (1 - windI * 0.45);
+    fallsRiver.scale.x = 0.3 + flowI * 0.7;
+    for (const fo of fallsFoam) { // busa sungai mengalir menuju tepi
+      const cyc = (f / 30 * 0.14 + fo.ph) % 1;
+      fo.m.position.z = EDGE_Z - 0.4 - cyc * 15.5;
+      fo.m.visible = flowI > 0.12;
+    }
+    // tetesan: jatuh dari tepi, lalu (ikut wind) berbalik naik melewati
+    // tepi dan terbawa ke belakang di atas plateau; wind 0 = jatuh ke kolam
+    for (const d of fallsDrops) {
+      d.m.visible = d.thr < 0.15 + flowI * 0.85;
+      if (!d.m.visible) continue;
+      const cyc = (f / 30 * 0.42 * d.sp + d.ph) % 1;
+      // jalur jatuh normal
+      const yFall = EDGE_Y - cyc * (EDGE_Y - 0.25);
+      const zFall = EDGE_Z + 0.5 + cyc * 0.55;
+      // jalur reverse: turun sebentar, pecah, naik melewati tepi, hanyut balik
+      let yUp, zUp;
+      if (cyc < 0.3) { const u = cyc / 0.3; yUp = EDGE_Y - u * 1.7; zUp = EDGE_Z + 0.5 + u * 0.25; }
+      else { const u = (cyc - 0.3) / 0.7;
+        yUp = EDGE_Y - 1.7 + Math.sin(Math.min(1, u * 1.15) * Math.PI * 0.62) * 4.6;
+        zUp = EDGE_Z + 0.75 - u * u * 4.6; }
+      const w = windI * windI * (3 - 2 * windI); // smoothstep wind
+      d.m.position.set(d.xo * (0.35 + flowI * 0.65) + Math.sin(f * 0.09 + d.ph * 30) * 0.05,
+        yFall + (yUp - yFall) * w, zFall + (zUp - zFall) * w);
+      const stretch = 1.7 - w * Math.max(0, cyc - 0.3) * 0.9; // pecah jadi bulat saat naik
+      d.m.scale.y = stretch;
+    }
+    // awan semburan mengembang di atas tepi, hanyut ke belakang plateau
+    for (const pf of fallsSpray) {
+      const cyc = (f / 30 * 0.16 * pf.sp + pf.ph) % 1;
+      pf.m.visible = sprayI > 0.03;
+      if (!pf.m.visible) continue;
+      pf.m.position.set(pf.xo * (0.5 + sprayI), EDGE_Y + 0.55 + cyc * 2.1,
+        EDGE_Z + 0.4 - cyc * 4.2);
+      const sc = pf.sc * (0.4 + sprayI * 0.9) * (0.55 + cyc * 1.5);
+      pf.m.scale.set(sc * 1.15, sc * 0.62, sc);
+      pf.mat.opacity = Math.sin(cyc * Math.PI) * 0.26 * sprayI;
+    }
+    // busa kolam berdenyut ikut flow; angin kencang = kolam lebih tenang
+    const pf2 = (0.55 + flowI * 0.6) * (1 - windI * 0.35) * (1 + Math.sin(f * 0.14) * 0.06);
+    fallsPoolFoam.scale.set(1.3 * pf2, 0.62 * pf2, 0.5);
+    fallsPoolFoam.material.opacity = 0.25 + flowI * 0.55;
+    // panah updraft + streak angin menuju muka tebing
+    FM.arrow.opacity = arrowI * 0.92;
+    FM.arrowHead.opacity = arrowI;
+    FM.streak.opacity = Math.max(arrowI, windI * 0.55) * 0.75;
+    for (const st of fallsStreaks) {
+      const cyc = (f / 30 * 0.55 * st.sp + st.ph) % 1;
+      st.m.visible = FM.streak.opacity > 0.03;
+      st.m.position.set(st.x, st.y + cyc * cyc * 1.6, 4.6 - cyc * 6.1);
+    }
+    // rumput/heather tuft miring tertiup ke arah tebing/plateau ikut wind
+    for (const t of fallsTufts)
+      t.m.rotation.x = -windI * (0.55 + Math.sin(f * 0.16 + t.ph) * 0.16);
+    // awan badai bergeser; musim panas (cloud 0) awan menyusut hilang
+    for (const cl of fallsClouds) {
+      cl.g.visible = cloudI > 0.04;
+      cl.g.position.x = cl.x0 + Math.sin(f * 0.006 + cl.ph) * 1.1 - f * 0.0;
+      const cs = 0.35 + cloudI * 0.65;
+      cl.g.scale.set(cs, cs, cs);
+    }
+    fallsLight.intensity = 4 * warmF + 5 * sprayI;
+  } else fallsLight.intensity = 0;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -2527,7 +2832,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);
