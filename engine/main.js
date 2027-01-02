@@ -2473,6 +2473,123 @@ const bbFlaskCols = ['#e84a6e', '#2e9ee8', '#f2c230', '#3ac26e', '#8a4ae8', '#e8
 const bblabLight = new THREE.PointLight('#e8fbff', 0, 24, 2);
 bblabLight.position.set(BBX, 7.5, 3.5); scene.add(bblabLight);
 
+// ---------- Dragon blood tree stage (x=570 plateau Socotra) ----------
+// Dataran tinggi kapur arid pucat: tanah kapur krem + retakan, puncak
+// granit jauh mirip Hajhir (lavender-abu), pohon naga latar kecil,
+// semak jarang + rumput kering, batu kapur, keranjang resin + peti
+// lapangan di sisi. Hero pohon payung raksasa = kartu FX canvas di
+// story.js; stage ini environment-nya, beda total dari lab mint /
+// pantai / moorland waterfall. worldAt().dragontree {mist} — mist
+// 0..1 menggerakkan kabut tipis melintasi plateau (beat twist).
+const DTX = 570;
+const dtstage = new THREE.Group(); dtstage.position.set(DTX, 0, 0); world.add(dtstage);
+const DM = {
+  ground: toon({ color: '#e6d5ac' }), groundDark: toon({ color: '#d9c08e' }),
+  limestone: toon({ color: '#efe3c2' }), rock: toon({ color: '#c9b48c' }),
+  rockDark: toon({ color: '#a98f66' }), peak: toon({ color: '#9a8fa8' }),
+  peakFar: toon({ color: '#b3a8c2' }), trunk: toon({ color: '#8a6a4e' }),
+  crown: toon({ color: '#3e6b34' }), crownLite: toon({ color: '#54803e' }),
+  shrub: toon({ color: '#7a8a4e' }), sage: toon({ color: '#9aa87a' }),
+  straw: toon({ color: '#d9b96a' }), resin: toon({ color: '#8e1420' }),
+  clay: toon({ color: '#b85a32' }), basket: toon({ color: '#c8a86a' }),
+  crate: toon({ color: '#7a5a38' }), mist: new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, fog: true }),
+};
+const DB = (w, h, d, mat, x, y, z, parent = dtstage, opts = {}) => add(tbox(w, h, d, 2), mat, x, y, z, parent, opts);
+const dtMist = [];
+{ const r = P.rng(907);
+  // tanah plateau kapur krem + bercak + retakan kering
+  const gnd = add(new THREE.CircleGeometry(60, 36), DM.ground, 0, -0.03, -6, dtstage, { cast: false });
+  gnd.rotation.x = -Math.PI / 2;
+  for (let i = 0; i < 30; i++) {
+    const q = noNd(add(new THREE.CircleGeometry(0.6 + r() * 1.9, 14),
+      i % 2 ? DM.groundDark : DM.limestone, (r() - 0.5) * 30, 0.005, 6 - r() * 20, dtstage, { cast: false }));
+    q.rotation.x = -Math.PI / 2; q.scale.y = 0.55 + r() * 0.3;
+  }
+  for (let i = 0; i < 16; i++) { // retakan tanah kering
+    const cr = DB(0.9 + r() * 1.6, 0.02, 0.07, DM.rockDark, (r() - 0.5) * 18, 0.01, 4.5 - r() * 12, dtstage, { cast: false });
+    cr.rotation.y = r() * Math.PI;
+  }
+  // puncak granit Hajhir jauh berlapis lavender-abu
+  for (let i = 0; i < 12; i++) {
+    const x = -52 + i * 9.5 + (r() - 0.5) * 4, h = 11 + r() * 13;
+    const m = add(new THREE.ConeGeometry(10 + r() * 6, h, 7), i % 3 ? DM.peak : DM.peakFar,
+      x, h / 2 - 2.2, -46 - r() * 14, dtstage, { cast: false });
+    m.scale.z = 0.55; m.rotation.y = r() * 3;
+  }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { // lereng plateau sisi
+    const h = 4.5 + r() * 4;
+    const m = add(new THREE.ConeGeometry(7 + r() * 4, h, 8), i % 2 ? DM.rock : DM.groundDark,
+      s * (20 + i * 6), h / 2 - 1.4, -12 - i * 8, dtstage, { cast: false });
+    m.scale.z = 0.6;
+  }
+  // pohon naga latar: batang tebal + cabang menyebar + mahkota payung pipih
+  const bgTree = (x, z, s) => {
+    const t = new THREE.Group(); t.position.set(x, 0, z); t.scale.setScalar(s); dtstage.add(t);
+    add(new THREE.CylinderGeometry(0.34, 0.62, 2.2, 10), DM.trunk, 0, 1.1, 0, t, { cast: false });
+    for (let i = 0; i < 7; i++) {
+      const a = i / 7 * Math.PI * 2;
+      const br = add(new THREE.CylinderGeometry(0.07, 0.16, 1.9, 7), DM.trunk,
+        Math.cos(a) * 0.85, 2.75, Math.sin(a) * 0.85, t, { cast: false });
+      br.rotation.z = Math.cos(a) * 0.95; br.rotation.x = -Math.sin(a) * 0.95;
+    }
+    const cr = add(new THREE.SphereGeometry(2.15, 18, 12), DM.crown, 0, 3.55, 0, t, { cast: false });
+    cr.scale.set(1.25, 0.34, 1.25);
+    const cr2 = add(new THREE.SphereGeometry(1.7, 16, 10), DM.crownLite, 0.3, 3.85, 0.2, t, { cast: false });
+    cr2.scale.set(1.2, 0.3, 1.2);
+  };
+  bgTree(-8.5, -11, 0.95); bgTree(9.2, -13, 1.1); bgTree(-13.5, -17, 1.3);
+  bgTree(14.5, -18, 1.4); bgTree(-5.5, -19, 1.15); bgTree(6.0, -21, 1.25);
+  // batu kapur berserak + lempeng plateau
+  for (let i = 0; i < 22; i++) {
+    const rock = add(new THREE.DodecahedronGeometry(0.24 + r() * 0.62, 0),
+      i % 3 ? DM.rock : DM.limestone, (r() - 0.5) * 22, 0.16, 4.5 - r() * 15, dtstage, { cast: false });
+    rock.rotation.set(r() * 3, r() * 3, r() * 3); rock.scale.y = 0.65;
+  }
+  for (const [x, z, w] of [[-6.5, -3.5, 3.4], [7.0, -4.5, 4.0], [-9.5, 1.5, 2.6], [10, 0.5, 3.0]]) {
+    const slab = DB(w, 0.5, w * 0.62, DM.limestone, x, 0.22, z, dtstage, { cast: false });
+    slab.rotation.y = (r() - 0.5) * 0.7;
+  }
+  // semak jarang + rumput kering jerami
+  for (let i = 0; i < 30; i++) {
+    const gx = (r() - 0.5) * 24, gz = 5 - r() * 17;
+    if (Math.abs(gx) < 2.6 && gz > -3) continue; // jaga tengah bersih untuk hero
+    for (let k = 0; k < 3; k++) {
+      const blade = add(new THREE.ConeGeometry(0.09, 0.55 + r() * 0.5, 6),
+        k ? DM.shrub : DM.straw, gx + (k - 1) * 0.17, 0.3, gz, dtstage, { cast: false });
+      blade.rotation.z = (k - 1) * 0.38;
+    }
+    if (i % 3 === 0) {
+      const bush = add(new THREE.SphereGeometry(0.42 + r() * 0.3, 10, 8), DM.sage, gx, 0.32, gz - 0.4, dtstage, { cast: false });
+      bush.scale.y = 0.62;
+    }
+  }
+  // keranjang anyaman berisi bongkahan resin merah + kendi tanah liat (kiri)
+  add(new THREE.CylinderGeometry(0.62, 0.44, 0.72, 14, 1, true), DM.basket, -4.6, 0.36, 2.4, dtstage, { cast: false });
+  add(new THREE.TorusGeometry(0.62, 0.07, 8, 20), DM.basket, -4.6, 0.72, 2.4, dtstage, { cast: false }).rotation.x = Math.PI / 2;
+  for (let i = 0; i < 7; i++) {
+    const chunk = add(new THREE.DodecahedronGeometry(0.17 + r() * 0.1, 0), DM.resin,
+      -4.6 + (r() - 0.5) * 0.7, 0.78 + r() * 0.14, 2.4 + (r() - 0.5) * 0.7, dtstage, { cast: false });
+    chunk.rotation.set(r() * 3, r() * 3, r() * 3);
+  }
+  add(new THREE.SphereGeometry(0.44, 14, 12), DM.clay, -5.7, 0.42, 1.9, dtstage, { cast: false }).scale.y = 1.12;
+  add(new THREE.CylinderGeometry(0.17, 0.24, 0.42, 12), DM.clay, -5.7, 0.98, 1.9, dtstage, { cast: false });
+  // peti lapangan kayu + buku catatan di atasnya (kanan)
+  DB(1.5, 0.85, 1.0, DM.crate, 4.8, 0.43, 2.2, dtstage, { cast: false });
+  DB(1.58, 0.14, 1.08, DM.rockDark, 4.8, 0.92, 2.2, dtstage, { cast: false });
+  const notebook = DB(0.72, 0.09, 0.52, toon({ color: '#f6f2e8' }), 4.65, 1.04, 2.2, dtstage, { cast: false });
+  notebook.rotation.y = 0.4;
+  DB(0.66, 0.1, 0.46, toon({ color: '#0e7a7e' }), 4.65, 1.02, 2.2, dtstage, { cast: false }).rotation.y = 0.4;
+  // kabut tipis plateau (beat twist): gumpalan putih pipih melayang
+  for (let i = 0; i < 10; i++) {
+    const mat = DM.mist.clone();
+    const m = noNd(add(new THREE.SphereGeometry(1, 14, 10), mat, 0, 3, -6, dtstage, { cast: false }));
+    m.renderOrder = 4; m.receiveShadow = false;
+    dtMist.push({ m, mat, x: (r() - 0.5) * 16, y: 2.2 + r() * 2.6, z: -3 - r() * 7, ph: r(), sc: 1.1 + r() * 1.3 });
+  }
+}
+const dtLight = new THREE.PointLight('#ffe2b0', 0, 26, 2);
+dtLight.position.set(DTX - 6, 7.5, 4.5); scene.add(dtLight);
+
 // ---------- Mawsynram + kamar galau stage (x=270 / x=300) ----------
 const RX = 270, GX = 300;
 const rainStage = new THREE.Group(); rainStage.position.set(RX, 0, 0); world.add(rainStage);
@@ -2692,7 +2809,7 @@ function worldState(S, f) {
   lampLight.intensity = lampOn ? 11 * warmF : 0; // flicker shot answer ikut mati-nyala lampu
   printsG.visible = !!S.prints;
   yoroFest.visible = !!S.festival;
-  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.falls && !S.blueblood;
+  quiz.visible = !!S.quiz && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.falls && !S.blueblood && !S.dragontree;
   // Nyos/Marrakech stage: sembunyikan stage tetangga + awan cat (bocor di wide)
   nyos.visible = !!S.nyos;
   marrakech.visible = !!S.marrakech;
@@ -2868,12 +2985,24 @@ function worldState(S, f) {
   bblab.visible = !!S.blueblood && !S.blueblood.shore;
   bbshore.visible = !!S.blueblood && !!S.blueblood.shore;
   bblabLight.intensity = S.blueblood ? 5 + 5 * warmF : 0;
+  dtstage.visible = !!S.dragontree;
+  if (S.dragontree) {
+    const mistI = S.dragontree.mist ?? 0;
+    for (const pf of dtMist) {
+      const cyc = (f / 30 * 0.045 + pf.ph) % 1;
+      pf.m.visible = mistI > 0.03;
+      pf.m.position.set(-11 + cyc * 22, pf.y + Math.sin(f * 0.02 + pf.ph * 20) * 0.22, pf.z);
+      pf.m.scale.set(pf.sc * 1.9, pf.sc * 0.42, pf.sc);
+      pf.mat.opacity = Math.sin(cyc * Math.PI) * 0.20 * mistI;
+    }
+    dtLight.intensity = 4 * warmF + 4 * mistI;
+  } else dtLight.intensity = 0;
   rainStage.visible = !!S.rainGalau && !S.rainGalau.galau;
   galauStage.visible = !!S.rainGalau && !!S.rainGalau.galau;
   galauLight.intensity = (S.rainGalau && S.rainGalau.galau) ? 12 * warmF : 0;
-  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood;
-  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood;
-  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood;
+  yoro.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood && !S.dragontree;
+  room.visible = bath.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood && !S.dragontree;
+  for (const c of clouds) c.visible = !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood && !S.dragontree;
   if (S.museum) {
     const Mu = S.museum, ch = !!Mu.changed;
     // reset ke adegan A dulu, lalu satu perubahan ronde aktif bila changed
@@ -2989,7 +3118,7 @@ function worldState(S, f) {
   if (S.balls) S.balls.forEach((b, i) => { const qb = quizBalls[i]; if (!qb) return;
     qb.g.visible = true; qb.g.position.set(b.x - QX, b.y, b.z);
     qb.g.scale.setScalar(b.s || 1); qb.mat.color.set(b.color); });
-  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood;          // wet footprints (shot 13)
+  if (window.__origHills) for (const h of window.__origHills) h.visible = !S.yoro && !S.nyos && !S.marrakech && !S.playa && !S.museum && !S.ringing && !S.countit && !S.shanay && !S.oddone && !S.natron && !S.storm && !S.rainGalau && !S.falls && !S.blueblood && !S.dragontree;          // wet footprints (shot 13)
   // Bloody Mary bathroom: lilin flicker, kabut cermin, lampu kamar mandi
   const candleOn = S.candle !== 0 && S.candle !== undefined ? !!S.candle : false;
   const flick = 0.82 + 0.18 * Math.sin(f * 0.9) * Math.sin(f * 0.37 + 1.3);

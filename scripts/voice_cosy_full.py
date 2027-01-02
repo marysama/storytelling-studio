@@ -931,6 +931,89 @@ elif _cfg.get("sfx") == "blueblood":
     whoosh_bb(W("l06", "Tomorrow"), 0.22, 0.85)              # janji besok
     place(sfx, tick(), W("l06", "bleeds"), 0.45)
     print("blueblood cue ok", flush=True)
+elif _cfg.get("sfx") == "dragontree":
+    # Fenomena dragon's blood tree Socotra (3 Jan 2027): ambience angin
+    # kering plateau sangat pelan, drip resin persis "bleeds"/"resin",
+    # tick tiap opsi taruhan A/B/C + countdown, wind gust persis
+    # "Socotra"/"mist", pop reveal persis "not blood", chime persis
+    # "dragon's blood", tick tiap kegunaan resin, shimmer persis
+    # "mist", whoosh janji "Tomorrow". Tanpa bed melodis.
+    T = {tm["id"]: tm["start_s"] for tm in timings}
+    _tm = {tm["id"]: tm for tm in timings}
+    def W(lid, word, occ=1):
+        tm = _tm.get(lid)
+        if tm is None:
+            return 0.0
+        text = tm["text"].lower(); w = word.lower(); idx = -1
+        for _ in range(occ):
+            idx = text.find(w, idx + 1)
+            if idx < 0:
+                return tm["start_s"]
+        return tm["start_s"] + (idx / max(len(text), 1)) * tm["dur_s"]
+    def resin_drip(t0, gain=0.20):
+        """Tetes resin kental: sine turun lambat + klik basah kecil."""
+        d = 0.34; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * (720 - 380 * t / d) * t) * np.exp(-t * 13)
+               + hp_fast(noise(d), 2400) * np.exp(-t * 60) * 0.3)
+        place(sfx, (sig * gain).astype(np.float32), t0)
+    def wind_gust_dt(t0, d=2.6, gain=0.18):
+        """Hembusan angin kering plateau: noise lowpass membengkak."""
+        n = int(d * SR); t = np.arange(n) / SR
+        envv = np.sin(np.pi * np.minimum(1, t / d)) ** 1.5
+        low = lp_fast(noise(d), 520) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.5 * t))
+        mid = hp_fast(lp_fast(noise(d), 1800), 700) * np.minimum(1, t / (d * 0.45))
+        place(sfx, ((low * 1.15 + mid * 0.5) * envv * gain).astype(np.float32), t0)
+    def pop_dt(t0, gain=0.5):
+        d = 0.14; n = int(d * SR); t = np.arange(n) / SR
+        sig = np.sin(2 * np.pi * (420 + 900 * t / d) * t) * np.exp(-t * 30)
+        place(sfx, (sig * gain).astype(np.float32), t0)
+    def resin_chime(t0, gain=0.15):
+        """Denting resin persis 'dragon's blood': parsial logam meluruh."""
+        d = 1.4; n = int(d * SR); t = np.arange(n) / SR
+        sig = (np.sin(2 * np.pi * 1318 * t) * np.exp(-t * 5.5)
+               + 0.55 * np.sin(2 * np.pi * 1975 * t) * np.exp(-t * 7.5)
+               + 0.3 * np.sin(2 * np.pi * 2637 * t) * np.exp(-t * 10)) * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def shimmer_dt(t0, d=1.8, gain=0.07):
+        n = int(d * SR); t = np.arange(n) / SR
+        envv = np.sin(np.pi * np.minimum(1, t / d)) ** 1.5
+        sig = (np.sin(2 * np.pi * (1568 + 420 * t / d) * t)
+               + 0.6 * np.sin(2 * np.pi * (2093 + 560 * t / d) * t)) * envv * gain
+        place(sfx, sig.astype(np.float32), t0)
+    def whoosh_dt(t0, gain=0.20, dur=0.8):
+        n = int(dur * SR); t = np.arange(n) / SR
+        sig = hp_fast(lp_fast(noise(dur), 4600), 650) * np.sin(np.pi * t / dur) ** 1.6 * gain
+        place(sfx, sig.astype(np.float32), t0)
+    # ambience angin kering plateau sangat pelan di bawah dialog
+    amb = lp_fast(noise(DUR), 460)
+    amb = amb / (np.sqrt(np.mean(amb ** 2)) + 1e-9) * 0.007
+    amb[: int(0.4 * SR)] *= np.linspace(0, 1, int(0.4 * SR))
+    amb[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))
+    place(sfx, amb.astype(np.float32), 0)
+    resin_drip(W("l01", "bleeds"), 0.24)                     # DRIP persis bleeds
+    resin_drip(W("l01", "bleeds") + 0.55, 0.16)
+    for opt in ["Real", "resin", "painted"]:                  # taruhan A/B/C
+        place(sfx, tick(), W("l02", opt), 0.5)
+    for i in range(5):                                       # countdown taruhan
+        place(sfx, tick(), W("l02", "comments") + 0.35 + i * 0.8, 0.5)
+    wind_gust_dt(W("l03", "Socotra"), 3.0, 0.20)             # angin plateau
+    place(sfx, tick(), W("l03", "nowhere"), 0.45)
+    place(sfx, tick(), W("l03", "Nine"), 0.45)               # kartu 9 m
+    place(sfx, tick(), W("l03", "twelve"), 0.45)             # kartu 12 m
+    pop_dt(W("l04", "not"))                                  # POP reveal
+    resin_drip(W("l04", "weeps"), 0.22)
+    resin_drip(W("l04", "resin"), 0.26)                      # DRIP persis resin
+    resin_chime(W("l04", "dragon"))                          # CHIME dragon's blood
+    place(sfx, tick(), W("l05", "thousand"), 0.45)
+    for use in ["dye", "pigment", "medicine", "violin"]:     # 4 kegunaan resin
+        place(sfx, tick(), W("l05", use), 0.5)
+    wind_gust_dt(W("l06", "umbrella"), 2.6, 0.14)
+    shimmer_dt(W("l06", "mist"))                             # SHIMMER persis mist
+    wind_gust_dt(W("l06", "mist"), 2.8, 0.16)
+    resin_drip(W("l07", "bleeding"), 0.20)                   # loop ke frame 0
+    whoosh_dt(W("l07", "Tomorrow"), 0.22, 0.85)              # janji kuis besok
+    place(sfx, tick(), W("l07", "quiz"), 0.45)
+    print("dragontree cue ok", flush=True)
 elif _cfg.get("sfx") == "storm":
     # Quiz higher-or-lower padang badai (25 Des): bed angin+hujan rendah
     # (noise, bukan melodi), crack guntur persis "Lightning"/"Higher",

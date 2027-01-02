@@ -444,6 +444,13 @@ export const CHARL = {
   // hiker/storm/natron. Ponytail hitam ikat teal, scrubs teal V-neck +
   // undershirt putih, badge ID, kacamata, celana navy, sepatu putih.
   labTech:      { skin:'#d9a878', skinSh:'#bc8858', hair:'#171008', style:'labTech', shirt:'#0e7a7e', pants:'#26356e', glasses:true, faceW:0.94, blush:'#d48a62', boots:'#f4f0e6' },
+  // Dragon blood tree Socotra (3 Jan 2027): pemandu lokal + botanis
+  // lapangan BARU beda total dari labTech/hiker/storm/natron. Guide:
+  // sorban krem berlipat + janggut hitam + kemeja rust selempang krem +
+  // lilit pinggang indigo bergaris. Botanist: rambut keriting hitam
+  // mengembang + bandana coral + kemeja olive + binokular di dada.
+  socotraGuide: { skin:'#8a5a36', skinSh:'#71482a', hair:'#171008', beard:'#241610', style:'socotraGuide', shirt:'#c85a2e', pants:'#26356e', faceW:0.92, blush:'#a86844', boots:'#4a3424' },
+  botanist:     { skin:'#b97a4e', skinSh:'#9c6238', hair:'#1c120c', style:'botanist', shirt:'#6e7a42', pants:'#8a7a52', faceW:0.94, blush:'#c47a52', boots:'#3a2a1e' },
 };
 const _shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
   return `rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`;};
@@ -553,6 +560,30 @@ export const charL=(p,key,opts={})=>{
     rr(cx+bw*0.58,shoY+hgt*0.21,bw*0.12,7,3,'#b8ccd4');
     rr(cx-bw*0.78,hipY-hgt*0.12,bw*0.44,hgt*0.08,8,_shade(O.shirt,0.85),INK,3); // saku scrubs
     rr(cx-bw*0.98,hipY-hgt*0.03,bw*1.96,hgt*0.035,7,_shade(O.shirt,0.7),INK,3); }
+  if(O.style==='socotraGuide'){ // selempang krem diagonal + lilit pinggang indigo bergaris + sabuk kulit
+    poly([[cx-bw*0.82,shoY+hgt*0.02],[cx-bw*0.34,shoY],[cx+bw*0.84,hipY-hgt*0.03],[cx+bw*0.36,hipY+hgt*0.01]],
+      '#f0e2c4',_shade('#f0e2c4',0.62),4);
+    const wrap=[[cx-bw*0.98,hipY-hgt*0.02],[cx+bw*0.98,hipY-hgt*0.02],
+      [cx+bw*1.06,hipY+hgt*0.2],[cx-bw*1.06,hipY+hgt*0.2]];
+    poly(wrap,O.pants,_shade(O.pants,0.5),6);
+    g.save(); g.beginPath(); wrap.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.clip();
+    for(let i=0;i<4;i++){ g.fillStyle=i%2?'#c85a2e':'#f2c230'; g.globalAlpha=0.85;
+      g.fillRect(cx-bw*1.1,hipY+hgt*0.02+i*hgt*0.045,bw*2.2,7); }
+    g.globalAlpha=1; g.restore();
+    rr(cx-bw*1.0,hipY-hgt*0.05,bw*2.0,hgt*0.042,9,'#4a3424',INK,3.5); // sabuk kulit
+    rr(cx-19,hipY-hgt*0.047,38,hgt*0.036,6,'#c8922e',INK,3); }
+  if(O.style==='botanist'){ // kemeja lapangan olive: saku dada + binokular tergantung di dada
+    rr(cx-bw*0.78,shoY+hgt*0.1,bw*0.42,hgt*0.07,8,_shade(O.shirt,0.85),INK,3);
+    rr(cx+bw*0.36,shoY+hgt*0.1,bw*0.42,hgt*0.07,8,_shade(O.shirt,0.85),INK,3);
+    g.strokeStyle='#3a2a1e'; g.lineWidth=9; g.beginPath(); // tali binokular V
+    g.moveTo(cx-bw*0.4,shoY+hgt*0.01); g.lineTo(cx,shoY+hgt*0.17);
+    g.lineTo(cx+bw*0.4,shoY+hgt*0.01); g.stroke();
+    for(const sgn of [-1,1]){ // tabung binokular + lensa biru
+      rr(cx+sgn*bw*0.3-bw*0.2,shoY+hgt*0.16,bw*0.4,hgt*0.11,12,'#2e3a42',INK,4);
+      ell(cx+sgn*bw*0.3,shoY+hgt*0.245,bw*0.13,bw*0.13,'#54c8ff',INK,3.5);
+      ell(cx+sgn*bw*0.3-bw*0.04,shoY+hgt*0.23,bw*0.045,bw*0.045,'#ffffff'); }
+    rr(cx-bw*0.14,shoY+hgt*0.15,bw*0.28,hgt*0.035,7,'#2e3a42',INK,3); // jembatan binokular
+    rr(cx-bw*0.96,hipY-hgt*0.04,bw*1.92,hgt*0.04,8,'#5a4630',INK,3); } // sabuk lapangan
   // toghu (elder Nyos): pita sulam kuning/merah/putih di kerah V + kelim + garis tengah
   if(O.style==='toghu'){ const bands=['#f2c230','#c23a2a','#f6eedd'];
     bands.forEach((col,i)=>{ g.strokeStyle=col; g.lineWidth=9-i*2; g.beginPath();
@@ -817,6 +848,24 @@ export const charL=(p,key,opts={})=>{
     g.beginPath();g.ellipse(cx,headCy-r*0.44,r*faceW*0.99,r*0.58,0,Math.PI*1.03,Math.PI*1.97);
     g.strokeStyle=hair;g.lineWidth=r*0.3;g.stroke();
     poly([[cx-r*0.86,headCy-r*0.5],[cx-r*0.2,headCy-r*0.98],[cx+r*0.5,headCy-r*0.9],[cx+r*0.2,headCy-r*0.52],[cx-r*0.3,headCy-r*0.6]],hair); }
+  if(O.style==='socotraGuide'){ // janggut hitam + sorban krem berlipat + simpul samping
+    g.beginPath();g.ellipse(cx,headCy+r*0.58,r*0.6,r*0.55,0,0,Math.PI);
+    g.fillStyle=O.beard||'#241610';g.fill();
+    g.beginPath();g.ellipse(cx,headCy-r*0.58,r*faceW*1.1,r*0.74,0,Math.PI*0.98,Math.PI*2.02);
+    g.closePath(); g.fillStyle='#f0e2c4'; g.fill(); g.strokeStyle=INK; g.lineWidth=5; g.stroke();
+    for(let i=0;i<3;i++){ g.beginPath(); // lipatan sorban melengkung
+      g.ellipse(cx,headCy-r*0.58,r*faceW*(1.1-i*0.18),r*(0.74-i*0.16),0,Math.PI*1.06,Math.PI*1.94);
+      g.strokeStyle=i%2?'#d8c49a':'#c8ae7e'; g.lineWidth=r*0.09; g.stroke(); }
+    ell(cx+r*0.92,headCy-r*0.78,r*0.2,r*0.17,'#e8d8ae',INK,4); // simpul sorban
+    rr(cx+r*0.84,headCy-r*0.66,r*0.24,r*0.8,r*0.11,'#f0e2c4',INK,4); } // ekor sorban samping
+  if(O.style==='botanist'){ // rambut keriting hitam mengembang + bandana coral
+    for(let i=0;i<9;i++){ const a=Math.PI*(1.02+0.96*i/8);
+      ell(cx+Math.cos(a)*r*0.96,headCy-r*0.34+Math.sin(a)*r*0.72,r*0.27,r*0.27,hair,INK,3.5); }
+    for(const sgn of [-1,1]) for(let i=0;i<3;i++)
+      ell(cx+sgn*r*1.0,headCy-r*0.05+i*r*0.36,r*0.24,r*0.24,hair,INK,3.5);
+    g.beginPath();g.ellipse(cx,headCy-r*0.42,r*faceW*1.02,r*0.6,0,Math.PI*1.06,Math.PI*1.94);
+    g.strokeStyle='#e85a4a';g.lineWidth=r*0.2;g.stroke(); // bandana coral
+    ell(cx-r*0.9,headCy-r*0.62,r*0.14,r*0.12,'#e85a4a',INK,3.5); } // simpul bandana
   // wajah ekspresif besar
   const lx=look*r*0.16, ey=headCy-r*0.02;
   for(const sgn of [-1,1]){
